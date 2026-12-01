@@ -10,7 +10,7 @@ let studyIndex = 0;
 function changeStudy(direction) {
   studyIndex = (studyIndex + direction + studies.length) % studies.length;
   const { file, name, url, category, alt = name } = studies[studyIndex];
-  study.dataset.artwork = file;
+  campaign.dataset.artwork = file;
   get('source', study).srcset = 'assets/' + file + '-mobile.webp';
   const shot = get('img', study);
   shot.src = 'assets/' + file + '.webp';
@@ -31,6 +31,16 @@ get('.next').addEventListener('click', () => changeStudy(1));
 const masthead = get('.masthead');
 const campaign = get('.campaign');
 const studyControls = get('.study-controls');
+const mobileCampaign = matchMedia(get('source', study).media);
+function alignCampaignStone() {
+  if (!mobileCampaign.matches) return;
+  const zoom = masthead.currentCSSZoom || masthead.getBoundingClientRect().height / masthead.offsetHeight || 1;
+  const photo = study.getBoundingClientRect();
+  const hero = campaign.getBoundingClientRect();
+  campaign.style.setProperty('--photo-edge', ((photo.top - hero.top) / zoom) + 'px');
+  campaign.style.setProperty('--photo-width', (photo.width / zoom) + 'px');
+  campaign.toggleAttribute('data-photo-inset', hero.width - photo.width > 1);
+}
 function fitOpeningCampaign() {
   const headerHeight = masthead.getBoundingClientRect().height;
   const zoom = masthead.currentCSSZoom || headerHeight / masthead.offsetHeight || 1;
@@ -39,6 +49,7 @@ function fitOpeningCampaign() {
   const available = Math.max(0, Math.ceil((height - headerHeight) / zoom));
   campaign.style.setProperty('--campaign-min-height', available + 'px');
   campaign.style.setProperty('--caption-height', studyControls.offsetHeight + 'px');
+  if (mobileCampaign.matches) requestAnimationFrame(alignCampaignStone);
   updateHeaderContrast();
 }
 function updateHeaderContrast() {
@@ -54,6 +65,10 @@ if ('ResizeObserver' in window) {
   const observer = new ResizeObserver(fitOpeningCampaign);
   observer.observe(masthead);
   observer.observe(studyControls);
+  observer.observe(get('.campaign-copy'));
+  observer.observe(get('.campaign-visual'));
+  const pictureObserver = new ResizeObserver(alignCampaignStone);
+  pictureObserver.observe(study);
 }
 fitOpeningCampaign();
 

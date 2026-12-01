@@ -208,12 +208,51 @@ textarea{width:100%;resize:vertical;min-height:72px;color:var(--ink);padding:8px
 }
 /* On small screens the photograph follows the text and uses the space above the controls. */
 @media(max-width:700px), (max-width:1024px) and (orientation:portrait), (max-width:1024px) and (max-height:490px){
- .campaign{height:var(--campaign-min-height,calc(100dvh - var(--masthead-height)));min-height:min-content;
+ .campaign-home>main{margin-block-start:calc(-1 * var(--masthead-height))}
+ .campaign{
+  --hero-under-header:var(--masthead-height);
+  --stone-core:url(assets/campaign-ring-25-mobile.webp);
+  --stone-above:url(assets/campaign-ring-25-mobile-above.webp);
+  --stone-below:url(assets/campaign-ring-25-mobile-below.webp);
+  height:calc(var(--campaign-min-height,calc(100dvh - var(--masthead-height))) + var(--hero-under-header));min-height:min-content;
   grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(96px,1fr);
-  row-gap:clamp(10px,2dvh,22px);padding:clamp(16px,4dvh,48px) 0 max(65px,calc(env(safe-area-inset-bottom) + 52px))}
+  row-gap:clamp(10px,2dvh,22px);padding:calc(var(--hero-under-header) + clamp(16px,4dvh,48px)) 0 max(65px,calc(env(safe-area-inset-bottom) + 52px));
+  background-image:var(--stone-above),var(--stone-below);
+  background-position:center top,center bottom;background-repeat:no-repeat;
+  background-size:100% var(--photo-edge,52%),100% calc(100% - var(--photo-edge,52%) + 1px)
+ }
+ .campaign[data-artwork="campaign-flower-pendant"]{
+  --stone-core:url(assets/campaign-flower-pendant-mobile.webp);
+  --stone-above:url(assets/campaign-flower-pendant-mobile-above.webp);
+  --stone-below:url(assets/campaign-flower-pendant-mobile-below.webp)
+ }
+ .campaign[data-artwork="campaign-candles"]{
+  --stone-core:url(assets/campaign-candles-mobile.webp);
+  --stone-above:url(assets/campaign-candles-mobile-above.webp);
+  --stone-below:url(assets/campaign-candles-mobile-below.webp)
+ }
  .campaign-copy{align-self:start;width:auto;margin:0 var(--gutter)}
  .campaign-visual{position:relative;inset:auto;align-self:stretch}
  .campaign picture{left:50%;transform:translate(-50%,-50%);width:min(100cqw,calc(100cqh * 16 / 9))}
+ /* On short screens, carry the outer edges of all three photographic panels
+    to the sides while keeping the product and its silver reflections at scale. */
+ .campaign[data-photo-inset]::before,.campaign[data-photo-inset]::after,
+ .campaign[data-photo-inset] picture::before{
+  content:"";position:absolute;pointer-events:none;
+  border-image-slice:0 6% fill;
+  border-image-width:var(--scene-borders,0 calc(50% - var(--photo-width) * .44))
+ }
+ .campaign[data-photo-inset]::before,.campaign[data-photo-inset]::after{inset-inline:0;z-index:-2}
+ .campaign[data-photo-inset]::before{top:0;height:var(--photo-edge);border-image-source:var(--stone-above)}
+ .campaign[data-photo-inset]::after{
+  top:calc(var(--photo-edge) + var(--photo-width) * 9 / 16);bottom:0;
+  min-height:calc(var(--photo-width) * 9 / 16);border-image-source:var(--stone-below)
+ }
+ .campaign[data-photo-inset] picture::before{
+  inset:0 auto 0 50%;width:100cqw;transform:translateX(-50%);z-index:1;
+  border-image-source:var(--stone-core);border-image-slice:0 6%
+ }
+ .campaign[data-photo-inset] picture::after{display:none}
 }
 @media(max-width:360px) and (max-height:734px){
  .campaign h1{font-size:clamp(54px,18vw,65px)}
@@ -224,54 +263,48 @@ textarea{width:100%;resize:vertical;min-height:72px;color:var(--ink);padding:8px
  .campaign-stage{
   position:relative;display:block;align-self:stretch;container-type:size;isolation:isolate;
   --caption-gap:clamp(8px,1.8dvh,17px);
-  --caption-room:max(62px,calc(var(--caption-height,38px) + var(--caption-gap) + 12px + env(safe-area-inset-bottom)));
+  --controls-inset:max(16px,env(safe-area-inset-bottom));
+  --caption-room:calc(var(--caption-height,38px) + var(--caption-gap) + var(--controls-inset));
   --photo-height:min(56.25cqw,calc(100cqh - var(--caption-room)));
   --photo-top:clamp(0px,calc((100cqh - var(--photo-height) - var(--caption-room)) * .34),36px)
  }
  .campaign-stage .campaign-visual{position:absolute;inset:0}
  .campaign-stage picture{
-  top:var(--photo-top);transform:translateX(-50%);width:calc(var(--photo-height) * 16 / 9);
-  --stone-above:url(assets/campaign-ring-25-mobile-above.webp);
-  --stone-below:url(assets/campaign-ring-25-mobile-below.webp)
- }
- .campaign-stage picture[data-artwork="campaign-flower-pendant"]{
-  --stone-above:url(assets/campaign-flower-pendant-mobile-above.webp);
-  --stone-below:url(assets/campaign-flower-pendant-mobile-below.webp)
- }
- .campaign-stage picture[data-artwork="campaign-candles"]{
-  --stone-above:url(assets/campaign-candles-mobile-above.webp);
-  --stone-below:url(assets/campaign-candles-mobile-below.webp)
- }
- .campaign-stage picture::before,.campaign-stage picture::after{
-  content:"";position:absolute;inset-inline:0;pointer-events:none;background-repeat:no-repeat
- }
- .campaign-stage picture::before{
-  bottom:100%;height:var(--photo-top);background-image:var(--stone-above);background-position:center bottom;background-size:100% auto
+  top:var(--photo-top);transform:translateX(-50%);width:calc(var(--photo-height) * 16 / 9)
  }
  .campaign-stage picture::after{
+  content:"";position:absolute;inset-inline:0;pointer-events:none;background-repeat:no-repeat;
   top:100%;height:calc(100cqh - var(--photo-top) - var(--photo-height));
   background-image:var(--stone-below);background-position:center top;background-size:100% max(100%,var(--photo-height))
  }
  .campaign-stage .study-controls{
-  top:calc(var(--photo-top) + var(--photo-height) + var(--caption-gap));bottom:auto;
+  bottom:var(--controls-inset);
   text-shadow:0 1px 3px #210c10
  }
 }
 @media(max-height:490px) and (orientation:landscape){
- .campaign{padding:9px var(--gutter) 50px}
+ .campaign{padding:calc(9px + var(--hero-under-header,0px)) var(--gutter) 50px}
  .campaign h1,.campaign h1[data-campaign-title]{font-size:clamp(48px,8.4vh,58px);line-height:.94;margin:8px 0}
  .campaign h1 br{display:none}.campaign h1 em{margin-left:.14em}
  html:not([lang=en]) .campaign h1[data-campaign-title]{font-size:clamp(38px,9vh,48px);line-height:1.12}
  .campaign-copy .intro{font-size:15px;line-height:1.35}
  .campaign-copy .primary{min-height:38px;margin-top:12px}
- .campaign .study-controls{bottom:8px}.campaign .round{height:32px;width:32px}
+ .campaign .study-controls{bottom:max(8px,env(safe-area-inset-bottom))}.campaign .round{height:32px;width:32px}
 }
 @media(min-width:520px) and (max-width:1024px) and (max-height:490px) and (orientation:landscape){
- .campaign{padding-inline:0;padding-bottom:46px;row-gap:5px}
+ .campaign{padding-inline:0;row-gap:5px}
+ .campaign[data-photo-inset][data-artwork="campaign-candles"]{
+  --scene-borders:0 calc(90% - var(--photo-width) * .84) 0 calc(10% - var(--photo-width) * .04)
+ }
+ .campaign[data-photo-inset][data-artwork="campaign-candles"] picture{left:10%;transform:translate(-10%,-50%)}
+ .campaign[data-photo-inset][data-artwork="campaign-candles"] picture::before{left:10%;transform:translateX(-10%)}
  .campaign-copy{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"label intro" "title action";column-gap:4vw;align-items:center}
  .campaign-copy .eyebrow{grid-area:label}.campaign-copy h1{grid-area:title}
  .campaign-copy .intro{grid-area:intro;max-width:none}.campaign-copy .intro br{display:none}
  .campaign-copy .primary{grid-area:action;justify-self:start;margin:0}
+}
+@media(max-width:1024px) and (max-height:490px) and (orientation:landscape){
+ .campaign{padding-bottom:calc(var(--caption-height,32px) + max(8px,env(safe-area-inset-bottom)) + 6px)}
 }
 .locale-control{position:relative;display:flex;align-items:center;color:inherit;gap:5px}
 .locale-control>span{font-size:21px;line-height:1}
