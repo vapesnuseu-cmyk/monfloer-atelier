@@ -1,0 +1,51 @@
+{
+  "title": "Panduan studio",
+  "greeting": "Tanyakan tentang produk, pengiriman, atau cara memesan.",
+  "input": "Tulis pertanyaan Anda…",
+  "send": "Kirim",
+  "close": "Tutup",
+  "lookup": "Harga dan ketersediaan",
+  "askName": "Produk mana yang Anda cari? Ketik namanya sesuai katalog.",
+  "confirm": "Konfirmasikan ketersediaan dengan studio.",
+  "fallback": "Saya dapat membantu soal katalog, pengiriman, dan pemesanan. Untuk hal lain, silakan hubungi studio langsung.",
+  "international": "Internasional",
+  "russia": "Rusia",
+  "custom": "Pembuatan perhiasan khusus memakan waktu 2–4 bulan untuk pesanan internasional atau 1–3 bulan di Rusia, di luar pengiriman. Kirim referensi dan ukuran Anda ke studio.",
+  "unavailable": "Katalog gagal dimuat. Anda dapat membukanya melalui tautan di bawah.",
+  "examples": {
+    "delivery": [
+      "pengiriman",
+      "ongkir",
+      "kirim ke luar negeri"
+    ],
+    "domestic": [
+      "pengiriman di Rusia",
+      "ambil di Moskow"
+    ],
+    "order": [
+      "pesan",
+      "membeli",
+      "pembayaran",
+      "hubungi"
+    ],
+    "custom": [
+      "pesanan khusus",
+      "desain sendiri"
+    ],
+    "product": [
+      "harga",
+      "berapa",
+      "tersedia",
+      "stok",
+      "ukuran"
+    ],
+    "candles": [
+      "lilin",
+      "lilin aromaterapi"
+    ],
+    "material": [
+      "bahan",
+      "perak"
+    ]
+  }
+}

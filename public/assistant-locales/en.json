@@ -1,0 +1,66 @@
+{
+  "title": "Studio guide",
+  "greeting": "Ask about a piece, delivery or ordering from Monfloér.",
+  "input": "Ask the studio guide…",
+  "send": "Send",
+  "close": "Close",
+  "lookup": "Prices & availability",
+  "askName": "Which piece are you looking for? Enter its catalogue name.",
+  "confirm": "Confirm availability with the studio.",
+  "fallback": "I can help with catalogue pieces, delivery and studio orders. For anything else, contact the studio directly.",
+  "international": "International",
+  "russia": "Russia",
+  "custom": "For a custom jewellery order, allow 2–4 months internationally or 1–3 months in Russia, plus delivery. Send the studio a reference and your size.",
+  "unavailable": "I couldn’t load the catalogue. You can open it directly below.",
+  "examples": {
+    "delivery": [
+      "shipping",
+      "delivery",
+      "worldwide postage",
+      "ship abroad",
+      "how long to arrive"
+    ],
+    "domestic": [
+      "delivery in Russia",
+      "Russian post",
+      "pickup in Moscow",
+      "Obninsk",
+      "5Post",
+      "CDEK",
+      "Boxberry"
+    ],
+    "order": [
+      "place an order",
+      "payment methods",
+      "how to buy",
+      "contact studio",
+      "pay"
+    ],
+    "custom": [
+      "custom design",
+      "bespoke jewellery",
+      "made to order",
+      "resize a ring"
+    ],
+    "product": [
+      "price",
+      "cost",
+      "available",
+      "in stock",
+      "how much",
+      "sold out",
+      "availability",
+      "ring size"
+    ],
+    "candles": [
+      "candles",
+      "soy candle",
+      "candle fragrances"
+    ],
+    "material": [
+      "material",
+      "what is it made of",
+      "silver jewellery"
+    ]
+  }
+}

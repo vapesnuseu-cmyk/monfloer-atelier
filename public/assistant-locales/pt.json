@@ -1,0 +1,53 @@
+{
+  "title": "Guia do atelier",
+  "greeting": "Pergunte sobre uma peça, os envios ou como encomendar.",
+  "input": "Escreva a sua pergunta…",
+  "send": "Enviar",
+  "close": "Fechar",
+  "lookup": "Preço e disponibilidade",
+  "askName": "Que peça procura? Escreva o nome que aparece no catálogo.",
+  "confirm": "Confirme a disponibilidade com o atelier.",
+  "fallback": "Posso ajudar com o catálogo, os envios e as encomendas. Para outras questões, contacte diretamente o atelier.",
+  "international": "Internacional",
+  "russia": "Rússia",
+  "custom": "Uma joia por medida demora 2 a 4 meses para encomendas internacionais e 1 a 3 meses na Rússia, mais o envio. Envie ao atelier uma referência e o seu tamanho.",
+  "unavailable": "Não foi possível carregar o catálogo. Pode abri-lo na ligação abaixo.",
+  "examples": {
+    "delivery": [
+      "envio",
+      "entrega",
+      "portes",
+      "envio internacional"
+    ],
+    "domestic": [
+      "entrega na Rússia",
+      "levantamento em Moscovo"
+    ],
+    "order": [
+      "encomendar",
+      "comprar",
+      "pagar",
+      "contactar"
+    ],
+    "custom": [
+      "por medida",
+      "personalizar",
+      "joia personalizada"
+    ],
+    "product": [
+      "preço",
+      "quanto custa",
+      "em stock",
+      "disponível",
+      "tamanho"
+    ],
+    "candles": [
+      "velas",
+      "vela perfumada"
+    ],
+    "material": [
+      "material",
+      "prata"
+    ]
+  }
+}

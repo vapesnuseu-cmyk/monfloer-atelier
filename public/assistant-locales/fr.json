@@ -1,0 +1,54 @@
+{
+  "title": "Guide de l’atelier",
+  "greeting": "Posez une question sur une pièce, la livraison ou les commandes.",
+  "input": "Votre question…",
+  "send": "Envoyer",
+  "close": "Fermer",
+  "lookup": "Prix et disponibilité",
+  "askName": "Quelle pièce vous intéresse ? Saisissez son nom dans le catalogue.",
+  "confirm": "Confirmez la disponibilité auprès de l’atelier.",
+  "fallback": "Je peux vous renseigner sur le catalogue, les livraisons et les commandes. Pour toute autre question, contactez l’atelier.",
+  "international": "International",
+  "russia": "Russie",
+  "custom": "Comptez 2 à 4 mois pour un bijou sur mesure à l’international et 1 à 3 mois en Russie, hors livraison. Envoyez une référence et votre taille à l’atelier.",
+  "unavailable": "Le catalogue n’a pas pu être chargé. Vous pouvez l’ouvrir ci-dessous.",
+  "examples": {
+    "delivery": [
+      "livraison",
+      "expédition",
+      "frais de port",
+      "livrez-vous"
+    ],
+    "domestic": [
+      "livraison en Russie",
+      "retrait à Moscou"
+    ],
+    "order": [
+      "commander",
+      "acheter",
+      "payer",
+      "contacter"
+    ],
+    "custom": [
+      "sur mesure",
+      "personnaliser",
+      "création spéciale"
+    ],
+    "product": [
+      "prix",
+      "combien coûte",
+      "en stock",
+      "disponible",
+      "taille"
+    ],
+    "candles": [
+      "bougies",
+      "bougie parfumée"
+    ],
+    "material": [
+      "matière",
+      "matériau",
+      "argent"
+    ]
+  }
+}

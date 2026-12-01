@@ -1,0 +1,104 @@
+#studio-guide {
+  --sg-wine: #33171f;
+  --sg-text: #38252b;
+  --sg-line: #dfd7d4;
+  position: fixed;
+  z-index: 18;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  color: var(--sg-text);
+  font: 400 15px/1.45 DM, system-ui, sans-serif;
+  text-align: start;
+}
+body:has(dialog[open]) #studio-guide,
+#studio-guide [hidden] {display: none !important}
+#studio-guide button, #studio-guide input {font: inherit}
+#studio-guide button {cursor: pointer}
+#studio-guide button:focus-visible, #studio-guide a:focus-visible,
+#studio-guide input:focus-visible, #studio-guide [tabindex]:focus-visible {
+  outline: 2px solid #925c70; outline-offset: 3px;
+}
+#studio-guide .sg-trigger {
+  display: flex; align-items: center; gap: .6rem; margin-inline-start: auto;
+  min-height: 46px; padding: 0 17px; border: 1px solid #fff9; border-radius: 30px;
+  background: var(--sg-wine); color: #fffaf7; box-shadow: 0 3px 14px #23101728;
+  font-weight: 500;
+}
+#studio-guide .sg-trigger:hover, #studio-guide .sg-send:hover {background: #512730}
+#studio-guide .sg-icon {
+  width: 18px; height: 14px; border: 1.6px solid currentColor; border-radius: 5px;
+  display: block; position: relative; margin-bottom: 2px;
+}
+#studio-guide .sg-icon::after {
+  content: ''; position: absolute; width: 4px; height: 4px; bottom: -3.4px; left: 3px;
+  border: solid currentColor; border-width: 0 0 1.6px 1.6px;
+  transform: skewY(-32deg); background: var(--sg-wine);
+}
+#studio-guide .sg-panel {
+  display: flex; flex-direction: column; width: min(390px, calc(100vw - 32px));
+  height: min(532px, calc(100vh - 106px)); height: min(532px, calc(100dvh - 106px));
+  overflow: hidden; margin-bottom: 10px; border-radius: 16px;
+  border: 1px solid #d5c9c7; background: #fffefd; box-shadow: 0 12px 45px #2612182b;
+}
+#studio-guide .sg-header {
+  padding: 12px 12px 12px 19px; background: var(--sg-wine); color: #fffaf7;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+#studio-guide .sg-header h2 {
+  font: 400 30px/1.07 Instrument, Georgia, serif; margin: 0; letter-spacing: -.025em;
+}
+#studio-guide .sg-close {
+  flex: 0 0 37px; width: 37px; height: 37px; color: inherit; background: transparent;
+  border: 1px solid #ffffff62; border-radius: 50%; font: 300 24px/1 system-ui,sans-serif;
+}
+#studio-guide .sg-log {
+  min-height: 0; flex: 1; display: flex; flex-direction: column; gap: 12px;
+  overflow-y: auto; overscroll-behavior: contain; padding: 16px; scrollbar-width: thin;
+}
+#studio-guide .sg-message {
+  flex: 0 0 auto; align-self: flex-start; max-width: 96%;
+  padding: 10px 12px; color: var(--sg-text); background: #f3efed; border-radius: 12px;
+  line-height: 1.45; overflow-wrap: anywhere;
+}
+#studio-guide .sg-user {
+  align-self: flex-end; color: #fffaf7; background: #562c38;
+}
+#studio-guide .sg-message p {margin: 0; font: inherit; color: inherit}
+#studio-guide .sg-message > * + * {margin-block-start: 7px}
+#studio-guide .sg-link {
+  display: block; width: fit-content; color: var(--sg-wine);
+  text-decoration: underline; text-underline-offset: 3px; font-weight: 600;
+}
+#studio-guide .sg-chips {
+  flex: none; display: flex; gap: 6px; flex-wrap: wrap;
+  padding: 7px 12px 8px; border-top: 1px solid var(--sg-line);
+}
+#studio-guide .sg-chips button {
+  color: var(--sg-wine); font-size: 13px; line-height: 1.2;
+  background: #fffefd; border: 1px solid var(--sg-line); border-radius: 18px; min-height: 32px;
+  padding: 5px 10px; text-align: start;
+}
+#studio-guide .sg-chips button:hover {background: #f3efed; border-color: #b6a4a8}
+#studio-guide .sg-form {
+  flex: none; display: flex; align-items: center; gap: 7px; padding: 4px 12px 12px;
+}
+#studio-guide .sg-form input {
+  flex: 1; min-width: 0; min-height: 42px; border: 1px solid var(--sg-line);
+  border-radius: 9px; padding: 8px 10px; font-size: 16px; background: white; color: var(--sg-text);
+}
+#studio-guide .sg-send {
+  flex: none; min-height: 42px; padding: 7px 13px; border: 0;
+  border-radius: 9px; color: #fffaf7; background: var(--sg-wine);
+}
+@media (max-width: 600px) {
+  #studio-guide {right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom))}
+  #studio-guide .sg-trigger {width: 46px; min-width: 46px; padding: 0; justify-content: center; margin-left: auto}
+  #studio-guide .sg-trigger span {display: none}
+  #studio-guide .sg-panel {width: min(380px, calc(100vw - 24px)); height: min(520px, calc(100dvh - 82px)); margin-bottom: 7px}
+}
+@media (max-height: 560px) {
+  #studio-guide .sg-chips {flex-wrap: nowrap; overflow-x: auto}
+  #studio-guide .sg-chips button {flex: none; max-width: 210px}
+  #studio-guide .sg-header {padding-block: 5px}
+}
+@media print {#studio-guide {display: none !important}}

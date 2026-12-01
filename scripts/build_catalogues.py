@@ -1,52 +1,227 @@
+"""Build the unified static catalogue from the studio's regional source records."""
+from collections import defaultdict
+from html import escape
 import json
 from pathlib import Path
-from html import escape
+import re
+from urllib.parse import urljoin
+
 from bs4 import BeautifulSoup
-root=Path(__file__).resolve().parents[1]
-public=root/'public'
-data=json.loads((root/'content/markets.json').read_text(encoding='utf8'))
-base=(public/'index.html').read_text(encoding='utf-8-sig')
-soup=BeautifulSoup(base,'html.parser')
-header=str(soup.header).replace('src="assets/','src="/assets/').replace('href="#top"','href="/"').replace('href="#collection"','href="/#collection"').replace('href="#studio"','href="/#studio"').replace('href="#information"','href="#delivery"').replace('<button class="contact outline" data-contact="">Get in touch</button>','<a class="contact outline" href="#order">Get in touch</a>').replace('<button data-contact="">Get in touch</button>','<a href="#order">Get in touch</a>')
-footer=str(soup.footer).replace('src="assets/','src="/assets/').replace('class="footer-brand" href="#top"','class="footer-brand" href="/"')
-social='<div class="social-row"><a href="https://www.instagram.com/monfloerr/">Instagram</a><a href="https://t.me/monfloer">Telegram</a><a href="https://vk.com/monfloer">VK</a></div>'
-urls={'international':'/monfloereu/','russia':'/russia/'}
-titles={'international':'International catalogue','russia':'Russian catalogue'}
-groups={'Candles':'candles','New collection':'new','Previous collections':'previous','Jewellery archive':'archive'}
-about='Monfloér makes silver jewellery and natural soy-wax candles by hand from carefully chosen, safe materials. Limited editions allow the maker to give each piece close attention. The studio values comfort, practicality, durability and mindful consumption. Its pieces are made to bring warmth and inspiration and to express the individuality of the person who chooses them.'
-shipping={'international':'Worldwide delivery is available. Postage depends on the postal service. In-stock pieces usually dispatch in about one week, plus delivery time. Allow two to four months for individual orders, plus delivery.','russia':'Delivery across Russia is available through Russian Post, 5Post, CDEK and Boxberry. Postage depends on the carrier. Pickup in Obninsk or Moscow is available on request. Candles are made within one to two weeks after ordering. The maker occasionally accepts a limited number of custom jewellery orders, which take one to three months.'}
-def layout(title,body):
- return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#261213"><title>{escape(title)} · monfloér</title><link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/style.css"><script defer src="/language.js"></script><script defer src="/regional.js"></script></head><body id="top"><a class="skip" href="#content">Skip to content</a>{header}<main id="content">{body}</main>{footer}</body></html>'''
-def emit(url,text):
- p=public/url.strip('/')/'index.html';p.parent.mkdir(parents=True,exist_ok=True);p.write_text(text,encoding='utf8')
-def prices(p,m):
- money='€' if m=='international' else '₽'
- return (f'<span class="amount">{escape(p["price"])} {money}</span>' if p['price'] else '')+(f' <del>{escape(p["previous"])} {money}</del>' if p['previous'] else '')
-for market,ps in data.items():
- url=urls[market];other='russia' if market=='international' else 'international'
- order=f'<section class="region-end section-pad" id="delivery"><div><p class="eyebrow"><span class="rule"></span> Delivery and making times</p><p>{shipping[market]}</p></div><div id="order"><h2>Order with the studio</h2><p>Send the name of the piece in a direct message. The studio will confirm availability, payment and delivery.</p>{social}</div></section>'
- categories=list(dict.fromkeys(p['group'] for p in ps))
- nav=''.join(f'<a href="#{groups[g]}">{g}</a>' for g in categories)
- body=f'<section class="regional-intro section-pad"><a class="text-link" href="/">Monfloér studio</a><h1>{titles[market]}</h1><p>{about}</p><div class="catalogue-routes"><a href="{urls[other]}">{titles[other]}</a><a href="#delivery">Delivery and orders</a></div></section><nav class="group-nav" aria-label="Catalogue sections">{nav}</nav>'
- for group in categories:
-  subset=[p for p in ps if p['group']==group]
-  body+=f'<section id="{groups[group]}" class="regional-section section-pad"><h2>{group}</h2>'
-  if group=='Jewellery archive':body+='<p class="archive-note">Past pieces from the studio, collected as inspiration for individual orders.</p>'
-  body+='<div class="product-grid">'
-  for p in subset:
-   pageurl=url+p['key']+'/'
-   name=escape(p['name']); stock=escape(p['stock']);mat=escape(p['material']);money=prices(p,market)
-   body+=f'<a class="piece" href="{pageurl}"><div class="piece-img"><img loading="lazy" decoding="async" src="{p["images"][0]}" alt="{name}"><span class="piece-plus" aria-hidden="true">+</span></div><div class="piece-text"><h3>{name}</h3><span class="piece-price">{money}</span></div><span class="material">{mat}</span>'
-   if stock:body+=f'<span class="stock">{stock}</span>'
-   body+='</a>'
-   gallery=''.join(f'<a href="{img}" target="_blank" rel="noopener"><img src="{img}" alt="{name}" loading="lazy"></a>' for img in p['images'])
-   image_controls='<div class="photo-controls"><button type="button" class="outline" data-photo="-1">Previous photograph</button><button type="button" class="outline" data-photo="1">Next photograph</button></div>' if len(p['images'])>1 else ''
-   fields=f'<p class="piece-detail-line">{mat}</p>'
-   if p['sku']:fields+=f'<p><span>Studio reference</span> <bdi>{escape(p["sku"])}</bdi></p>'
-   if stock:fields+=f'<p class="stock">{stock}</p>'
-   if p['detail']:fields+=f'<p class="detail-description">{escape(p["detail"])}</p>'
-   product=f'<div class="crumbs"><a href="/">Monfloér</a><span>/</span><a href="{url}">{titles[market]}</a><span>/</span><a href="{url}#{groups[group]}">{group}</a></div><section class="product-page section-pad"><div class="product-gallery"><div class="photo-strip" tabindex="0" aria-label="Product photographs">{gallery}</div>{image_controls}</div><div class="product-description"><p class="eyebrow"><span class="rule"></span>{group}</p><h1>{name}</h1><p class="price-full">{money}</p>{fields}<a class="outline" href="#order">Contact the studio</a></div></section>'
-   emit(pageurl,layout(p['name'],product+order))
-  body+='</div></section>'
- emit(url,layout(titles[market],body+order))
-print('Published static pages for two markets and',sum(map(len,data.values())),'listings.')
+
+ROOT = Path(__file__).resolve().parents[1]
+PUBLIC = ROOT / "public"
+CATALOGUE = "/catalogue/"
+GROUPS = {
+    "New collection": "new",
+    "Previous collections": "previous",
+    "Candles": "candles",
+    "Jewellery archive": "archive",
+}
+MARKETS = {"international": "International", "russia": "Russia"}
+SYMBOLS = {"international": "€", "russia": "₽"}
+LEGACY = {"international": "/monfloereu/", "russia": "/russia/"}
+OFFER_FIELDS = ("price", "previous", "stock", "detail", "sku", "group")
+SHIPPING = {
+    "international": "Worldwide delivery is available. Postage depends on the postal service. In-stock pieces usually dispatch in about one week, plus delivery time. Allow two to four months for individual orders, plus delivery.",
+    "russia": "Delivery across Russia is available through Russian Post, 5Post, CDEK and Boxberry. Postage depends on the carrier. Pickup in Obninsk or Moscow is available on request. Candles are made within one to two weeks after ordering. The maker occasionally accepts a limited number of custom jewellery orders, which take one to three months.",
+}
+CATALOGUE_INTRO = "Handmade silver rings and pendants, alongside small-batch soy candles."
+
+
+def assemble(source):
+    designs = {}
+    redirects = {old: CATALOGUE for old in LEGACY.values()}
+    for market, records in source.items():
+        for record in records:
+            # Secondary images sometimes feature several designs. The named design
+            # and its primary photograph identify the matching regional listing.
+            identity = (record["name"], record["images"][0])
+            design = designs.setdefault(identity, {
+                "name": record["name"], "material": record["material"],
+                "images": [], "markets": {}, "old_urls": [],
+            })
+            if design["material"] != record["material"]:
+                raise ValueError(f"Different materials on matching listings: {identity}")
+            for image in record["images"]:
+                if image not in design["images"]:
+                    design["images"].append(image)
+            offer = {key: record[key] for key in OFFER_FIELDS}
+            if market in design["markets"] and design["markets"][market] != offer:
+                raise ValueError(f"Conflicting duplicate listings in {market}: {identity}")
+            design["markets"][market] = offer
+            design["old_urls"].append(LEGACY[market] + record["key"] + "/")
+
+    used_slugs = set()
+    for product in designs.values():
+        offers = product["markets"].values()
+        # If one market still lists the design, put it with available collections.
+        current = [offer for offer in offers if offer["stock"] != "Sold out"]
+        group = (current or list(offers))[0]["group"]
+        product["group"] = group
+        slug = re.sub(r"[^a-z0-9]+", "-", product["name"].lower()).strip("-")
+        if group == "Jewellery archive" and any(
+            other["name"] == product["name"] and other is not product for other in designs.values()
+        ):
+            slug += "-archive"
+        if slug in used_slugs:
+            raise ValueError(f"Set a distinct, descriptive slug for {product['name']}")
+        used_slugs.add(slug)
+        product["slug"] = slug
+        product["url"] = CATALOGUE + slug + "/"
+        for old_url in product.pop("old_urls"):
+            redirects[old_url] = product["url"]
+    return list(designs.values()), redirects
+
+
+def shared_chrome():
+    soup = BeautifulSoup((PUBLIC / "index.html").read_text(encoding="utf-8-sig"), "html.parser")
+    for section in (soup.header, soup.footer):
+        for img in section.select("img[src]"):
+            img["src"] = urljoin("/", img["src"])
+        for link in section.select("a[href]"):
+            href = link["href"]
+            if href == "#top":
+                if section is soup.header or "footer-brand" in link.get("class", []):
+                    link["href"] = "/"
+            elif href in ("#information", "#delivery", "#order"):
+                link["href"] = CATALOGUE + ("#order" if href == "#order" else "#delivery")
+            else:
+                link["href"] = urljoin("/", href)
+        for button in section.select("[data-contact]"):
+            button.name = "a"
+            button.attrs.pop("data-contact")
+            button["href"] = CATALOGUE + "#order"
+    return str(soup.header), str(soup.footer)
+
+
+def layout(title, body, chrome):
+    header, footer = chrome
+    return f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{escape(title)} · monfloér</title><link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/assistant.css">
+<script defer src="/silver-flow.js"></script><script defer src="/language.js"></script><script defer src="/assistant.js"></script><script defer src="/regional.js"></script>
+</head><body id="top"><a class="skip" href="#content">Skip to content</a>{header}<main id="content">{body}</main>{footer}</body></html>"""
+
+
+def money(offer, market):
+    unit = SYMBOLS[market]
+    if not offer["price"]:
+        return ""
+    old = f' <del><bdi>{escape(offer["previous"])} {unit}</bdi></del>' if offer["previous"] else ""
+    return f'<bdi class="amount">{escape(offer["price"])} {unit}</bdi>{old}'
+
+
+def card(product):
+    markets = product["markets"]
+    sold_markets = [key for key, offer in markets.items() if offer["stock"] == "Sold out"]
+    sold_out = len(sold_markets) == len(markets)
+    market = next((key for key in markets if key not in sold_markets), None)
+    if market is None:
+        market = next((key for key, offer in markets.items() if offer["price"]), next(iter(markets)))
+    offer = markets[market]
+    name = escape(product["name"])
+    amount = money(offer, market)
+    status = f'<span class="stock">{escape(offer["stock"])}</span>' if offer["stock"] else ""
+    if sold_markets and not sold_out:
+        status += "".join(
+            f'<span class="stock"><span>{MARKETS[key]}</span> · <span>Sold out</span></span>'
+            for key in sold_markets
+        )
+    kind = next(kind for kind in ("ring", "pendant", "candle") if kind in product["name"].lower().split())
+    return f"""<a class="piece" href="{product['url']}" data-piece-type="{kind}s" data-sold-out="{str(sold_out).lower()}">
+<div class="piece-img"><img loading="lazy" decoding="async" src="{product['images'][0]}" alt="{name}"><span class="piece-plus" aria-hidden="true">+</span></div>
+<div class="piece-text"><h3>{name}</h3><span class="piece-price">{amount}</span></div><span class="material">{escape(product['material'])}</span>{status}</a>"""
+
+
+def order_section():
+    destinations = "".join(f'<h3>{MARKETS[key]}</h3><p>{copy}</p>' for key, copy in SHIPPING.items())
+    return f"""<section class="region-end section-pad" id="delivery"><div>
+<h2>Delivery and making times</h2>{destinations}</div><div id="order">
+<h2>Order with the studio</h2><p>Send the name of the piece in a direct message. The studio will confirm availability, payment and delivery.</p>
+<div class="social-row"><a href="https://www.instagram.com/monfloerr/">Instagram</a><a href="https://t.me/monfloer">Telegram</a><a href="https://vk.com/monfloer">VK</a></div></div></section>"""
+
+
+def catalogue_page(products):
+    sections = defaultdict(list)
+    for product in products:
+        sections[product["group"]].append(card(product))
+    buttons = "".join(
+        f'<button type="button" data-piece-filter="{kind}" aria-pressed="{str(kind == "all").lower()}">{label}</button>'
+        for kind, label in (("all", "All pieces"), ("rings", "Rings"), ("pendants", "Pendants"), ("candles", "Candles"))
+    )
+    page = f"""<section class="regional-intro section-pad"><h1>Catalogue</h1>
+<p>{CATALOGUE_INTRO}</p><div class="catalogue-routes"><a href="#delivery">Delivery and orders</a></div></section>
+<div class="catalogue-filters" hidden>
+  <div class="filters" role="group" aria-label="Filter pieces">{buttons}</div>
+  <label class="stock-filter"><input type="checkbox" id="hide-sold-out"> <span>Hide sold-out pieces</span></label>
+  <output class="filter-count" aria-live="polite" aria-atomic="true" aria-label="Matching pieces">{len(products)}</output>
+</div>"""
+    for label, anchor in GROUPS.items():
+        note = '<p class="archive-note">Past pieces from the studio, collected as inspiration for individual orders.</p>' if anchor == "archive" else ""
+        page += f'<section class="regional-section section-pad" id="{anchor}"><h2>{label}</h2>{note}<div class="product-grid">{"".join(sections[label])}</div></section>'
+    return page + order_section()
+
+
+def product_page(product):
+    name = escape(product["name"])
+    gallery = "".join(
+        f'<a href="{image}" target="_blank" rel="noopener"><img src="{image}" alt="{name}" decoding="async" loading="{"lazy" if index else "eager"}"></a>'
+        for index, image in enumerate(product["images"])
+    )
+    controls = ""
+    if len(product["images"]) > 1:
+        controls = '<div class="photo-controls"><button type="button" class="outline" data-photo="-1">Previous photograph</button><button type="button" class="outline" data-photo="1">Next photograph</button></div>'
+    group = product["group"]
+    markets = product["markets"]
+    common = {}
+    for field in ("detail", "sku", "group"):
+        values = {offer[field] for offer in markets.values()}
+        common[field] = values.pop() if len(values) == 1 else ""
+    details = f'<p class="detail-description">{escape(common["detail"])}</p>' if common["detail"] else ""
+    if common["sku"]:
+        details += f'<p><span>Studio reference</span> <bdi>{escape(common["sku"])}</bdi></p>'
+    offers = []
+    for key, offer in markets.items():
+        region = f'<section class="market-offer"><h3>{MARKETS[key]}</h3>'
+        if offer["price"]:
+            region += f'<p class="price-full">{money(offer, key)}</p>'
+        region += f'<p class="stock">{escape(offer["stock"] or "Enquire about availability")}</p>'
+        if not common["detail"] and offer["detail"]:
+            region += f'<p class="detail-description">{escape(offer["detail"])}</p>'
+        if not common["group"]:
+            region += f'<p class="material">{escape(offer["group"])}</p>'
+        if not common["sku"] and offer["sku"]:
+            region += f'<p><span>Studio reference</span> <bdi>{escape(offer["sku"])}</bdi></p>'
+        offers.append(region + "</section>")
+    return f"""<nav class="crumbs" aria-label="Catalogue sections"><a href="/">Monfloér</a><span aria-hidden="true">/</span><a href="{CATALOGUE}">Catalogue</a><span aria-hidden="true">/</span><a href="{CATALOGUE}#{GROUPS[group]}">{group}</a></nav>
+<section class="product-page section-pad"><div class="product-gallery"><div class="photo-strip" tabindex="0" aria-label="Product photographs">{gallery}</div>{controls}</div>
+<div class="product-description"><p class="eyebrow"><span class="rule"></span>{group}</p><h1>{name}</h1><p class="piece-detail-line">{escape(product['material'])}</p>{details}
+<div class="product-offers">{"".join(offers)}</div><a class="outline" href="{CATALOGUE}#order">Contact the studio</a>
+<div class="catalogue-routes"><a href="{CATALOGUE}#delivery">Delivery and orders</a></div></div></section>"""
+
+
+def write_page(url, html):
+    directory = PUBLIC / url.strip("/")
+    directory.mkdir(exist_ok=True, parents=True)
+    (directory / "index.html").write_text(html, encoding="utf-8")
+
+
+def write_json(path, data):
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def main():
+    source = json.loads((ROOT / "content/markets.json").read_text(encoding="utf-8"))
+    products, redirects = assemble(source)
+    chrome = shared_chrome()
+    write_page(CATALOGUE, layout("Catalogue", catalogue_page(products), chrome))
+    write_page("/about/", layout("About us", (ROOT / "content/about.html").read_text(encoding="utf-8-sig"), chrome))
+    for product in products:
+        write_page(product["url"], layout(product["name"], product_page(product), chrome))
+    write_json(PUBLIC / "catalogue/products.json", products)
+    write_json(ROOT / "content/legacy-routes.json", redirects)
+    print(f"Built {len(products)} product pages and mapped {len(redirects)} legacy routes.")
+
+
+if __name__ == "__main__":
+    main()

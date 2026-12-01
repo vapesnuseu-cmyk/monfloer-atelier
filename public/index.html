@@ -12,7 +12,10 @@
   <link rel="icon" href="/assets/favicon.png">
   <link rel="preload" href="assets/fonts/instrument-serif.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="/assistant.css">
+  <script defer src="/silver-flow.js"></script>
   <script defer src="/language.js"></script>
+  <script defer src="/assistant.js"></script>
   <script defer src="catalogue.js"></script>
   <script defer src="app.js"></script>
 </head>
@@ -20,18 +23,18 @@
   <a class="skip" href="#collection">Skip to collection</a>
   <header class="masthead">
     <a class="brand" href="#top" aria-label="Monfloér home"><img src="assets/wordmark.png" alt="monfloér" width="566" height="101"></a>
-    <nav class="desktop-nav" aria-label="Main navigation"><details class="nav-catalogues"><summary>Collection</summary><div><a href="#collection">Selected pieces</a><a href="/monfloereu/">International catalogue</a><a href="/russia/">Russian catalogue</a></div></details><a href="#studio">The studio</a><a href="#information">Information</a></nav>
+    <nav class="desktop-nav" aria-label="Main navigation"><a href="/catalogue/">Catalogue</a><a href="/about/">About us</a><a href="#information">Information</a></nav>
     <div class="header-end"><label class="locale-control"><span aria-hidden="true">◎</span><select id="language-picker" aria-label="Select language" translate="no"><option value="en" lang="en">English</option><option value="zh" lang="zh">中文</option><option value="hi" lang="hi">हिन्दी</option><option value="es" lang="es">Español</option><option value="ar" lang="ar">العربية</option><option value="fr" lang="fr">Français</option><option value="bn" lang="bn">বাংলা</option><option value="pt" lang="pt">Português</option><option value="id" lang="id">Bahasa Indonesia</option><option value="ur" lang="ur">اردو</option><option value="ru" lang="ru">Русский</option></select></label><button class="contact outline" data-contact>Get in touch</button><button type="button" class="menu-switch" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><i></i><i></i></button></div>
-    <nav id="mobile-menu" hidden aria-label="Mobile navigation"><a href="#collection">Collection</a><a href="#studio">The studio</a><a href="#information">Information</a><a href="/monfloereu/">International catalogue</a><a href="/russia/">Russian catalogue</a><button data-contact>Get in touch</button></nav>
+    <nav id="mobile-menu" hidden aria-label="Mobile navigation"><a href="/catalogue/">Catalogue</a><a href="/about/">About us</a><a href="#information">Information</a><button data-contact>Get in touch</button></nav>
   </header>
   <main id="top">
     <section class="campaign" aria-label="Silver in flow campaign">
-      <picture id="campaign-image"><source media="(max-width: 700px)" srcset="assets/fold-mobile.webp"><img src="assets/fold.webp" fetchpriority="high" width="1942" height="809" alt="A folded silver loop catching the light against deep burgundy"></picture>
+      <picture id="campaign-image"><source media="(max-width: 700px)" srcset="assets/porcelain-fold-mobile.webp"><img src="assets/porcelain-fold.webp" fetchpriority="high" width="1280" height="809" alt="A folded loop of polished silver"></picture>
       <div class="campaign-copy">
         <p class="eyebrow"><span class="rule"></span> Handmade silver jewellery</p>
         <h1 data-campaign-title>Silver in<br><em>flow.</em></h1>
         <p class="intro" data-full-phrase="Sculptural rings and pendants, made by hand in small editions.">Sculptural rings and pendants, <br>made by hand in small editions.</p>
-        <a class="primary" href="#collection">Explore the collection</a>
+        <a class="primary" href="/catalogue/">Explore the collection</a>
       </div>
       <div class="study-controls">
         <div class="study-index" aria-hidden="true"><span id="current-study">01</span><span class="index-rule"></span><span>02</span></div>
@@ -41,28 +44,25 @@
     </section>
     <section id="collection" class="collection section-pad">
       <div class="section-top"><div><p class="eyebrow"><span class="rule"></span> The collection</p><h2 data-full-phrase="Selected pieces">Selected <em>pieces.</em></h2></div>
-        <div class="filters" role="group" aria-label="Filter pieces"><button aria-pressed="true" data-filter="All">All pieces</button><button aria-pressed="false" data-filter="Rings">Rings</button><button aria-pressed="false" data-filter="Pendants">Pendants</button></div>
+        <a class="outline" href="/catalogue/">Explore the collection</a>
       </div>
       <div id="grid" class="product-grid"></div>
-      <noscript><p>Browse the complete collection in the <a href="/monfloereu/">original international catalogue</a>.</p></noscript>
-      <div class="more-row"><button id="show-more" class="outline" hidden>View more pieces</button></div>
-    <div class="catalogue-routes"><a href="/monfloereu/">International catalogue</a><a href="/russia/">Russian catalogue</a></div>
+      <noscript><a href="/catalogue/">Catalogue</a></noscript>
     </section>
     <section id="studio" class="studio section-pad">
       <div class="studio-photo"><img loading="lazy" src="assets/studio.webp" alt="A hand wearing a silver ring holds two Monfloér soy-wax candles" width="825" height="1100"></div>
-      <div class="studio-copy"><p class="eyebrow"><span class="rule"></span> The studio</p><h2 data-full-phrase="In the maker’s hands.">In the maker’s<br><em>hands.</em></h2><p>From a silver ring to a jar of scented soy wax, every Monfloér piece begins at the workbench. The studio works in small batches, giving each curve and finish its own attention.</p><p>Some forms become a collection. Others begin with a conversation about a piece made just for you.</p><button class="outline" data-contact>Speak with the studio</button></div>
+      <div class="studio-copy"><p class="eyebrow"><span class="rule"></span> The studio</p><h2 data-full-phrase="In the maker’s hands.">In the maker’s<br><em>hands.</em></h2><p>From a silver ring to a jar of scented soy wax, every Monfloér piece begins at the workbench. The studio works in small batches, giving each curve and finish its own attention.</p><p>Some forms become a collection. Others begin with a conversation about a piece made just for you.</p><a class="outline" href="/about/">About us</a></div>
     </section>
     <section id="information" class="information section-pad"><div><p class="eyebrow"><span class="rule"></span> Information</p><h2 data-full-phrase="Before you order.">Before you <em>order.</em></h2></div>
       <div class="questions">
         <details open><summary>How do I order a piece?</summary><p>Message the studio with the name of the piece you love. The maker will confirm its availability, sizing, payment and delivery with you.</p><button class="text-link" data-contact>Contact the studio</button></details>
         <details><summary>Where do you ship?</summary><p>Monfloér offers worldwide delivery. In-stock pieces usually take about one week to dispatch. Transit time and postage depend on your destination and postal service.</p></details>
         <details><summary>Can I request a custom piece?</summary><p>The studio accepts a limited number of individual orders. Allow two to four months for making, plus delivery. Send a reference from the collection and your preferred size to start the conversation.</p></details>
-        <details><summary>Where can I find the candles?</summary><p>The Russian catalogue includes the studio’s natural soy-wax candles and local delivery information.</p><a class="text-link" href="/russia/">Visit the Russian catalogue</a></details>
+        <details><summary>Where can I find the candles?</summary><a class="text-link" href="/catalogue/#candles">Candles</a></details>
       </div>
     </section>
   </main>
-  <footer><a class="footer-brand" href="#top" aria-label="Monfloér home"><img src="assets/wordmark.png" loading="lazy" alt="monfloér"></a><div class="footer-links"><a href="https://www.instagram.com/monfloerr/">Instagram</a><a href="https://t.me/monfloer">Telegram</a><a href="https://vk.com/monfloer">VK</a><a href="/monfloereu/">International catalogue</a><a href="/russia/">Russian catalogue</a><a href="#top">Back to top</a></div><p>© monfloér</p></footer>
-  <dialog id="detail-dialog"><button class="close-x" aria-label="Close piece details">×</button><div class="detail-body"></div></dialog>
-  <dialog id="contact-dialog"><button class="close-x" aria-label="Close studio contact">×</button><div class="contact-content"><p class="eyebrow"><span class="rule"></span> Monfloér studio</p><h2 data-full-phrase="Get in touch">Get in <em>touch.</em></h2><p id="enquiry-copy">For orders, sizing or a bespoke piece, send a message directly to the studio.</p><div class="enquiry-note" hidden><label for="enquiry-text">Your enquiry</label><textarea id="enquiry-text" rows="3"></textarea><button class="text-link" id="copy-note">Copy message</button><span id="copy-status" role="status"></span></div><div class="contact-links"><a class="primary" href="https://www.instagram.com/monfloerr/" target="_blank" rel="noopener">Open Instagram</a><a class="outline" href="https://t.me/monfloer" target="_blank" rel="noopener">Open Telegram</a><a class="outline" href="https://vk.com/monfloer" target="_blank" rel="noopener">Open VK</a></div></div></dialog>
+  <footer><a class="footer-brand" href="#top" aria-label="Monfloér home"><img src="assets/wordmark.png" loading="lazy" alt="monfloér"></a><div class="footer-links"><a href="https://www.instagram.com/monfloerr/">Instagram</a><a href="https://t.me/monfloer">Telegram</a><a href="https://vk.com/monfloer">VK</a><a href="/catalogue/">Catalogue</a><a href="/about/">About us</a><a href="#top">Back to top</a></div><label class="flow-preference"><input type="checkbox" id="flow-motion" checked> <span>Animate background</span></label><p>© monfloér</p></footer>
+  <dialog id="contact-dialog"><button class="close-x" aria-label="Close studio contact">×</button><div class="contact-content"><p class="eyebrow"><span class="rule"></span> Monfloér studio</p><h2 data-full-phrase="Get in touch">Get in <em>touch.</em></h2><p id="enquiry-copy">For orders, sizing or a bespoke piece, send a message directly to the studio.</p><div class="contact-links"><a class="primary" href="https://www.instagram.com/monfloerr/" target="_blank" rel="noopener">Open Instagram</a><a class="outline" href="https://t.me/monfloer" target="_blank" rel="noopener">Open Telegram</a><a class="outline" href="https://vk.com/monfloer" target="_blank" rel="noopener">Open VK</a></div></div></dialog>
 </body></html>
 

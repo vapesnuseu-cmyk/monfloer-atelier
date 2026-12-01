@@ -1,0 +1,1273 @@
+[
+  {
+    "name": "Wave Pendant",
+    "material": "Silver",
+    "images": [
+      "/assets/pieces/wave-pendant.webp"
+    ],
+    "markets": {
+      "international": {
+        "price": "100",
+        "previous": "",
+        "stock": "",
+        "detail": "An 80 cm cord is included.",
+        "sku": "",
+        "group": "New collection"
+      },
+      "russia": {
+        "price": "8500",
+        "previous": "",
+        "stock": "",
+        "detail": "An 80 cm cord is included.",
+        "sku": "",
+        "group": "New collection"
+      }
+    },
+    "group": "New collection",
+    "slug": "wave-pendant",
+    "url": "/catalogue/wave-pendant/"
+  },
+  {
+    "name": "X Ring",
+    "material": "Silver",
+    "images": [
+      "/assets/pieces/x-ring.webp",
+      "/assets/pieces/x-ring-detail.webp",
+      "/assets/catalogues/55710861a0fdd6.webp"
+    ],
+    "markets": {
+      "international": {
+        "price": "50",
+        "previous": "",
+        "stock": "",
+        "detail": "Inner diameter 19 mm. Inner circumference 59.7 mm.",
+        "sku": "",
+        "group": "New collection"
+      },
+      "russia": {
+        "price": "4100",
+        "previous": "",
+        "stock": "",
+        "detail": "Size 19.",
+        "sku": "",
+        "group": "New collection"
+      }
+    },
+    "group": "New collection",
+    "slug": "x-ring",
+    "url": "/catalogue/x-ring/"
+  },
+  {
+    "name": "Flower Ring",
+    "material": "Silver",
+    "images": [
+      "/assets/pieces/flower-ring.webp",
+      "/assets/pieces/flower-ring-detail.webp"
+    ],
+    "markets": {
+      "international": {
+        "price": "65",
+        "previous": "",
+        "stock": "",
+        "detail": "Inner diameter 18 mm. Inner circumference 56.5 mm.",
+        "sku": "",
+        "group": "New collection"
+      },
+      "russia": {
+        "price": "5700",
+        "previous": "",
+        "stock": "",
+        "detail": "Size 18.",
+        "sku": "",
+        "group": "New collection"
+      }
+    },
+    "group": "New collection",
+    "slug": "flower-ring",
+    "url": "/catalogue/flower-ring/"
+  },
+  {
+    "name": "XX Ring",
+    "material": "Silver",
+    "images": [
+      "/assets/pieces/xx-ring.webp",
+      "/assets/pieces/xx-ring-detail.webp"
+    ],
+    "markets": {
+      "international": {
+        "price": "45",
+        "previous": "",
+        "stock": "",
+        "detail": "Inner diameter 17.25 mm. Inner circumference 54.2 mm.",
+        "sku": "",
+        "group": "New collection"
+      },
+      "russia": {
+        "price": "4000",
+        "previous": "",
+        "stock": "",
+        "detail": "Size 17.25.",
+        "sku": "",
+        "group": "New collection"
+      }
+    },
+    "group": "New collection",
+    "slug": "xx-ring",
+    "url": "/catalogue/xx-ring/"
+  },
+  {
+    "name": "Wave I Ring",
+    "material": "Silver",
+    "images": [
+      "/assets/pieces/wave-i-ring.webp"
+    ],
+    "markets": {
+      "international": {
+        "price": "50",
+        "previous": "",
+        "stock": "",
+        "detail": "Inner diameter 18 mm. Inner circumference 56.5 mm.",
+        "sku": "",
+        "group": "New collection"
+      },
+      "russia": {
+        "price": "4200",
+        "previous": "",
+        "stock": "",
+        "detail": "Size 18.",
+        "sku": "",
+        "group": "New collection"
+      }
+    },
+    "group": "New collection",
+    "slug": "wave-i-ring",
+    "url": "/catalogue/wave-i-ring/"
+  },
+  {
+    "name": "Wave II Ring",
+    "material": "Silver",
+    "images": [
+      "/assets/pieces/wave-ii-ring.webp",
+      "/assets/pieces/wave-ii-ring-detail.webp"
+    ],
+    "markets": {
+      "international": {
+        "price": "45",
+        "previous": "",
+        "stock": "",
+        "detail": "Inner diameter 18 mm. Inner circumference 56.5 mm.",
+        "sku": "",
+        "group": "New collection"
+      },
+      "russia": {
+        "price": "4000",
+        "previous": "",
+        "stock": "",
+        "detail": "Size 18.",
+        "sku": "",
+        "group": "New collection"
+      }
+    },
+    "group": "New collection",
+    "slug": "wave-ii-ring",
+    "url": "/catalogue/wave-ii-ring/"
+  },
+  {
+    "name": "Double Wave Ring",
+    "material": "Silver",
+    "images": [
+      "/assets/pieces/double-wave-ring.webp"
+    ],
+    "markets": {
+      "international": {
+        "price": "55",
+        "previous": "",
+        "stock": "",
+        "detail": "Inner diameter 19 mm. Inner circumference 59.7 mm.",
+        "sku": "",
+        "group": "New collection"
+      },
+      "russia": {
+        "price": "4600",
+        "previous": "",
+        "stock": "",
+        "detail": "Size 19.",
+        "sku": "",
+        "group": "New collection"
+      }
+    },
+    "group": "New collection",
+    "slug": "double-wave-ring",
+    "url": "/catalogue/double-wave-ring/"
+  },
+  {
+    "name": "Wave III Ring",
+    "material": "Silver",
+    "images": [
+      "/assets/catalogues/466a4ab34b6b5d.webp"
+    ],
+    "markets": {
+      "international": {
+        "price": "",
+        "previous": "",
+        "stock": "Sold out",
+        "detail": "Inner diameter 17.25 mm. Inner circumference 54.2 mm.",
+        "sku": "",
+        "group": "New collection"
+      },
+      "russia": {
+        "price": "3500",
+        "previous": "",
+        "stock": "Sold out",
+        "detail": "Size 17.25.",
+        "sku": "",
+        "group": "New collection"
+      }
+    },
+    "group": "New collection",
+    "slug": "wave-iii-ring",
+    "url": "/catalogue/wave-iii-ring/"
+  },
+  {
+    "name": "Spiral Ring",
+    "material": "Silver",
+    "images": [
+      "/assets/catalogues/368476f142c24a.webp"
+    ],
+    "markets": {
+      "international": {
+        "price": "",
+        "previous": "",
+        "stock": "Sold out",
+        "detail": "Inner diameter 17.5 mm. Inner circumference 55.0 mm.",
+        "sku": "",
+        "group": "New collection"
+      },
+      "russia": {
+        "price": "",
+        "previous": "",
+        "stock": "Sold out",
+        "detail": "Size 17.5.",
+        "sku": "",
+        "group": "New collection"
+      }
+    },
+    "group": "New collection",
+    "slug": "spiral-ring",
+    "url": "/catalogue/spiral-ring/"
+  },
+  {
+    "name": "Overlay Ring",
+    "material": "Silver",
+    "images": [
+      "/assets/catalogues/47e32e64d06387.webp"
+    ],
+    "markets": {
+      "international": {
+        "price": "",
+        "previous": "",
+        "stock": "Sold out",
+        "detail": "Inner diameter 17.25 mm. Inner circumference 54.2 mm.",
+        "sku": "",
+        "group": "New collection"
+      },
+      "russia": {
+        "price": "",
+        "previous": "",
+        "stock": "Sold out",
+        "detail": "Size 17.25.",
+        "sku": "",
+        "group": "New collection"
+      }
+    },
+    "group": "New collection",
+    "slug": "overlay-ring",
+    "url": "/catalogue/overlay-ring/"
+  },
+  {
+    "name": "Waves Pendant",
+    "material": "Silver",
+    "images": [
+      "/assets/pieces/waves-pendant.webp"
+    ],
+    "markets": {
+      "international": {
+        "price": "55",
+        "previous": "",
+        "stock": "",
+        "detail": "An 80 cm cord is included.",
+        "sku": "",
+        "group": "Previous collections"
+      },
+      "russia": {
+        "price": "4700",
+        "previous": "",
+        "stock": "",
+        "detail": "",
+        "sku": "",
+        "group": "Previous collections"
+      }
+    },
+    "group": "Previous collections",
+    "slug": "waves-pendant",
+    "url": "/catalogue/waves-pendant/"
+  },
+  {
+    "name": "Waves II Pendant",
+    "material": "Silver",
+    "images": [
+      "/assets/pieces/waves-ii-pendant.webp"
+    ],
+    "markets": {
+      "international": {
+        "price": "65",
+        "previous": "",
+        "stock": "",
+        "detail": "An 80 cm cord is included.",
+        "sku": "",
+        "group": "Previous collections"
+      },
+      "russia": {
+        "price": "5600",
+        "previous": "",
+        "stock": "",
+        "detail": "",
+        "sku": "",
+        "group": "Previous collections"
+      }
+    },
+    "group": "Previous collections",
+    "slug": "waves-ii-pendant",
+    "url": "/catalogue/waves-ii-pendant/"
+  },
+  {
+    "name": "Flower Pendant",
+    "material": "Silver",
+    "images": [
+      "/assets/pieces/flower-pendant.webp"
+    ],
+    "markets": {
+      "international": {
+        "price": "95",
+        "previous": "",
+        "stock": "",
+        "detail": "An 80 cm cord is included.",
+        "sku": "",
+        "group": "Previous collections"
+      },
+      "russia": {
+        "price": "8000",
+        "previous": "",
+        "stock": "",
+        "detail": "",
+        "sku": "",
+        "group": "Previous collections"
+      }
+    },
+    "group": "Previous collections",
+    "slug": "flower-pendant",
+    "url": "/catalogue/flower-pendant/"
+  },
+  {
+    "name": "Pendant No. 15",
+    "material": "Silver",
+    "images": [
+      "/assets/pieces/pendant-no-15.webp",
+      "/assets/pieces/pendant-no-15-detail.webp",
+      "/assets/catalogues/85c262889be2e1.webp"
+    ],
+    "markets": {
+      "international": {
+        "price": "35",
+        "previous": "45",
+        "stock": "",
+        "detail": "An 80 cm cord is included.",
+        "sku": "",
+        "group": "Previous collections"
+      },
+      "russia": {
+        "price": "2700",
+        "previous": "3500",
+        "stock": "",
+        "detail": "An 80 cm cord is included.",
+        "sku": "",
+        "group": "Previous collections"
+      }
+    },
+    "group": "Previous collections",
+    "slug": "pendant-no-15",
+    "url": "/catalogue/pendant-no-15/"
+  },
+  {
+    "name": "Drops Connection Ring",
+    "material": "Silver",
+    "images": [
+      "/assets/pieces/drops-connection-ring.webp",
+      "/assets/pieces/drops-connection-ring-detail.webp"
+    ],
+    "markets": {
+      "international": {
+        "price": "35",
+        "previous": "",
+        "stock": "",
+        "detail": "Approximate size 18.25. Adjustable by one size in either direction.",
+        "sku": "0.36",
+        "group": "Previous collections"
+      },
+      "russia": {
+        "price": "3000",
+        "previous": "",
+        "stock": "",
+        "detail": "Size 18.25. The flexible band can be made slightly smaller or larger by hand.",
+        "sku": "0.36",
+        "group": "Previous collections"
+      }
+    },
+    "group": "Previous collections",
+    "slug": "drops-connection-ring",
+    "url": "/catalogue/drops-connection-ring/"
+  },
+  {
+    "name": "Waves Connection Ring",
+    "material": "Silver",
+    "images": [
+      "/assets/pieces/waves-connection-ring.webp",
+      "/assets/pieces/waves-connection-ring-detail.webp",
+      "/assets/catalogues/91bbc29825c10e.webp"
+    ],
+    "markets": {
+      "international": {
+        "price": "55",
+        "previous": "",
+        "stock": "",
+        "detail": "Size 17.75. Can be enlarged by one size.",
+        "sku": "",
+        "group": "Previous collections"
+      },
+      "russia": {
+        "price": "4500",
+        "previous": "",
+        "stock": "",
+        "detail": "Size 17.75. The flexible band can be made slightly larger by hand.",
+        "sku": "",
+        "group": "Previous collections"
+      }
+    },
+    "group": "Previous collections",
+    "slug": "waves-connection-ring",
+    "url": "/catalogue/waves-connection-ring/"
+  },
+  {
+    "name": "Drops II Ring",
+    "material": "Silver",
+    "images": [
+      "/assets/pieces/drops-ii-ring.webp"
+    ],
+    "markets": {
+      "international": {
+        "price": "115",
+        "previous": "",
+        "stock": "",
+        "detail": "Size 19.75.",
+        "sku": "",
+        "group": "Previous collections"
+      },
+      "russia": {
+        "price": "10000",
+        "previous": "",
+        "stock": "",
+        "detail": "Size 19.75. Resizing available on request.",
+        "sku": "",
+        "group": "Previous collections"
+      }
+    },
+    "group": "Previous collections",
+    "slug": "drops-ii-ring",
+    "url": "/catalogue/drops-ii-ring/"
+  },
+  {
+    "name": "Ring No. 24",
+    "material": "Silver",
+    "images": [
+      "/assets/pieces/ring-no-24.webp",
+      "/assets/pieces/ring-no-24-detail.webp"
+    ],
+    "markets": {
+      "international": {
+        "price": "35",
+        "previous": "45",
+        "stock": "",
+        "detail": "Size 17.75.",
+        "sku": "",
+        "group": "Previous collections"
+      },
+      "russia": {
+        "price": "3000",
+        "previous": "3700",
+        "stock": "",
+        "detail": "Size 17.75. Resizing available on request.",
+        "sku": "",
+        "group": "Previous collections"
+      }
+    },
+    "group": "Previous collections",
+    "slug": "ring-no-24",
+    "url": "/catalogue/ring-no-24/"
+  },
+  {
+    "name": "Ring No. 25",
+    "material": "Silver",
+    "images": [
+      "/assets/pieces/ring-no-25.webp",
+      "/assets/pieces/ring-no-25-detail.webp",
+      "/assets/catalogues/0c92bc09d76113.webp",
+      "/assets/catalogues/ef2d6fbd094540.webp"
+    ],
+    "markets": {
+      "international": {
+        "price": "50",
+        "previous": "65",
+        "stock": "",
+        "detail": "Size 17.25.",
+        "sku": "",
+        "group": "Previous collections"
+      },
+      "russia": {
+        "price": "4100",
+        "previous": "5900",
+        "stock": "",
+        "detail": "Size 17.25. Resizing available on request.",
+        "sku": "",
+        "group": "Previous collections"
+      }
+    },
+    "group": "Previous collections",
+    "slug": "ring-no-25",
+    "url": "/catalogue/ring-no-25/"
+  },
+  {
+    "name": "Ring No. 26",
+    "material": "Silver",
+    "images": [
+      "/assets/pieces/ring-no-26.webp",
+      "/assets/pieces/ring-no-26-detail.webp",
+      "/assets/catalogues/59b77476d06180.webp"
+    ],
+    "markets": {
+      "international": {
+        "price": "70",
+        "previous": "95",
+        "stock": "",
+        "detail": "Size 18.75. Resizing available on request.",
+        "sku": "",
+        "group": "Previous collections"
+      },
+      "russia": {
+        "price": "6000",
+        "previous": "8000",
+        "stock": "",
+        "detail": "Size 18.75. Resizing available on request.",
+        "sku": "",
+        "group": "Previous collections"
+      }
+    },
+    "group": "Previous collections",
+    "slug": "ring-no-26",
+    "url": "/catalogue/ring-no-26/"
+  },
+  {
+    "name": "Ring No. 5",
+    "material": "Silver",
+    "images": [
+      "/assets/pieces/ring-no-5.webp"
+    ],
+    "markets": {
+      "international": {
+        "price": "75",
+        "previous": "95",
+        "stock": "",
+        "detail": "Size 17.75.",
+        "sku": "",
+        "group": "Previous collections"
+      },
+      "russia": {
+        "price": "6350",
+        "previous": "8000",
+        "stock": "",
+        "detail": "Size 17.75. Resizing available on request.",
+        "sku": "",
+        "group": "Previous collections"
+      }
+    },
+    "group": "Previous collections",
+    "slug": "ring-no-5",
+    "url": "/catalogue/ring-no-5/"
+  },
+  {
+    "name": "Drops Pendant",
+    "material": "Silver",
+    "images": [
+      "/assets/catalogues/99b927bcbd7bd0.webp",
+      "/assets/catalogues/d4355b301a17c0.webp",
+      "/assets/catalogues/2be4d7d39ed5d3.webp",
+      "/assets/catalogues/03f0d07de2a303.webp",
+      "/assets/catalogues/a2d746dbab270d.webp"
+    ],
+    "markets": {
+      "international": {
+        "price": "",
+        "previous": "",
+        "stock": "Sold out",
+        "detail": "An 80 cm cord is included.",
+        "sku": "",
+        "group": "Jewellery archive"
+      },
+      "russia": {
+        "price": "",
+        "previous": "",
+        "stock": "Sold out",
+        "detail": "An 80 cm cord is included.",
+        "sku": "",
+        "group": "Jewellery archive"
+      }
+    },
+    "group": "Jewellery archive",
+    "slug": "drops-pendant",
+    "url": "/catalogue/drops-pendant/"
+  },
+  {
+    "name": "Heart Pendant",
+    "material": "Silver",
+    "images": [
+      "/assets/catalogues/06d11b94ce20ef.webp",
+      "/assets/catalogues/670984f04879d9.webp",
+      "/assets/catalogues/d74a5758223aed.webp"
+    ],
+    "markets": {
+      "international": {
+        "price": "",
+        "previous": "",
+        "stock": "Sold out",
+        "detail": "An 80 cm cord is included.",
+        "sku": "",
+        "group": "Jewellery archive"
+      },
+      "russia": {
+        "price": "",
+        "previous": "",
+        "stock": "Sold out",
+        "detail": "An 80 cm cord is included.",
+        "sku": "",
+        "group": "Jewellery archive"
+      }
+    },
+    "group": "Jewellery archive",
+    "slug": "heart-pendant",
+    "url": "/catalogue/heart-pendant/"
+  },
+  {
+    "name": "Flower Pendant",
+    "material": "Silver",
+    "images": [
+      "/assets/catalogues/997485e3b655f3.webp",
+      "/assets/catalogues/cf362adc45dd5b.webp",
+      "/assets/catalogues/493562cfa1fb15.webp",
+      "/assets/catalogues/85c262889be2e1.webp"
+    ],
+    "markets": {
+      "international": {
+        "price": "",
+        "previous": "",
+        "stock": "Sold out",
+        "detail": "An 80 cm cord is included.",
+        "sku": "",
+        "group": "Jewellery archive"
+      },
+      "russia": {
+        "price": "",
+        "previous": "",
+        "stock": "Sold out",
+        "detail": "An 80 cm cord is included.",
+        "sku": "",
+        "group": "Jewellery archive"
+      }
+    },
+    "group": "Jewellery archive",
+    "slug": "flower-pendant-archive",
+    "url": "/catalogue/flower-pendant-archive/"
+  },
+  {
+    "name": "Heart II Pendant",
+    "material": "Silver",
+    "images": [
+      "/assets/catalogues/4c47d5f8bed051.webp",
+      "/assets/catalogues/aa8fbc092e7424.webp",
+      "/assets/catalogues/d74a5758223aed.webp"
+    ],
+    "markets": {
+      "international": {
+        "price": "",
+        "previous": "",
+        "stock": "Sold out",
+        "detail": "An 80 cm cord is included.",
+        "sku": "",
+        "group": "Jewellery archive"
+      },
+      "russia": {
+        "price": "",
+        "previous": "",
+        "stock": "Sold out",
+        "detail": "An 80 cm cord is included.",
+        "sku": "",
+        "group": "Jewellery archive"
+      }
+    },
+    "group": "Jewellery archive",
+    "slug": "heart-ii-pendant",
+    "url": "/catalogue/heart-ii-pendant/"
+  },
+  {
+    "name": "Wave Pendant",
+    "material": "Silver",
+    "images": [
+      "/assets/catalogues/137799f46033ff.webp",
+      "/assets/catalogues/2002d4807e4b95.webp",
+      "/assets/catalogues/d74a5758223aed.webp"
+    ],
+    "markets": {
+      "international": {
+        "price": "",
+        "previous": "",
+        "stock": "Sold out",
+        "detail": "An 80 cm cord is included.",
+        "sku": "",
+        "group": "Jewellery archive"
+      },
+      "russia": {
+        "price": "",
+        "previous": "",
+        "stock": "Sold out",
+        "detail": "An 80 cm cord is included.",
+        "sku": "",
+        "group": "Jewellery archive"
+      }
+    },
+    "group": "Jewellery archive",
+    "slug": "wave-pendant-archive",
+    "url": "/catalogue/wave-pendant-archive/"
+  },
+  {
+    "name": "Pendant No. 17",
+    "material": "Silver",
+    "images": [
+      "/assets/catalogues/ce18c2d9527b2c.webp",
+      "/assets/catalogues/6cb5fd1116f83d.webp",
+      "/assets/catalogues/25154811bf0c5e.webp"
+    ],
+    "markets": {
+      "international": {
+        "price": "",
+        "previous": "",
+        "stock": "Sold out",
+        "detail": "An 80 cm cord is included.",
+        "sku": "",
+        "group": "Jewellery archive"
+      },
+      "russia": {
+        "price": "",
+        "previous": "",
+        "stock": "Sold out",
+        "detail": "An 80 cm cord is included.",
+        "sku": "",
+        "group": "Jewellery archive"
+      }
+    },
+    "group": "Jewellery archive",
+    "slug": "pendant-no-17",
+    "url": "/catalogue/pendant-no-17/"
+  },
+  {
+    "name": "Ring No. 21",
+    "material": "Silver",
+    "images": [
+      "/assets/catalogues/c4e6219a2d9bd3.webp",
+      "/assets/catalogues/30488fdf499d21.webp"
+    ],
+    "markets": {
+      "international": {
+        "price": "",
+        "previous": "",
+        "stock": "Sold out",
+        "detail": "Size 15.25.",
+        "sku": "",
+        "group": "Jewellery archive"
+      },
+      "russia": {
+        "price": "",
+        "previous": "",
+        "stock": "Sold out",
+        "detail": "Size 15.25.",
+        "sku": "",
+        "group": "Jewellery archive"
+      }
+    },
+    "group": "Jewellery archive",
+    "slug": "ring-no-21",
+    "url": "/catalogue/ring-no-21/"
+  },
+  {
+    "name": "Ring No. 20",
+    "material": "Silver",
+    "images": [
+      "/assets/catalogues/2ddb75ff3c4129.webp",
+      "/assets/catalogues/7a7ba8c2cf25ef.webp"
+    ],
+    "markets": {
+      "international": {
+        "price": "",
+        "previous": "",
+        "stock": "Sold out",
+        "detail": "Size 15.75.",
+        "sku": "",
+        "group": "Jewellery archive"
+      },
+      "russia": {
+        "price": "",
+        "previous": "",
+        "stock": "Sold out",
+        "detail": "Size 15.75.",
+        "sku": "",
+        "group": "Jewellery archive"
+      }
+    },
+    "group": "Jewellery archive",
+    "slug": "ring-no-20",
+    "url": "/catalogue/ring-no-20/"
+  },
+  {
+    "name": "Ring No. 22",
+    "material": "Silver",
+    "images": [
+      "/assets/catalogues/b9ad43b3157cf8.webp",
+      "/assets/catalogues/c6fb6b307a7b86.webp"
+    ],
+    "markets": {
+      "international": {
+        "price": "",
+        "previous": "",
+        "stock": "Sold out",
+        "detail": "Size 17.5. Resizing available on request.",
+        "sku": "",
+        "group": "Jewellery archive"
+      },
+      "russia": {
+        "price": "",
+        "previous": "",
+        "stock": "Sold out",
+        "detail": "Size 17.5. Resizing available on request.",
+        "sku": "",
+        "group": "Jewellery archive"
+      }
+    },
+    "group": "Jewellery archive",
+    "slug": "ring-no-22",
+    "url": "/catalogue/ring-no-22/"
+  },
+  {
+    "name": "Ring No. 23",
+    "material": "Silver",
+    "images": [
+      "/assets/catalogues/4620ce5bbabe7d.webp",
+      "/assets/catalogues/944087a3e6fc66.webp"
+    ],
+    "markets": {
+      "international": {
+        "price": "",
+        "previous": "",
+        "stock": "Sold out",
+        "detail": "Size 17.25.",
+        "sku": "",
+        "group": "Jewellery archive"
+      },
+      "russia": {
+        "price": "",
+        "previous": "",
+        "stock": "Sold out",
+        "detail": "Size 17.25.",
+        "sku": "",
+        "group": "Jewellery archive"
+      }
+    },
+    "group": "Jewellery archive",
+    "slug": "ring-no-23",
+    "url": "/catalogue/ring-no-23/"
+  },
+  {
+    "name": "Drops Ring",
+    "material": "Silver",
+    "images": [
+      "/assets/catalogues/58952139187156.webp",
+      "/assets/catalogues/d780fa5ee5d7b6.webp",
+      "/assets/catalogues/909e52c666a5ec.webp",
+      "/assets/catalogues/03dab32709e63b.webp"
+    ],
+    "markets": {
+      "international": {
+        "price": "",
+        "previous": "",
+        "stock": "Sold out",
+        "detail": "Size 18. Resizing available on request.",
+        "sku": "",
+        "group": "Jewellery archive"
+      },
+      "russia": {
+        "price": "6200",
+        "previous": "",
+        "stock": "",
+        "detail": "Size 18. Resizing available on request.",
+        "sku": "",
+        "group": "Previous collections"
+      }
+    },
+    "group": "Previous collections",
+    "slug": "drops-ring",
+    "url": "/catalogue/drops-ring/"
+  },
+  {
+    "name": "Waves Ring",
+    "material": "Silver",
+    "images": [
+      "/assets/catalogues/eee588ef412201.webp",
+      "/assets/catalogues/476a70af82c2e1.webp"
+    ],
+    "markets": {
+      "international": {
+        "price": "",
+        "previous": "",
+        "stock": "Sold out",
+        "detail": "Size 16. Resizing available on request.",
+        "sku": "0.34",
+        "group": "Jewellery archive"
+      },
+      "russia": {
+        "price": "",
+        "previous": "",
+        "stock": "Sold out",
+        "detail": "Size 16. Resizing available on request.",
+        "sku": "0.34",
+        "group": "Previous collections"
+      }
+    },
+    "group": "Jewellery archive",
+    "slug": "waves-ring",
+    "url": "/catalogue/waves-ring/"
+  },
+  {
+    "name": "Connection Ring",
+    "material": "Silver",
+    "images": [
+      "/assets/catalogues/a5272f5b96cf7f.webp",
+      "/assets/catalogues/701137646f2a96.webp"
+    ],
+    "markets": {
+      "international": {
+        "price": "",
+        "previous": "",
+        "stock": "Sold out",
+        "detail": "Size 16.75. The flexible band can be made slightly smaller or larger by hand.",
+        "sku": "0.35",
+        "group": "Jewellery archive"
+      },
+      "russia": {
+        "price": "",
+        "previous": "",
+        "stock": "Sold out",
+        "detail": "Size 16.75. The flexible band can be made slightly smaller or larger by hand.",
+        "sku": "0.35",
+        "group": "Previous collections"
+      }
+    },
+    "group": "Jewellery archive",
+    "slug": "connection-ring",
+    "url": "/catalogue/connection-ring/"
+  },
+  {
+    "name": "Connection II Ring",
+    "material": "Silver",
+    "images": [
+      "/assets/catalogues/058086859e94ce.webp",
+      "/assets/catalogues/23027ace18d0f0.webp"
+    ],
+    "markets": {
+      "international": {
+        "price": "",
+        "previous": "",
+        "stock": "Sold out",
+        "detail": "Size 18. The flexible band can be made slightly smaller or larger by hand.",
+        "sku": "0.37",
+        "group": "Jewellery archive"
+      },
+      "russia": {
+        "price": "3600",
+        "previous": "",
+        "stock": "",
+        "detail": "Size 18. The flexible band can be made slightly smaller or larger by hand.",
+        "sku": "0.37",
+        "group": "Previous collections"
+      }
+    },
+    "group": "Previous collections",
+    "slug": "connection-ii-ring",
+    "url": "/catalogue/connection-ii-ring/"
+  },
+  {
+    "name": "Connection III Ring",
+    "material": "Silver",
+    "images": [
+      "/assets/catalogues/76faa1e510744e.webp",
+      "/assets/catalogues/9e2e77e8e50282.webp"
+    ],
+    "markets": {
+      "international": {
+        "price": "",
+        "previous": "",
+        "stock": "Sold out",
+        "detail": "Size 20. The flexible band can be made slightly smaller or larger by hand.",
+        "sku": "",
+        "group": "Jewellery archive"
+      },
+      "russia": {
+        "price": "3000",
+        "previous": "",
+        "stock": "",
+        "detail": "Size 20. The flexible band can be made slightly smaller or larger by hand.",
+        "sku": "",
+        "group": "Previous collections"
+      }
+    },
+    "group": "Previous collections",
+    "slug": "connection-iii-ring",
+    "url": "/catalogue/connection-iii-ring/"
+  },
+  {
+    "name": "Ring No. 9",
+    "material": "Silver",
+    "images": [
+      "/assets/catalogues/9aca1ba9225252.webp"
+    ],
+    "markets": {
+      "international": {
+        "price": "",
+        "previous": "",
+        "stock": "Sold out",
+        "detail": "Size 17.75. Resizing available on request.",
+        "sku": "",
+        "group": "Jewellery archive"
+      },
+      "russia": {
+        "price": "",
+        "previous": "",
+        "stock": "Sold out",
+        "detail": "Size 17.75. Resizing available on request.",
+        "sku": "",
+        "group": "Jewellery archive"
+      }
+    },
+    "group": "Jewellery archive",
+    "slug": "ring-no-9",
+    "url": "/catalogue/ring-no-9/"
+  },
+  {
+    "name": "Ring No. 3",
+    "material": "Silver",
+    "images": [
+      "/assets/catalogues/4ba0f32c2a3dbe.webp"
+    ],
+    "markets": {
+      "international": {
+        "price": "",
+        "previous": "",
+        "stock": "Sold out",
+        "detail": "Size 18.75. Resizing available on request.",
+        "sku": "",
+        "group": "Jewellery archive"
+      },
+      "russia": {
+        "price": "4150",
+        "previous": "6000",
+        "stock": "",
+        "detail": "Size 18.75. Resizing available on request.",
+        "sku": "",
+        "group": "Previous collections"
+      }
+    },
+    "group": "Previous collections",
+    "slug": "ring-no-3",
+    "url": "/catalogue/ring-no-3/"
+  },
+  {
+    "name": "Moon Flower Candle",
+    "material": "100 ml · Natural soy wax",
+    "images": [
+      "/assets/catalogues/dda25727fd53f8.webp",
+      "/assets/catalogues/959b1e8ead66e5.webp"
+    ],
+    "markets": {
+      "russia": {
+        "price": "719",
+        "previous": "990",
+        "stock": "3 in stock",
+        "detail": "A sweet, layered fragrance with shimmer. Top notes: pear and agave. Heart notes: rose, sea accord and cherry blossom. Base notes: powder, dark musk and amber.",
+        "sku": "",
+        "group": "Candles"
+      }
+    },
+    "group": "Candles",
+    "slug": "moon-flower-candle",
+    "url": "/catalogue/moon-flower-candle/"
+  },
+  {
+    "name": "Full Moon Candle",
+    "material": "100 ml · Natural soy wax",
+    "images": [
+      "/assets/catalogues/7e64bfe0092802.webp",
+      "/assets/catalogues/959b1e8ead66e5.webp"
+    ],
+    "markets": {
+      "russia": {
+        "price": "719",
+        "previous": "990",
+        "stock": "3 in stock",
+        "detail": "Sweet, tart and lightly smoky. Top notes: green leaves and pear. Heart notes: plum, cinnamon and sugar. Base notes: smoke and sandalwood.",
+        "sku": "",
+        "group": "Candles"
+      }
+    },
+    "group": "Candles",
+    "slug": "full-moon-candle",
+    "url": "/catalogue/full-moon-candle/"
+  },
+  {
+    "name": "Matcha and White Chocolate Candle",
+    "material": "100 ml · Natural soy wax",
+    "images": [
+      "/assets/catalogues/f0330d90156e56.webp",
+      "/assets/catalogues/509ffd56899f08.webp"
+    ],
+    "markets": {
+      "russia": {
+        "price": "719",
+        "previous": "990",
+        "stock": "4 in stock",
+        "detail": "Sweet and fresh. Top note: green tea. Heart notes: cocoa beans and cream. Base note: vanilla.",
+        "sku": "",
+        "group": "Candles"
+      }
+    },
+    "group": "Candles",
+    "slug": "matcha-and-white-chocolate-candle",
+    "url": "/catalogue/matcha-and-white-chocolate-candle/"
+  },
+  {
+    "name": "Midnight Blackberry Candle",
+    "material": "100 ml · Natural soy wax",
+    "images": [
+      "/assets/catalogues/95235991494a10.webp",
+      "/assets/catalogues/dc2ca711710b9d.webp"
+    ],
+    "markets": {
+      "russia": {
+        "price": "719",
+        "previous": "990",
+        "stock": "3 in stock",
+        "detail": "Tart berries with shimmer. Top notes: lime and orange. Heart notes: blackberry, raspberry and champagne. Base notes: sugar, praline and pine.",
+        "sku": "",
+        "group": "Candles"
+      }
+    },
+    "group": "Candles",
+    "slug": "midnight-blackberry-candle",
+    "url": "/catalogue/midnight-blackberry-candle/"
+  },
+  {
+    "name": "White Tea Candle",
+    "material": "100 ml · Natural soy wax",
+    "images": [
+      "/assets/catalogues/0a13c234508c7e.webp",
+      "/assets/catalogues/53a4bc317eaf24.webp"
+    ],
+    "markets": {
+      "russia": {
+        "price": "719",
+        "previous": "990",
+        "stock": "3 in stock",
+        "detail": "A delicate floral bouquet. Top note: young green grass. Heart notes: dried white flowers and freshly dried white tea. Base notes: milk and caramel.",
+        "sku": "",
+        "group": "Candles"
+      }
+    },
+    "group": "Candles",
+    "slug": "white-tea-candle",
+    "url": "/catalogue/white-tea-candle/"
+  },
+  {
+    "name": "Cognac Pear Candle",
+    "material": "100 ml · Natural soy wax",
+    "images": [
+      "/assets/catalogues/fbec3d30c02854.webp"
+    ],
+    "markets": {
+      "russia": {
+        "price": "719",
+        "previous": "990",
+        "stock": "Sold out",
+        "detail": "Sweet and spicy. Top notes: clove, cinnamon and black pepper. Heart notes: apple cider and ripe pear. Base notes: brandy and burnt sugar.",
+        "sku": "",
+        "group": "Candles"
+      }
+    },
+    "group": "Candles",
+    "slug": "cognac-pear-candle",
+    "url": "/catalogue/cognac-pear-candle/"
+  },
+  {
+    "name": "Green Grape Candle",
+    "material": "100 ml · Natural soy wax",
+    "images": [
+      "/assets/catalogues/931c752125dbca.webp"
+    ],
+    "markets": {
+      "russia": {
+        "price": "719",
+        "previous": "990",
+        "stock": "Sold out",
+        "detail": "Sweet, juicy and tart. Grape and orange open the fragrance, followed by red berries and ylang-ylang. It finishes with vanilla and musk.",
+        "sku": "",
+        "group": "Candles"
+      }
+    },
+    "group": "Candles",
+    "slug": "green-grape-candle",
+    "url": "/catalogue/green-grape-candle/"
+  },
+  {
+    "name": "Ring No. 8",
+    "material": "Silver",
+    "images": [
+      "/assets/catalogues/1819ce22597ea9.webp"
+    ],
+    "markets": {
+      "russia": {
+        "price": "4800",
+        "previous": "6000",
+        "stock": "",
+        "detail": "Size 18.5. Resizing available on request.",
+        "sku": "",
+        "group": "Previous collections"
+      }
+    },
+    "group": "Previous collections",
+    "slug": "ring-no-8",
+    "url": "/catalogue/ring-no-8/"
+  }
+]

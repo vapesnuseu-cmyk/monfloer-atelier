@@ -1,0 +1,52 @@
+{
+  "title": "Guía del estudio",
+  "greeting": "Pregunta por una pieza, los envíos o cómo hacer un pedido.",
+  "input": "Escribe tu pregunta…",
+  "send": "Enviar",
+  "close": "Cerrar",
+  "lookup": "Precio y disponibilidad",
+  "askName": "¿Qué pieza te interesa? Escribe su nombre en el catálogo.",
+  "confirm": "Confirma la disponibilidad con el estudio.",
+  "fallback": "Puedo ayudarte con el catálogo, los envíos y los pedidos. Para otras consultas, contacta directamente con el estudio.",
+  "international": "Internacional",
+  "russia": "Rusia",
+  "custom": "La joyería por encargo tarda entre 2 y 4 meses para pedidos internacionales y entre 1 y 3 meses en Rusia, más el envío. Envía al estudio una referencia y tu talla.",
+  "unavailable": "No se pudo cargar el catálogo. Puedes abrirlo desde el enlace de abajo.",
+  "examples": {
+    "delivery": [
+      "envío",
+      "plazo de entrega",
+      "envíos internacionales"
+    ],
+    "domestic": [
+      "envíos a Rusia",
+      "recogida en Moscú"
+    ],
+    "order": [
+      "hacer un pedido",
+      "comprar",
+      "pagar",
+      "contactar"
+    ],
+    "custom": [
+      "personalizar",
+      "joya a medida",
+      "encargo especial"
+    ],
+    "product": [
+      "precio",
+      "cuánto cuesta",
+      "existencias",
+      "disponible",
+      "talla"
+    ],
+    "candles": [
+      "velas",
+      "vela de soja"
+    ],
+    "material": [
+      "material",
+      "plata"
+    ]
+  }
+}
