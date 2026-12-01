@@ -92,10 +92,11 @@ h2 em{font-style:italic}
 .piece-price{font-size:15px}
 .material{display:block;color:#705f59;font-size:13px;margin-top:5px}
 .more-row{text-align:center;margin-top:32px}
-.studio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,8vw,150px);align-items:center;border-top:1px solid var(--line);background:#e8e2d9}
-.studio-photo{overflow:hidden;height:clamp(380px,34vw,580px)}
-.studio-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 56%}
-.studio-copy{max-width:450px}
+.studio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"photo copy";gap:clamp(40px,8vw,150px);align-items:center;border-top:1px solid var(--line);background:#e8e2d9}
+.studio-photo{grid-area:photo;min-width:0;margin-left:calc(-1 * var(--gutter));margin-right:clamp(-36px,-2.5vw,-12px);direction:ltr}
+.studio-photo img,.about-hero figure img{width:100%;height:auto;object-fit:contain}
+@media(min-width:701px){html[dir=rtl] .studio{grid-template-areas:"copy photo"}}
+.studio-copy{grid-area:copy;max-width:450px}
 .studio-copy>p:not(.eyebrow){margin-top:20px;line-height:1.7;color:#51423e}
 .studio-copy .outline{margin-top:28px}
 .information{display:grid;grid-template-columns:1fr 1.15fr;gap:8vw}
@@ -158,7 +159,7 @@ textarea{width:100%;resize:vertical;min-height:72px;color:var(--ink);padding:8px
  .study-controls{bottom:15px;gap:9px}.index-rule{width:25px}.study-title{gap:6px}.study-title span{font-size:10px}.study-title i{width:9px}.study-title em{font-size:18px}.round{width:33px;height:33px}
  .section-pad{padding-top:42px;padding-bottom:45px}.section-top{display:block;margin-bottom:22px}.filters{margin-top:19px;padding:0;gap:4px}.filters button{padding:6px 15px}
  .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}.piece-img{aspect-ratio:.86}.piece-plus{width:28px;height:28px;font-size:18px;bottom:8px;right:8px}.piece-text{flex-wrap:wrap;gap:3px 7px}.piece-text h3{font-size:25px}.piece-price{font-size:13px}.material{font-size:12px}
- .studio,.information{grid-template-columns:1fr;gap:25px}.studio-photo{height:310px}.studio-copy{max-width:100%}.information h2{max-width:none}.footer-links{gap:16px}footer{padding-top:40px}
+ .studio,.information{grid-template-columns:1fr;gap:25px}.studio{grid-template-areas:"copy" "photo"}.studio-photo{margin-right:calc(-1 * var(--gutter));overflow:clip}.studio-photo img{width:108%;max-width:none}.studio-copy{max-width:100%}.information h2{max-width:none}.footer-links{gap:16px}footer{padding-top:40px}
  .detail-body{display:block}.gallery img{min-height:0;height:240px}.detail-copy{padding:22px}.detail-copy h2{font-size:43px}.detail-copy dl{margin:16px 0}.contact-content{padding:54px 24px 30px}.contact-content h2{font-size:56px}
 }
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
@@ -277,14 +278,14 @@ body{position:relative;isolation:isolate}
 .about-hero{display:grid;grid-template-columns:1fr .9fr;gap:clamp(32px,8vw,130px);align-items:center}
 .about-hero h1{font-size:clamp(74px,8vw,142px);line-height:.98;margin:12px 0 24px}
 .about-hero p:not(.eyebrow){max-width:32em;font-size:clamp(18px,1.48vw,25px);line-height:1.55}
-.about-hero figure{margin:0}.about-hero figure img{width:100%;height:clamp(320px,34vw,540px);object-fit:cover}
+.about-hero figure{margin:0}
 .about-hero figcaption{font-size:13px;margin-top:8px;color:#625854}
 .about-chapter{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,8vw,144px);border-top:1px solid var(--line);align-items:start}
 .about-chapter h2,.about-social h2{font-size:clamp(42px,4.7vw,80px)}
 .about-chapter p,.about-social p{margin:0 0 18px;font-size:clamp(16px,1.25vw,21px);line-height:1.7;max-width:45em}
 .about-chapter a,.about-social a,.about-hero figcaption a{text-decoration:underline;text-underline-offset:.25em}
 .about-social{border-top:1px solid var(--line)}.about-social h2{margin-bottom:20px}
-@media(max-width:700px){.about-hero,.about-chapter{grid-template-columns:1fr;gap:24px}.about-hero figure img{height:320px}.about-hero h1{margin-top:0}}
+@media(max-width:700px){.about-hero,.about-chapter{grid-template-columns:1fr;gap:24px}.about-hero h1{margin-top:0}}
 .regional-intro{background:linear-gradient(90deg,#ffffffaf,transparent)}
 .catalogue-filters .filters{gap:2px}.catalogue-filters .filters button{padding-inline:13px}
 .about-hero h1,.about-chapter h2,.about-chapter p,.about-social p,.questions p,.product-description p,.regional-section h2{ text-shadow:0 0 5px #fff,0 0 10px #fff }
