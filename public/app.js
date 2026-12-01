@@ -57,7 +57,7 @@ function renderCatalogue() {
     card.className = 'piece';
     card.type = 'button';
     card.dataset.id = piece.id;
-    card.setAttribute('aria-label', 'View ' + piece.name + ', €' + piece.price);
+    card.setAttribute('aria-label', window.monfloerText(piece.name) + ', €' + piece.price);
     card.innerHTML = '<div class="piece-img"><img loading="lazy" decoding="async" alt=""><span class="piece-plus" aria-hidden="true">+</span></div><div class="piece-text"><h3></h3><span class="piece-price"></span></div><span class="material">Handmade silver</span>';
     get('img', card).src = piece.images[0];
     get('h3', card).textContent = piece.name;
@@ -106,10 +106,11 @@ document.querySelectorAll('dialog').forEach(dialog => {
 });
 function showPiece(piece) {
   const body = get('.detail-body');
-  body.innerHTML = '<div class="gallery"><img><div class="gallery-buttons" hidden><button type="button" aria-label="Previous photograph">‹</button><span aria-live="polite"></span><button type="button" aria-label="Next photograph">›</button></div></div><div class="detail-copy"><p class="eyebrow"><span class="rule"></span> The collection</p><h2 id="piece-name"></h2><p class="detail-price"></p><dl><div><dt>Material</dt><dd>Silver</dd></div><div><dt class="size-label"></dt><dd class="piece-size"></dd></div></dl><button class="primary">Enquire about this piece</button></div>';
+  body.innerHTML = '<div class="gallery"><img><div class="gallery-buttons" hidden><button type="button" aria-label="Previous photograph">‹</button><span aria-live="polite"></span><button type="button" aria-label="Next photograph">›</button></div></div><div class="detail-copy"><p class="eyebrow"><span class="rule"></span> The collection</p><h2 id="piece-name"></h2><p class="detail-price"></p><dl><div><dt>Material</dt><dd>Silver</dd></div><div><dt class="size-label"></dt><dd class="piece-size"></dd></div></dl><a class="text-link full-piece">Full piece details</a><button class="primary">Enquire about this piece</button></div>';
   detail.setAttribute('aria-labelledby', 'piece-name');
   get('#piece-name').textContent = piece.name;
   get('.detail-price').textContent = '€' + piece.price;
+  get('.full-piece', body).href = piece.url;
   get('.size-label').textContent = piece.type === 'Rings' ? 'Size' : 'Cord';
   get('.piece-size').textContent = piece.detail;
   const picture = get('.gallery img');
@@ -118,7 +119,7 @@ function showPiece(piece) {
   function showPhoto(delta = 0) {
     photograph = (photograph + delta + piece.images.length) % piece.images.length;
     picture.src = piece.images[photograph];
-    picture.alt = piece.name + (photograph ? ', alternate view' : ', studio photograph');
+    picture.alt = window.monfloerText(piece.name);
     get('span', controls).textContent = (photograph + 1) + ' / ' + piece.images.length;
   }
   showPhoto();
@@ -134,7 +135,7 @@ function showContact(piece) {
   get('.enquiry-note').hidden = !piece;
   get('#copy-status').textContent = '';
   get('#enquiry-copy').textContent = piece ? 'Copy your enquiry and send it directly to the studio on Instagram or Telegram.' : 'For orders, sizing or a bespoke piece, send a message directly to the studio.';
-  if (piece) get('#enquiry-text').value = 'Hello monfloér, I’m interested in the ' + piece.name + ' (€' + piece.price + '). Could you confirm availability and delivery?';
+  if (piece) get('#enquiry-text').value = window.monfloerFormat('enquiryTemplate', {piece:window.monfloerText(piece.name), price:'€' + piece.price});
   openDialog(contact);
 }
 contact.setAttribute('aria-label', 'Contact the Monfloér studio');
@@ -151,3 +152,5 @@ get('#copy-note').addEventListener('click', async () => {
   }
 });
 renderCatalogue();
+
+window.addEventListener('monfloer-language-ready', renderCatalogue);

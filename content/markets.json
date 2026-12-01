@@ -1,0 +1,1285 @@
+{
+  "international": [
+    {
+      "key": "2449915791-9211933450510",
+      "name": "Wave Pendant",
+      "group": "New collection",
+      "stock": "",
+      "price": "100",
+      "previous": "",
+      "material": "Silver",
+      "detail": "An 80 cm cord is included.",
+      "sku": "",
+      "images": [
+        "/assets/pieces/wave-pendant.webp"
+      ]
+    },
+    {
+      "key": "2449915791-1783416004021",
+      "name": "X Ring",
+      "group": "New collection",
+      "stock": "",
+      "price": "50",
+      "previous": "",
+      "material": "Silver",
+      "detail": "Inner diameter 19 mm. Inner circumference 59.7 mm.",
+      "sku": "",
+      "images": [
+        "/assets/pieces/x-ring.webp",
+        "/assets/pieces/x-ring-detail.webp",
+        "/assets/catalogues/55710861a0fdd6.webp"
+      ]
+    },
+    {
+      "key": "2449915791-1783416263126",
+      "name": "Flower Ring",
+      "group": "New collection",
+      "stock": "",
+      "price": "65",
+      "previous": "",
+      "material": "Silver",
+      "detail": "Inner diameter 18 mm. Inner circumference 56.5 mm.",
+      "sku": "",
+      "images": [
+        "/assets/pieces/flower-ring.webp",
+        "/assets/pieces/flower-ring-detail.webp"
+      ]
+    },
+    {
+      "key": "2449915791-1783416514616",
+      "name": "XX Ring",
+      "group": "New collection",
+      "stock": "",
+      "price": "45",
+      "previous": "",
+      "material": "Silver",
+      "detail": "Inner diameter 17.25 mm. Inner circumference 54.2 mm.",
+      "sku": "",
+      "images": [
+        "/assets/pieces/xx-ring.webp",
+        "/assets/pieces/xx-ring-detail.webp"
+      ]
+    },
+    {
+      "key": "2449915791-1783420395405",
+      "name": "Wave I Ring",
+      "group": "New collection",
+      "stock": "",
+      "price": "50",
+      "previous": "",
+      "material": "Silver",
+      "detail": "Inner diameter 18 mm. Inner circumference 56.5 mm.",
+      "sku": "",
+      "images": [
+        "/assets/pieces/wave-i-ring.webp"
+      ]
+    },
+    {
+      "key": "2449915791-1783420745599",
+      "name": "Wave II Ring",
+      "group": "New collection",
+      "stock": "",
+      "price": "45",
+      "previous": "",
+      "material": "Silver",
+      "detail": "Inner diameter 18 mm. Inner circumference 56.5 mm.",
+      "sku": "",
+      "images": [
+        "/assets/pieces/wave-ii-ring.webp",
+        "/assets/pieces/wave-ii-ring-detail.webp"
+      ]
+    },
+    {
+      "key": "2449915791-1783417743851",
+      "name": "Double Wave Ring",
+      "group": "New collection",
+      "stock": "",
+      "price": "55",
+      "previous": "",
+      "material": "Silver",
+      "detail": "Inner diameter 19 mm. Inner circumference 59.7 mm.",
+      "sku": "",
+      "images": [
+        "/assets/pieces/double-wave-ring.webp"
+      ]
+    },
+    {
+      "key": "2449915791-1783421710589",
+      "name": "Wave III Ring",
+      "group": "New collection",
+      "stock": "Sold out",
+      "price": "",
+      "previous": "",
+      "material": "Silver",
+      "detail": "Inner diameter 17.25 mm. Inner circumference 54.2 mm.",
+      "sku": "",
+      "images": [
+        "/assets/catalogues/466a4ab34b6b5d.webp"
+      ]
+    },
+    {
+      "key": "2449915791-1783416802357",
+      "name": "Spiral Ring",
+      "group": "New collection",
+      "stock": "Sold out",
+      "price": "",
+      "previous": "",
+      "material": "Silver",
+      "detail": "Inner diameter 17.5 mm. Inner circumference 55.0 mm.",
+      "sku": "",
+      "images": [
+        "/assets/catalogues/368476f142c24a.webp"
+      ]
+    },
+    {
+      "key": "2449915791-1783422182092",
+      "name": "Overlay Ring",
+      "group": "New collection",
+      "stock": "Sold out",
+      "price": "",
+      "previous": "",
+      "material": "Silver",
+      "detail": "Inner diameter 17.25 mm. Inner circumference 54.2 mm.",
+      "sku": "",
+      "images": [
+        "/assets/catalogues/47e32e64d06387.webp"
+      ]
+    },
+    {
+      "key": "2449915811-1765791540171",
+      "name": "Waves Pendant",
+      "group": "Previous collections",
+      "stock": "",
+      "price": "55",
+      "previous": "",
+      "material": "Silver",
+      "detail": "An 80 cm cord is included.",
+      "sku": "",
+      "images": [
+        "/assets/pieces/waves-pendant.webp"
+      ]
+    },
+    {
+      "key": "2449915811-1765791619854",
+      "name": "Waves II Pendant",
+      "group": "Previous collections",
+      "stock": "",
+      "price": "65",
+      "previous": "",
+      "material": "Silver",
+      "detail": "An 80 cm cord is included.",
+      "sku": "",
+      "images": [
+        "/assets/pieces/waves-ii-pendant.webp"
+      ]
+    },
+    {
+      "key": "2449915811-1765791683042",
+      "name": "Flower Pendant",
+      "group": "Previous collections",
+      "stock": "",
+      "price": "95",
+      "previous": "",
+      "material": "Silver",
+      "detail": "An 80 cm cord is included.",
+      "sku": "",
+      "images": [
+        "/assets/pieces/flower-pendant.webp"
+      ]
+    },
+    {
+      "key": "2449915821-1755160994185",
+      "name": "Pendant No. 15",
+      "group": "Previous collections",
+      "stock": "",
+      "price": "35",
+      "previous": "45",
+      "material": "Silver",
+      "detail": "An 80 cm cord is included.",
+      "sku": "",
+      "images": [
+        "/assets/pieces/pendant-no-15.webp",
+        "/assets/pieces/pendant-no-15-detail.webp",
+        "/assets/catalogues/85c262889be2e1.webp"
+      ]
+    },
+    {
+      "key": "2449915831-1765789016814",
+      "name": "Drops Connection Ring",
+      "group": "Previous collections",
+      "stock": "",
+      "price": "35",
+      "previous": "",
+      "material": "Silver",
+      "detail": "Approximate size 18.25. Adjustable by one size in either direction.",
+      "sku": "0.36",
+      "images": [
+        "/assets/pieces/drops-connection-ring.webp",
+        "/assets/pieces/drops-connection-ring-detail.webp"
+      ]
+    },
+    {
+      "key": "2449915831-1765790919876",
+      "name": "Waves Connection Ring",
+      "group": "Previous collections",
+      "stock": "",
+      "price": "55",
+      "previous": "",
+      "material": "Silver",
+      "detail": "Size 17.75. Can be enlarged by one size.",
+      "sku": "",
+      "images": [
+        "/assets/pieces/waves-connection-ring.webp",
+        "/assets/pieces/waves-connection-ring-detail.webp",
+        "/assets/catalogues/91bbc29825c10e.webp"
+      ]
+    },
+    {
+      "key": "2449915831-1765791200040",
+      "name": "Drops II Ring",
+      "group": "Previous collections",
+      "stock": "",
+      "price": "115",
+      "previous": "",
+      "material": "Silver",
+      "detail": "Size 19.75.",
+      "sku": "",
+      "images": [
+        "/assets/pieces/drops-ii-ring.webp"
+      ]
+    },
+    {
+      "key": "2449915841-1755162820115",
+      "name": "Ring No. 24",
+      "group": "Previous collections",
+      "stock": "",
+      "price": "35",
+      "previous": "45",
+      "material": "Silver",
+      "detail": "Size 17.75.",
+      "sku": "",
+      "images": [
+        "/assets/pieces/ring-no-24.webp",
+        "/assets/pieces/ring-no-24-detail.webp"
+      ]
+    },
+    {
+      "key": "2449915841-1755162923369",
+      "name": "Ring No. 25",
+      "group": "Previous collections",
+      "stock": "",
+      "price": "50",
+      "previous": "65",
+      "material": "Silver",
+      "detail": "Size 17.25.",
+      "sku": "",
+      "images": [
+        "/assets/pieces/ring-no-25.webp",
+        "/assets/pieces/ring-no-25-detail.webp",
+        "/assets/catalogues/0c92bc09d76113.webp",
+        "/assets/catalogues/ef2d6fbd094540.webp"
+      ]
+    },
+    {
+      "key": "2449915841-1765783396328",
+      "name": "Ring No. 26",
+      "group": "Previous collections",
+      "stock": "",
+      "price": "70",
+      "previous": "95",
+      "material": "Silver",
+      "detail": "Size 18.75. Resizing available on request.",
+      "sku": "",
+      "images": [
+        "/assets/pieces/ring-no-26.webp",
+        "/assets/pieces/ring-no-26-detail.webp",
+        "/assets/catalogues/59b77476d06180.webp"
+      ]
+    },
+    {
+      "key": "2449915851-7211923015111",
+      "name": "Ring No. 5",
+      "group": "Previous collections",
+      "stock": "",
+      "price": "75",
+      "previous": "95",
+      "material": "Silver",
+      "detail": "Size 17.75.",
+      "sku": "",
+      "images": [
+        "/assets/pieces/ring-no-5.webp"
+      ]
+    },
+    {
+      "key": "2449915861-8711933450511",
+      "name": "Drops Pendant",
+      "group": "Jewellery archive",
+      "stock": "Sold out",
+      "price": "",
+      "previous": "",
+      "material": "Silver",
+      "detail": "An 80 cm cord is included.",
+      "sku": "",
+      "images": [
+        "/assets/catalogues/99b927bcbd7bd0.webp",
+        "/assets/catalogues/d4355b301a17c0.webp",
+        "/assets/catalogues/2be4d7d39ed5d3.webp",
+        "/assets/catalogues/03f0d07de2a303.webp",
+        "/assets/catalogues/a2d746dbab270d.webp"
+      ]
+    },
+    {
+      "key": "2449915861-2711933450512",
+      "name": "Heart Pendant",
+      "group": "Jewellery archive",
+      "stock": "Sold out",
+      "price": "",
+      "previous": "",
+      "material": "Silver",
+      "detail": "An 80 cm cord is included.",
+      "sku": "",
+      "images": [
+        "/assets/catalogues/06d11b94ce20ef.webp",
+        "/assets/catalogues/670984f04879d9.webp",
+        "/assets/catalogues/d74a5758223aed.webp"
+      ]
+    },
+    {
+      "key": "2449915861-1711933450513",
+      "name": "Flower Pendant",
+      "group": "Jewellery archive",
+      "stock": "Sold out",
+      "price": "",
+      "previous": "",
+      "material": "Silver",
+      "detail": "An 80 cm cord is included.",
+      "sku": "",
+      "images": [
+        "/assets/catalogues/997485e3b655f3.webp",
+        "/assets/catalogues/cf362adc45dd5b.webp",
+        "/assets/catalogues/493562cfa1fb15.webp",
+        "/assets/catalogues/85c262889be2e1.webp"
+      ]
+    },
+    {
+      "key": "2449915861-7711933450514",
+      "name": "Heart II Pendant",
+      "group": "Jewellery archive",
+      "stock": "Sold out",
+      "price": "",
+      "previous": "",
+      "material": "Silver",
+      "detail": "An 80 cm cord is included.",
+      "sku": "",
+      "images": [
+        "/assets/catalogues/4c47d5f8bed051.webp",
+        "/assets/catalogues/aa8fbc092e7424.webp",
+        "/assets/catalogues/d74a5758223aed.webp"
+      ]
+    },
+    {
+      "key": "2449915861-5711933450515",
+      "name": "Wave Pendant",
+      "group": "Jewellery archive",
+      "stock": "Sold out",
+      "price": "",
+      "previous": "",
+      "material": "Silver",
+      "detail": "An 80 cm cord is included.",
+      "sku": "",
+      "images": [
+        "/assets/catalogues/137799f46033ff.webp",
+        "/assets/catalogues/2002d4807e4b95.webp",
+        "/assets/catalogues/d74a5758223aed.webp"
+      ]
+    },
+    {
+      "key": "2449915861-9711933450516",
+      "name": "Pendant No. 17",
+      "group": "Jewellery archive",
+      "stock": "Sold out",
+      "price": "",
+      "previous": "",
+      "material": "Silver",
+      "detail": "An 80 cm cord is included.",
+      "sku": "",
+      "images": [
+        "/assets/catalogues/ce18c2d9527b2c.webp",
+        "/assets/catalogues/6cb5fd1116f83d.webp",
+        "/assets/catalogues/25154811bf0c5e.webp"
+      ]
+    },
+    {
+      "key": "2449915871-7211935304013",
+      "name": "Ring No. 21",
+      "group": "Jewellery archive",
+      "stock": "Sold out",
+      "price": "",
+      "previous": "",
+      "material": "Silver",
+      "detail": "Size 15.25.",
+      "sku": "",
+      "images": [
+        "/assets/catalogues/c4e6219a2d9bd3.webp",
+        "/assets/catalogues/30488fdf499d21.webp"
+      ]
+    },
+    {
+      "key": "2449915871-7211935304014",
+      "name": "Ring No. 20",
+      "group": "Jewellery archive",
+      "stock": "Sold out",
+      "price": "",
+      "previous": "",
+      "material": "Silver",
+      "detail": "Size 15.75.",
+      "sku": "",
+      "images": [
+        "/assets/catalogues/2ddb75ff3c4129.webp",
+        "/assets/catalogues/7a7ba8c2cf25ef.webp"
+      ]
+    },
+    {
+      "key": "2449915871-7211935304015",
+      "name": "Ring No. 22",
+      "group": "Jewellery archive",
+      "stock": "Sold out",
+      "price": "",
+      "previous": "",
+      "material": "Silver",
+      "detail": "Size 17.5. Resizing available on request.",
+      "sku": "",
+      "images": [
+        "/assets/catalogues/b9ad43b3157cf8.webp",
+        "/assets/catalogues/c6fb6b307a7b86.webp"
+      ]
+    },
+    {
+      "key": "2449915871-7211935304016",
+      "name": "Ring No. 23",
+      "group": "Jewellery archive",
+      "stock": "Sold out",
+      "price": "",
+      "previous": "",
+      "material": "Silver",
+      "detail": "Size 17.25.",
+      "sku": "",
+      "images": [
+        "/assets/catalogues/4620ce5bbabe7d.webp",
+        "/assets/catalogues/944087a3e6fc66.webp"
+      ]
+    },
+    {
+      "key": "2480883741-4824499158313",
+      "name": "Drops Ring",
+      "group": "Jewellery archive",
+      "stock": "Sold out",
+      "price": "",
+      "previous": "",
+      "material": "Silver",
+      "detail": "Size 18. Resizing available on request.",
+      "sku": "",
+      "images": [
+        "/assets/catalogues/58952139187156.webp",
+        "/assets/catalogues/d780fa5ee5d7b6.webp",
+        "/assets/catalogues/909e52c666a5ec.webp",
+        "/assets/catalogues/03dab32709e63b.webp"
+      ]
+    },
+    {
+      "key": "2480883741-4824499158314",
+      "name": "Waves Ring",
+      "group": "Jewellery archive",
+      "stock": "Sold out",
+      "price": "",
+      "previous": "",
+      "material": "Silver",
+      "detail": "Size 16. Resizing available on request.",
+      "sku": "0.34",
+      "images": [
+        "/assets/catalogues/eee588ef412201.webp",
+        "/assets/catalogues/476a70af82c2e1.webp"
+      ]
+    },
+    {
+      "key": "2480883741-4824499158315",
+      "name": "Connection Ring",
+      "group": "Jewellery archive",
+      "stock": "Sold out",
+      "price": "",
+      "previous": "",
+      "material": "Silver",
+      "detail": "Size 16.75. The flexible band can be made slightly smaller or larger by hand.",
+      "sku": "0.35",
+      "images": [
+        "/assets/catalogues/a5272f5b96cf7f.webp",
+        "/assets/catalogues/701137646f2a96.webp"
+      ]
+    },
+    {
+      "key": "2480883741-4824499158316",
+      "name": "Connection II Ring",
+      "group": "Jewellery archive",
+      "stock": "Sold out",
+      "price": "",
+      "previous": "",
+      "material": "Silver",
+      "detail": "Size 18. The flexible band can be made slightly smaller or larger by hand.",
+      "sku": "0.37",
+      "images": [
+        "/assets/catalogues/058086859e94ce.webp",
+        "/assets/catalogues/23027ace18d0f0.webp"
+      ]
+    },
+    {
+      "key": "2480883741-4824499158317",
+      "name": "Connection III Ring",
+      "group": "Jewellery archive",
+      "stock": "Sold out",
+      "price": "",
+      "previous": "",
+      "material": "Silver",
+      "detail": "Size 20. The flexible band can be made slightly smaller or larger by hand.",
+      "sku": "",
+      "images": [
+        "/assets/catalogues/76faa1e510744e.webp",
+        "/assets/catalogues/9e2e77e8e50282.webp"
+      ]
+    },
+    {
+      "key": "2449915881-8916924818913",
+      "name": "Ring No. 9",
+      "group": "Jewellery archive",
+      "stock": "Sold out",
+      "price": "",
+      "previous": "",
+      "material": "Silver",
+      "detail": "Size 17.75. Resizing available on request.",
+      "sku": "",
+      "images": [
+        "/assets/catalogues/9aca1ba9225252.webp"
+      ]
+    },
+    {
+      "key": "2480881591-4124499158511",
+      "name": "Ring No. 3",
+      "group": "Jewellery archive",
+      "stock": "Sold out",
+      "price": "",
+      "previous": "",
+      "material": "Silver",
+      "detail": "Size 18.75. Resizing available on request.",
+      "sku": "",
+      "images": [
+        "/assets/catalogues/4ba0f32c2a3dbe.webp"
+      ]
+    },
+    {
+      "key": "2480881591-4124499158512",
+      "name": "Ring No. 3",
+      "group": "Jewellery archive",
+      "stock": "Sold out",
+      "price": "",
+      "previous": "",
+      "material": "Silver",
+      "detail": "Size 18.75. Resizing available on request.",
+      "sku": "",
+      "images": [
+        "/assets/catalogues/4ba0f32c2a3dbe.webp"
+      ]
+    }
+  ],
+  "russia": [
+    {
+      "key": "1192301501-1753863490900",
+      "name": "Moon Flower Candle",
+      "group": "Candles",
+      "stock": "3 in stock",
+      "price": "719",
+      "previous": "990",
+      "material": "100 ml · Natural soy wax",
+      "detail": "A sweet, layered fragrance with shimmer. Top notes: pear and agave. Heart notes: rose, sea accord and cherry blossom. Base notes: powder, dark musk and amber.",
+      "sku": "",
+      "images": [
+        "/assets/catalogues/dda25727fd53f8.webp",
+        "/assets/catalogues/959b1e8ead66e5.webp"
+      ]
+    },
+    {
+      "key": "1192301501-1753880589170",
+      "name": "Full Moon Candle",
+      "group": "Candles",
+      "stock": "3 in stock",
+      "price": "719",
+      "previous": "990",
+      "material": "100 ml · Natural soy wax",
+      "detail": "Sweet, tart and lightly smoky. Top notes: green leaves and pear. Heart notes: plum, cinnamon and sugar. Base notes: smoke and sandalwood.",
+      "sku": "",
+      "images": [
+        "/assets/catalogues/7e64bfe0092802.webp",
+        "/assets/catalogues/959b1e8ead66e5.webp"
+      ]
+    },
+    {
+      "key": "1192301501-1753863554012",
+      "name": "Matcha and White Chocolate Candle",
+      "group": "Candles",
+      "stock": "4 in stock",
+      "price": "719",
+      "previous": "990",
+      "material": "100 ml · Natural soy wax",
+      "detail": "Sweet and fresh. Top note: green tea. Heart notes: cocoa beans and cream. Base note: vanilla.",
+      "sku": "",
+      "images": [
+        "/assets/catalogues/f0330d90156e56.webp",
+        "/assets/catalogues/509ffd56899f08.webp"
+      ]
+    },
+    {
+      "key": "1192301501-1753863631383",
+      "name": "Midnight Blackberry Candle",
+      "group": "Candles",
+      "stock": "3 in stock",
+      "price": "719",
+      "previous": "990",
+      "material": "100 ml · Natural soy wax",
+      "detail": "Tart berries with shimmer. Top notes: lime and orange. Heart notes: blackberry, raspberry and champagne. Base notes: sugar, praline and pine.",
+      "sku": "",
+      "images": [
+        "/assets/catalogues/95235991494a10.webp",
+        "/assets/catalogues/dc2ca711710b9d.webp"
+      ]
+    },
+    {
+      "key": "1192301501-1753879308167",
+      "name": "White Tea Candle",
+      "group": "Candles",
+      "stock": "3 in stock",
+      "price": "719",
+      "previous": "990",
+      "material": "100 ml · Natural soy wax",
+      "detail": "A delicate floral bouquet. Top note: young green grass. Heart notes: dried white flowers and freshly dried white tea. Base notes: milk and caramel.",
+      "sku": "",
+      "images": [
+        "/assets/catalogues/0a13c234508c7e.webp",
+        "/assets/catalogues/53a4bc317eaf24.webp"
+      ]
+    },
+    {
+      "key": "1192301501-1753879757000",
+      "name": "Cognac Pear Candle",
+      "group": "Candles",
+      "stock": "Sold out",
+      "price": "719",
+      "previous": "990",
+      "material": "100 ml · Natural soy wax",
+      "detail": "Sweet and spicy. Top notes: clove, cinnamon and black pepper. Heart notes: apple cider and ripe pear. Base notes: brandy and burnt sugar.",
+      "sku": "",
+      "images": [
+        "/assets/catalogues/fbec3d30c02854.webp"
+      ]
+    },
+    {
+      "key": "1192301501-1753880130295",
+      "name": "Green Grape Candle",
+      "group": "Candles",
+      "stock": "Sold out",
+      "price": "719",
+      "previous": "990",
+      "material": "100 ml · Natural soy wax",
+      "detail": "Sweet, juicy and tart. Grape and orange open the fragrance, followed by red berries and ylang-ylang. It finishes with vanilla and musk.",
+      "sku": "",
+      "images": [
+        "/assets/catalogues/931c752125dbca.webp"
+      ]
+    },
+    {
+      "key": "2448932141-9211933450510",
+      "name": "Wave Pendant",
+      "group": "New collection",
+      "stock": "",
+      "price": "8500",
+      "previous": "",
+      "material": "Silver",
+      "detail": "An 80 cm cord is included.",
+      "sku": "",
+      "images": [
+        "/assets/pieces/wave-pendant.webp"
+      ]
+    },
+    {
+      "key": "2448932141-1783416004021",
+      "name": "X Ring",
+      "group": "New collection",
+      "stock": "",
+      "price": "4100",
+      "previous": "",
+      "material": "Silver",
+      "detail": "Size 19.",
+      "sku": "",
+      "images": [
+        "/assets/pieces/x-ring.webp",
+        "/assets/pieces/x-ring-detail.webp",
+        "/assets/catalogues/55710861a0fdd6.webp"
+      ]
+    },
+    {
+      "key": "2448932141-1783416263126",
+      "name": "Flower Ring",
+      "group": "New collection",
+      "stock": "",
+      "price": "5700",
+      "previous": "",
+      "material": "Silver",
+      "detail": "Size 18.",
+      "sku": "",
+      "images": [
+        "/assets/pieces/flower-ring.webp",
+        "/assets/pieces/flower-ring-detail.webp"
+      ]
+    },
+    {
+      "key": "2448932141-1783416514616",
+      "name": "XX Ring",
+      "group": "New collection",
+      "stock": "",
+      "price": "4000",
+      "previous": "",
+      "material": "Silver",
+      "detail": "Size 17.25.",
+      "sku": "",
+      "images": [
+        "/assets/pieces/xx-ring.webp",
+        "/assets/pieces/xx-ring-detail.webp"
+      ]
+    },
+    {
+      "key": "2448932141-1783417743851",
+      "name": "Double Wave Ring",
+      "group": "New collection",
+      "stock": "",
+      "price": "4600",
+      "previous": "",
+      "material": "Silver",
+      "detail": "Size 19.",
+      "sku": "",
+      "images": [
+        "/assets/pieces/double-wave-ring.webp"
+      ]
+    },
+    {
+      "key": "2448932141-1783420395405",
+      "name": "Wave I Ring",
+      "group": "New collection",
+      "stock": "",
+      "price": "4200",
+      "previous": "",
+      "material": "Silver",
+      "detail": "Size 18.",
+      "sku": "",
+      "images": [
+        "/assets/pieces/wave-i-ring.webp"
+      ]
+    },
+    {
+      "key": "2448932141-1783420745599",
+      "name": "Wave II Ring",
+      "group": "New collection",
+      "stock": "",
+      "price": "4000",
+      "previous": "",
+      "material": "Silver",
+      "detail": "Size 18.",
+      "sku": "",
+      "images": [
+        "/assets/pieces/wave-ii-ring.webp",
+        "/assets/pieces/wave-ii-ring-detail.webp"
+      ]
+    },
+    {
+      "key": "2448932141-1783421710589",
+      "name": "Wave III Ring",
+      "group": "New collection",
+      "stock": "Sold out",
+      "price": "3500",
+      "previous": "",
+      "material": "Silver",
+      "detail": "Size 17.25.",
+      "sku": "",
+      "images": [
+        "/assets/catalogues/466a4ab34b6b5d.webp"
+      ]
+    },
+    {
+      "key": "2448932141-1783416802357",
+      "name": "Spiral Ring",
+      "group": "New collection",
+      "stock": "Sold out",
+      "price": "",
+      "previous": "",
+      "material": "Silver",
+      "detail": "Size 17.5.",
+      "sku": "",
+      "images": [
+        "/assets/catalogues/368476f142c24a.webp"
+      ]
+    },
+    {
+      "key": "2448932141-1783422182092",
+      "name": "Overlay Ring",
+      "group": "New collection",
+      "stock": "Sold out",
+      "price": "",
+      "previous": "",
+      "material": "Silver",
+      "detail": "Size 17.25.",
+      "sku": "",
+      "images": [
+        "/assets/catalogues/47e32e64d06387.webp"
+      ]
+    },
+    {
+      "key": "1692765211-1765791540171",
+      "name": "Waves Pendant",
+      "group": "Previous collections",
+      "stock": "",
+      "price": "4700",
+      "previous": "",
+      "material": "Silver",
+      "detail": "",
+      "sku": "",
+      "images": [
+        "/assets/pieces/waves-pendant.webp"
+      ]
+    },
+    {
+      "key": "1692765211-1765791619854",
+      "name": "Waves II Pendant",
+      "group": "Previous collections",
+      "stock": "",
+      "price": "5600",
+      "previous": "",
+      "material": "Silver",
+      "detail": "",
+      "sku": "",
+      "images": [
+        "/assets/pieces/waves-ii-pendant.webp"
+      ]
+    },
+    {
+      "key": "1692765211-1765791683042",
+      "name": "Flower Pendant",
+      "group": "Previous collections",
+      "stock": "",
+      "price": "8000",
+      "previous": "",
+      "material": "Silver",
+      "detail": "",
+      "sku": "",
+      "images": [
+        "/assets/pieces/flower-pendant.webp"
+      ]
+    },
+    {
+      "key": "1193345051-1755160994185",
+      "name": "Pendant No. 15",
+      "group": "Previous collections",
+      "stock": "",
+      "price": "2700",
+      "previous": "3500",
+      "material": "Silver",
+      "detail": "An 80 cm cord is included.",
+      "sku": "",
+      "images": [
+        "/assets/pieces/pendant-no-15.webp",
+        "/assets/pieces/pendant-no-15-detail.webp",
+        "/assets/catalogues/85c262889be2e1.webp"
+      ]
+    },
+    {
+      "key": "1692759901-1765789016814",
+      "name": "Drops Connection Ring",
+      "group": "Previous collections",
+      "stock": "",
+      "price": "3000",
+      "previous": "",
+      "material": "Silver",
+      "detail": "Size 18.25. The flexible band can be made slightly smaller or larger by hand.",
+      "sku": "0.36",
+      "images": [
+        "/assets/pieces/drops-connection-ring.webp",
+        "/assets/pieces/drops-connection-ring-detail.webp"
+      ]
+    },
+    {
+      "key": "1692759901-1765790028370",
+      "name": "Connection II Ring",
+      "group": "Previous collections",
+      "stock": "",
+      "price": "3600",
+      "previous": "",
+      "material": "Silver",
+      "detail": "Size 18. The flexible band can be made slightly smaller or larger by hand.",
+      "sku": "0.37",
+      "images": [
+        "/assets/catalogues/058086859e94ce.webp",
+        "/assets/catalogues/23027ace18d0f0.webp"
+      ]
+    },
+    {
+      "key": "1692759901-1765790137133",
+      "name": "Connection III Ring",
+      "group": "Previous collections",
+      "stock": "",
+      "price": "3000",
+      "previous": "",
+      "material": "Silver",
+      "detail": "Size 20. The flexible band can be made slightly smaller or larger by hand.",
+      "sku": "",
+      "images": [
+        "/assets/catalogues/76faa1e510744e.webp",
+        "/assets/catalogues/9e2e77e8e50282.webp"
+      ]
+    },
+    {
+      "key": "1692759901-1765790919876",
+      "name": "Waves Connection Ring",
+      "group": "Previous collections",
+      "stock": "",
+      "price": "4500",
+      "previous": "",
+      "material": "Silver",
+      "detail": "Size 17.75. The flexible band can be made slightly larger by hand.",
+      "sku": "",
+      "images": [
+        "/assets/pieces/waves-connection-ring.webp",
+        "/assets/pieces/waves-connection-ring-detail.webp",
+        "/assets/catalogues/91bbc29825c10e.webp"
+      ]
+    },
+    {
+      "key": "1692759901-1765791104374",
+      "name": "Drops Ring",
+      "group": "Previous collections",
+      "stock": "",
+      "price": "6200",
+      "previous": "",
+      "material": "Silver",
+      "detail": "Size 18. Resizing available on request.",
+      "sku": "",
+      "images": [
+        "/assets/catalogues/58952139187156.webp",
+        "/assets/catalogues/d780fa5ee5d7b6.webp",
+        "/assets/catalogues/909e52c666a5ec.webp",
+        "/assets/catalogues/03dab32709e63b.webp"
+      ]
+    },
+    {
+      "key": "1692759901-1765791200040",
+      "name": "Drops II Ring",
+      "group": "Previous collections",
+      "stock": "",
+      "price": "10000",
+      "previous": "",
+      "material": "Silver",
+      "detail": "Size 19.75. Resizing available on request.",
+      "sku": "",
+      "images": [
+        "/assets/pieces/drops-ii-ring.webp"
+      ]
+    },
+    {
+      "key": "1692759901-1765787390578",
+      "name": "Waves Ring",
+      "group": "Previous collections",
+      "stock": "Sold out",
+      "price": "",
+      "previous": "",
+      "material": "Silver",
+      "detail": "Size 16. Resizing available on request.",
+      "sku": "0.34",
+      "images": [
+        "/assets/catalogues/eee588ef412201.webp",
+        "/assets/catalogues/476a70af82c2e1.webp"
+      ]
+    },
+    {
+      "key": "1692759901-1765788556311",
+      "name": "Connection Ring",
+      "group": "Previous collections",
+      "stock": "Sold out",
+      "price": "",
+      "previous": "",
+      "material": "Silver",
+      "detail": "Size 16.75. The flexible band can be made slightly smaller or larger by hand.",
+      "sku": "0.35",
+      "images": [
+        "/assets/catalogues/a5272f5b96cf7f.webp",
+        "/assets/catalogues/701137646f2a96.webp"
+      ]
+    },
+    {
+      "key": "1193530401-1755162820115",
+      "name": "Ring No. 24",
+      "group": "Previous collections",
+      "stock": "",
+      "price": "3000",
+      "previous": "3700",
+      "material": "Silver",
+      "detail": "Size 17.75. Resizing available on request.",
+      "sku": "",
+      "images": [
+        "/assets/pieces/ring-no-24.webp",
+        "/assets/pieces/ring-no-24-detail.webp"
+      ]
+    },
+    {
+      "key": "1193530401-1755162923369",
+      "name": "Ring No. 25",
+      "group": "Previous collections",
+      "stock": "",
+      "price": "4100",
+      "previous": "5900",
+      "material": "Silver",
+      "detail": "Size 17.25. Resizing available on request.",
+      "sku": "",
+      "images": [
+        "/assets/pieces/ring-no-25.webp",
+        "/assets/pieces/ring-no-25-detail.webp",
+        "/assets/catalogues/0c92bc09d76113.webp",
+        "/assets/catalogues/ef2d6fbd094540.webp"
+      ]
+    },
+    {
+      "key": "1193530401-1765783396328",
+      "name": "Ring No. 26",
+      "group": "Previous collections",
+      "stock": "",
+      "price": "6000",
+      "previous": "8000",
+      "material": "Silver",
+      "detail": "Size 18.75. Resizing available on request.",
+      "sku": "",
+      "images": [
+        "/assets/pieces/ring-no-26.webp",
+        "/assets/pieces/ring-no-26-detail.webp",
+        "/assets/catalogues/59b77476d06180.webp"
+      ]
+    },
+    {
+      "key": "1692481891-7211923015110",
+      "name": "Ring No. 3",
+      "group": "Previous collections",
+      "stock": "",
+      "price": "4150",
+      "previous": "6000",
+      "material": "Silver",
+      "detail": "Size 18.75. Resizing available on request.",
+      "sku": "",
+      "images": [
+        "/assets/catalogues/4ba0f32c2a3dbe.webp"
+      ]
+    },
+    {
+      "key": "1692481891-7211923015111",
+      "name": "Ring No. 5",
+      "group": "Previous collections",
+      "stock": "",
+      "price": "6350",
+      "previous": "8000",
+      "material": "Silver",
+      "detail": "Size 17.75. Resizing available on request.",
+      "sku": "",
+      "images": [
+        "/assets/pieces/ring-no-5.webp"
+      ]
+    },
+    {
+      "key": "1692481891-7211923015112",
+      "name": "Ring No. 8",
+      "group": "Previous collections",
+      "stock": "",
+      "price": "4800",
+      "previous": "6000",
+      "material": "Silver",
+      "detail": "Size 18.5. Resizing available on request.",
+      "sku": "",
+      "images": [
+        "/assets/catalogues/1819ce22597ea9.webp"
+      ]
+    },
+    {
+      "key": "1692497491-8711933450511",
+      "name": "Drops Pendant",
+      "group": "Jewellery archive",
+      "stock": "Sold out",
+      "price": "",
+      "previous": "",
+      "material": "Silver",
+      "detail": "An 80 cm cord is included.",
+      "sku": "",
+      "images": [
+        "/assets/catalogues/99b927bcbd7bd0.webp",
+        "/assets/catalogues/d4355b301a17c0.webp",
+        "/assets/catalogues/2be4d7d39ed5d3.webp",
+        "/assets/catalogues/03f0d07de2a303.webp",
+        "/assets/catalogues/a2d746dbab270d.webp"
+      ]
+    },
+    {
+      "key": "1692497491-2711933450512",
+      "name": "Heart Pendant",
+      "group": "Jewellery archive",
+      "stock": "Sold out",
+      "price": "",
+      "previous": "",
+      "material": "Silver",
+      "detail": "An 80 cm cord is included.",
+      "sku": "",
+      "images": [
+        "/assets/catalogues/06d11b94ce20ef.webp",
+        "/assets/catalogues/670984f04879d9.webp",
+        "/assets/catalogues/d74a5758223aed.webp"
+      ]
+    },
+    {
+      "key": "1692497491-1711933450513",
+      "name": "Flower Pendant",
+      "group": "Jewellery archive",
+      "stock": "Sold out",
+      "price": "",
+      "previous": "",
+      "material": "Silver",
+      "detail": "An 80 cm cord is included.",
+      "sku": "",
+      "images": [
+        "/assets/catalogues/997485e3b655f3.webp",
+        "/assets/catalogues/cf362adc45dd5b.webp",
+        "/assets/catalogues/493562cfa1fb15.webp",
+        "/assets/catalogues/85c262889be2e1.webp"
+      ]
+    },
+    {
+      "key": "1692497491-7711933450514",
+      "name": "Heart II Pendant",
+      "group": "Jewellery archive",
+      "stock": "Sold out",
+      "price": "",
+      "previous": "",
+      "material": "Silver",
+      "detail": "An 80 cm cord is included.",
+      "sku": "",
+      "images": [
+        "/assets/catalogues/4c47d5f8bed051.webp",
+        "/assets/catalogues/aa8fbc092e7424.webp",
+        "/assets/catalogues/d74a5758223aed.webp"
+      ]
+    },
+    {
+      "key": "1692497491-5711933450515",
+      "name": "Wave Pendant",
+      "group": "Jewellery archive",
+      "stock": "Sold out",
+      "price": "",
+      "previous": "",
+      "material": "Silver",
+      "detail": "An 80 cm cord is included.",
+      "sku": "",
+      "images": [
+        "/assets/catalogues/137799f46033ff.webp",
+        "/assets/catalogues/2002d4807e4b95.webp",
+        "/assets/catalogues/d74a5758223aed.webp"
+      ]
+    },
+    {
+      "key": "1692497491-9711933450516",
+      "name": "Pendant No. 17",
+      "group": "Jewellery archive",
+      "stock": "Sold out",
+      "price": "",
+      "previous": "",
+      "material": "Silver",
+      "detail": "An 80 cm cord is included.",
+      "sku": "",
+      "images": [
+        "/assets/catalogues/ce18c2d9527b2c.webp",
+        "/assets/catalogues/6cb5fd1116f83d.webp",
+        "/assets/catalogues/25154811bf0c5e.webp"
+      ]
+    },
+    {
+      "key": "1692496481-7211935304013",
+      "name": "Ring No. 21",
+      "group": "Jewellery archive",
+      "stock": "Sold out",
+      "price": "",
+      "previous": "",
+      "material": "Silver",
+      "detail": "Size 15.25.",
+      "sku": "",
+      "images": [
+        "/assets/catalogues/c4e6219a2d9bd3.webp",
+        "/assets/catalogues/30488fdf499d21.webp"
+      ]
+    },
+    {
+      "key": "1692496481-7211935304014",
+      "name": "Ring No. 20",
+      "group": "Jewellery archive",
+      "stock": "Sold out",
+      "price": "",
+      "previous": "",
+      "material": "Silver",
+      "detail": "Size 15.75.",
+      "sku": "",
+      "images": [
+        "/assets/catalogues/2ddb75ff3c4129.webp",
+        "/assets/catalogues/7a7ba8c2cf25ef.webp"
+      ]
+    },
+    {
+      "key": "1692496481-7211935304015",
+      "name": "Ring No. 22",
+      "group": "Jewellery archive",
+      "stock": "Sold out",
+      "price": "",
+      "previous": "",
+      "material": "Silver",
+      "detail": "Size 17.5. Resizing available on request.",
+      "sku": "",
+      "images": [
+        "/assets/catalogues/b9ad43b3157cf8.webp",
+        "/assets/catalogues/c6fb6b307a7b86.webp"
+      ]
+    },
+    {
+      "key": "1692496481-7211935304016",
+      "name": "Ring No. 23",
+      "group": "Jewellery archive",
+      "stock": "Sold out",
+      "price": "",
+      "previous": "",
+      "material": "Silver",
+      "detail": "Size 17.25.",
+      "sku": "",
+      "images": [
+        "/assets/catalogues/4620ce5bbabe7d.webp",
+        "/assets/catalogues/944087a3e6fc66.webp"
+      ]
+    },
+    {
+      "key": "1692498911-8916924818913",
+      "name": "Ring No. 9",
+      "group": "Jewellery archive",
+      "stock": "Sold out",
+      "price": "",
+      "previous": "",
+      "material": "Silver",
+      "detail": "Size 17.75. Resizing available on request.",
+      "sku": "",
+      "images": [
+        "/assets/catalogues/9aca1ba9225252.webp"
+      ]
+    }
+  ]
+}
