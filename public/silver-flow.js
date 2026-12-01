@@ -2,6 +2,32 @@
 (() => {
   function mount() {
     if (document.getElementById('silver-flow')) return;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const preferenceKey = 'monfloer-silver-motion';
+    const control = document.getElementById('flow-motion');
+    let preference = null;
+    try { preference = localStorage.getItem(preferenceKey); } catch { /* Storage is optional. */ }
+    // Both the page stone and campaign artwork follow this one motion preference.
+    function syncMotion() {
+      const enabled = preference === 'on' || (preference !== 'off' && !reduced.matches);
+      if (control) control.checked = enabled;
+      if (window.monfloerMotionEnabled === enabled) return;
+      window.monfloerMotionEnabled = enabled;
+      window.dispatchEvent(new Event('monfloer-motion-change'));
+    }
+    reduced.addEventListener('change', syncMotion);
+    control?.addEventListener('change', () => {
+      preference = control.checked ? 'on' : 'off';
+      try { localStorage.setItem(preferenceKey, preference); } catch { /* Keep this page's setting. */ }
+      syncMotion();
+    });
+    window.addEventListener('storage', event => {
+      if (event.key === preferenceKey || event.key === null) {
+        preference = event.newValue;
+        syncMotion();
+      }
+    });
+    syncMotion();
     const canvas = document.createElement('canvas');
     const context = canvas.getContext('2d');
     if (!context) return;
@@ -12,11 +38,6 @@
     document.body.prepend(canvas);
 
     const tileSize = 64;
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    const preferenceKey = 'monfloer-silver-motion';
-    const control = document.getElementById('flow-motion');
-    let preference = null;
-    try { preference = localStorage.getItem(preferenceKey); } catch { /* Storage is optional. */ }
     let tiles = [];
     let frame = 0;
     let resizeFrame = 0;
@@ -181,11 +202,9 @@
     function resume() {
       cancelAnimationFrame(frame);
       lastFrame = 0;
-      const moving = preference === 'on' || (preference !== 'off' && !reduced.matches);
-      if (control) control.checked = moving;
       if (document.hidden) return;
       draw(elapsed);
-      if (moving && tiles.length) frame = requestAnimationFrame(animate);
+      if (window.monfloerMotionEnabled && tiles.length) frame = requestAnimationFrame(animate);
     }
     function resize() {
       cancelAnimationFrame(resizeFrame);
@@ -194,18 +213,7 @@
     if (typeof ResizeObserver === 'function') new ResizeObserver(resize).observe(canvas);
     window.addEventListener('resize', resize, {passive: true});
     document.addEventListener('visibilitychange', resume);
-    reduced.addEventListener('change', resume);
-    control?.addEventListener('change', () => {
-      preference = control.checked ? 'on' : 'off';
-      try { localStorage.setItem(preferenceKey, preference); } catch { /* Keep this page's setting. */ }
-      resume();
-    });
-    window.addEventListener('storage', event => {
-      if (event.key === preferenceKey || event.key === null) {
-        preference = event.newValue;
-        resume();
-      }
-    });
+    window.addEventListener('monfloer-motion-change', resume);
     const mapImage = new Image();
     mapImage.onload = () => {
       const field = document.createElement('canvas');

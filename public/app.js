@@ -1,20 +1,28 @@
 const get = (selector, root = document) => root.querySelector(selector);
 const study = get('#campaign-image');
 const studies = [
-  { file: 'campaign-fold', name: 'The Fold', alt: 'A folded loop of polished silver' },
-  { file: 'campaign-bloom', name: 'The Bloom', alt: 'A three-petalled sculpture in polished silver' }
+  { file: 'campaign-ring-25', category: 'Silver', name: 'Ring No. 25', alt: 'Ring No. 25', url: '/catalogue/ring-no-25/' },
+  { file: 'campaign-bloom', category: 'Material study', name: 'The Bloom', alt: 'A three-petalled sculpture in polished silver' }
 ];
 let studyIndex = 0;
 function changeStudy(direction) {
   studyIndex = (studyIndex + direction + studies.length) % studies.length;
-  const { file, name, alt } = studies[studyIndex];
+  const { file, category, name, alt, url } = studies[studyIndex];
   get('source', study).srcset = 'assets/' + file + '-mobile.webp';
   const shot = get('img', study);
   shot.src = 'assets/' + file + '.webp';
   shot.alt = alt;
   get('#current-study').textContent = String(studyIndex + 1).padStart(2, '0');
-  get('#study-name').textContent = name;
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const caption = get('#study-name');
+  caption.textContent = window.monfloerText(name);
+  if (url) {
+    caption.href = url;
+    localLink(caption);
+  } else {
+    caption.removeAttribute('href');
+  }
+  get('#study-category').textContent = window.monfloerText(category);
+  if (window.monfloerMotionEnabled ?? !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     shot.animate([{ opacity: .65 }, { opacity: 1 }], { duration: 450 });
   }
 }
@@ -24,9 +32,9 @@ get('.next').addEventListener('click', () => changeStudy(1));
 const masthead = get('.masthead');
 const campaign = get('.campaign');
 function updateHeaderContrast() {
-  const { top, bottom } = campaign.getBoundingClientRect();
+  const { bottom } = campaign.getBoundingClientRect();
   const headerCenter = masthead.offsetHeight / 2;
-  masthead.classList.toggle('over-campaign', top <= headerCenter && bottom > headerCenter);
+  masthead.classList.toggle('over-stone', bottom <= headerCenter);
 }
 window.addEventListener('scroll', updateHeaderContrast, { passive: true });
 window.addEventListener('resize', updateHeaderContrast);

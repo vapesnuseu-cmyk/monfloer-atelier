@@ -3,23 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#261213">
+  <meta name="theme-color" content="#281013">
   <title>monfloér — Handmade silver jewellery</title>
   <meta name="description" content="Discover handmade silver rings and pendants from monfloér. Explore the pieces, see their details, and enquire directly with the studio.">
   <meta property="og:title" content="monfloér — Silver in flow">
   <meta property="og:description" content="Handmade silver rings and pendants, made in small editions.">
-  <meta property="og:image" content="https://monfloer-atelier.vercel.app/assets/campaign-fold.webp">
+  <meta property="og:image" content="https://monfloer-atelier.vercel.app/assets/campaign-ring-25.webp">
   <link rel="icon" href="/assets/favicon.png">
   <link rel="preload" href="assets/fonts/instrument-serif.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="/assistant.css">
   <script defer src="/silver-flow.js"></script>
+  <script defer src="/campaign-flow.js"></script>
   <script defer src="/language.js"></script>
   <script defer src="/assistant.js"></script>
   <script defer src="catalogue.js"></script>
   <script defer src="app.js"></script>
 </head>
-<body>
+<body class="campaign-home">
   <a class="skip" href="#collection">Skip to collection</a>
   <header class="masthead">
     <a class="brand" href="#top" aria-label="Monfloér home"><img src="assets/wordmark.png" alt="monfloér" width="566" height="101"></a>
@@ -29,7 +30,7 @@
   </header>
   <main id="top">
     <section class="campaign" aria-label="Silver in flow campaign">
-      <picture id="campaign-image"><source media="(max-width: 700px)" srcset="assets/campaign-fold-mobile.webp" width="960" height="582"><img src="assets/campaign-fold.webp" fetchpriority="high" width="1920" height="800" alt="A folded loop of polished silver"></picture>
+      <picture id="campaign-image"><source media="(max-width: 700px), (max-width: 1024px) and (orientation: portrait)" srcset="assets/campaign-ring-25-mobile.webp" width="960" height="582"><img src="assets/campaign-ring-25.webp" fetchpriority="high" width="1920" height="800" alt="Ring No. 25"></picture>
       <div class="campaign-copy">
         <p class="eyebrow"><span class="rule"></span> Handmade silver jewellery</p>
         <h1 data-campaign-title>Silver in<br><em>flow.</em></h1>
@@ -38,7 +39,7 @@
       </div>
       <div class="study-controls">
         <div class="study-index" aria-hidden="true"><span id="current-study">01</span><span class="index-rule"></span><span>02</span></div>
-        <div class="study-title" aria-live="polite"><span>Material study</span><i></i><em id="study-name">The Fold</em></div>
+        <div class="study-title" aria-live="polite"><span id="study-category">Silver</span><i></i><em><a id="study-name" href="/catalogue/ring-no-25/">Ring No. 25</a></em></div>
         <div class="direction"><button class="round previous" aria-label="Previous material study"><i></i></button><button class="round next" aria-label="Next material study"><i></i></button></div>
       </div>
     </section>
