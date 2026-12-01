@@ -1,0 +1,83 @@
+#candle-scents {
+  margin-block: 0;
+  scroll-margin-block-start: 4px;
+}
+
+.candle-scene {
+  position: relative;
+}
+
+.studio-photo .candle-scene img {
+  width: 100%;
+}
+
+.candle-markers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.candle-hotspot {
+  position: absolute;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+
+.candle-hotspot.full-moon { left: 17%; top: 14%; width: 33%; height: 45%; }
+.candle-hotspot.moon-flower { left: 55%; top: 30%; width: 32%; height: 44%; }
+
+.candle-hotspot span {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  left: 80%;
+  top: 24%;
+  width: 24px;
+  height: 24px;
+  transform: translate(-50%, -50%);
+  border: 1px solid #fffaf0;
+  border-radius: 50%;
+  color: #281013;
+  background: linear-gradient(140deg, #fffdfa, #d2cdca 52%, #f7f6f1);
+  box-shadow: 0 0 0 1px #352a2699, 0 2px 6px #160c0c33;
+  transition: scale .16s ease;
+}
+
+.candle-hotspot span::before, .candle-hotspot span::after {
+  content: "";
+  grid-area: 1 / 1;
+  width: 9px;
+  height: 1.5px;
+  background: currentColor;
+}
+
+.candle-hotspot span::after { transform: rotate(90deg); }
+.candle-hotspot[aria-pressed=true] span { background: #301c1d; color: #fffaf0; }
+.candle-hotspot[aria-pressed=true] span::before { width: 6px; height: 6px; border-radius: 50%; }
+.candle-hotspot[aria-pressed=true] span::after { display: none; }
+.candle-hotspot:focus-visible { outline: none; }
+.candle-hotspot:focus-visible span { outline: 2px solid #301c1d; outline-offset: 3px; box-shadow: 0 0 0 5px white; }
+@media (hover: hover) { .candle-hotspot:hover span { scale: 1.1; } }
+@media (prefers-reduced-motion: reduce) { .candle-hotspot span { transition: none; } }
+
+.candle-notes {
+  margin: 0 min(4vw,48px) 0 var(--gutter);
+  border-block-start: 1px solid var(--line);
+  padding-block-start: 14px;
+}
+
+html[dir=rtl] .candle-notes { direction: rtl; }
+.candle-notes-title, .candle-direct-links { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; }
+.candle-notes h3 { font-size: clamp(26px, 2.4vw, 42px); line-height: 1.18; }
+.candle-notes p { font-size: 16px; line-height: 1.55; margin: 8px 0 0; max-width: 55ch; }
+.candle-notes a { font-size: 14px; text-decoration: underline; text-underline-offset: .2em; }
+
+@media (max-width: 700px) {
+  .candle-scene { width: 108%; }
+  .candle-notes { margin-inline: var(--gutter); }
+}
