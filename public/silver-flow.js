@@ -1,4 +1,4 @@
-// A map of each fracture is built once. Only tiles containing silver are animated.
+// The reference stone and its traced vein map share one cover transform. Only occupied tiles animate.
 (() => {
   function mount() {
     if (document.getElementById('silver-flow')) return;
@@ -8,21 +8,9 @@
     canvas.id = 'silver-flow';
     canvas.setAttribute('aria-hidden', 'true');
     canvas.style.pointerEvents = 'none';
-    canvas.style.background = 'radial-gradient(ellipse at 86% 20%, #fafbfc, transparent 56%), linear-gradient(113deg, #f8f7f5, #fff 42%, #fafaf9)';
+    canvas.style.background = '#f7f5f0 url(/assets/mineral-stone.webp) center / cover no-repeat';
     document.body.prepend(canvas);
 
-    // The last coordinate is the local radius of molten silver in the fracture.
-    // Branches share explicit vertices with their parent seam.
-    const fractures = [
-      [[.72,-.04,3],[.75,.09,6],[.792,.155,3],[.78,.243,8],[.848,.325,14],[.852,.37,11],[.925,.44,4],[.906,.544,9],[.955,.631,3],[.943,.728,7],[1.03,.82,13]],
-      [[.848,.325,5],[.797,.344,3],[.76,.385,2.1],[.70,.397,1.3],[.68,.431,.2]],
-      [[.925,.44,3],[.96,.406,1.5],[1.02,.413,2]],
-      [[.943,.728,3.8],[.911,.755,2],[.899,.81,1.7],[.849,.867,.35]],
-      [[-.035,.445,6],[.035,.518,3],[.052,.604,8],[.093,.638,4],[.085,.704,7],[.13,.77,3],[.111,.831,5],[.152,.921,2],[.14,1.04,8]],
-      [[.052,.604,2.4],[.086,.558,1.3],[.124,.551,.7],[.151,.516,.17]],
-      [[.085,.704,2.5],[.039,.739,1.9],[-.015,.808,1.3]],
-      [[.152,.921,1.7],[.195,.904,1.1],[.226,.919,.4],[.25,.913,.15]]
-    ];
     const tileSize = 64;
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const preferenceKey = 'monfloer-silver-motion';
@@ -36,42 +24,12 @@
     let elapsed = 2.7;
     let density = 1;
 
-    function randomStream(seed) {
-      return () => {
-        seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
-        return seed / 4294967296;
-      };
-    }
-
-    function subdivide(start, end, random, points, depth) {
-      const dx = end.x - start.x;
-      const dy = end.y - start.y;
-      const length = Math.hypot(dx, dy);
-      if (length < 8 * density || depth === 6) {
-        points.push(end);
-        return;
-      }
-      const fraction = .42 + .16 * random();
-      const wobble = (random() - .5) * .28;
-      const middle = {
-        x: start.x + dx * fraction - dy * wobble,
-        y: start.y + dy * fraction + dx * wobble,
-        r: (start.r + (end.r - start.r) * fraction) * (.8 + .35 * random())
-      };
-      subdivide(start, middle, random, points, depth + 1);
-      subdivide(middle, end, random, points, depth + 1);
-    }
-
-    function makeTile(x, y) {
-      const image = context.createImageData(tileSize, tileSize);
-      return {
-        x, y, image,
-        field: new Array(tileSize * tileSize),
-        active: []
-      };
-    }
-
+    // The source is a photograph of the user's 508 × 382 stone reference. Its
+    // registered 3× map stores cross-section, tangent, flow phase, and coverage.
+    // Coverage comes from the actual dark mineral veins in the photograph.
+    let veinMap = null;
     function buildMap() {
+      if (!veinMap) return;
       const box = canvas.getBoundingClientRect();
       density = Math.min(window.devicePixelRatio || 1, 1.5);
       const width = Math.max(1, Math.round(box.width * density));
@@ -79,122 +37,139 @@
       if (tiles.length && width === canvas.width && height === canvas.height) return;
       canvas.width = width;
       canvas.height = height;
-      const byTile = new Map();
-      const scale = Math.min(1.48, Math.max(.60, box.width / 1220)) * density;
-      const across = Math.ceil(width / tileSize);
-      fractures.forEach((anchors, index) => {
-        const random = randomStream(1528 + index * 417);
-        const vertices = anchors.map(([x, y, r]) => ({x: x * width, y: y * height, r: r * scale}));
-        const points = [vertices[0]];
-        for (let i = 1; i < vertices.length; i++) {
-          subdivide(vertices[i - 1], vertices[i], random, points, 0);
-        }
-        let length = index * 173;
-        for (let i = 1; i < points.length; i++) {
-          const a = points[i - 1];
-          const b = points[i];
-          const dx = b.x - a.x;
-          const dy = b.y - a.y;
-          const distance = Math.hypot(dx, dy);
-          if (!distance) continue;
-          const radius = Math.max(a.r, b.r) + 2.6 * density;
-          const left = Math.max(0, Math.floor(Math.min(a.x, b.x) - radius));
-          const right = Math.min(width - 1, Math.ceil(Math.max(a.x, b.x) + radius));
-          const top = Math.max(0, Math.floor(Math.min(a.y, b.y) - radius));
-          const bottom = Math.min(height - 1, Math.ceil(Math.max(a.y, b.y) + radius));
-          const direction = Math.atan2(dy, dx);
-          for (let y = top; y <= bottom; y++) {
-            for (let x = left; x <= right; x++) {
-              const along = Math.max(0, Math.min(1, ((x + .5 - a.x) * dx + (y + .5 - a.y) * dy) / (distance * distance)));
-              const rx = x + .5 - (a.x + along * dx);
-              const ry = y + .5 - (a.y + along * dy);
-              const localRadius = a.r + along * (b.r - a.r);
-              const gap = Math.hypot(rx, ry);
-              if (gap > localRadius + 2.5 * density) continue;
-              const tx = Math.floor(x / tileSize);
-              const ty = Math.floor(y / tileSize);
-              const key = ty * across + tx;
-              let tile = byTile.get(key);
-              if (!tile) {
-                tile = makeTile(tx * tileSize, ty * tileSize);
-                byTile.set(key, tile);
-              }
-              const local = (y % tileSize) * tileSize + (x % tileSize);
-              const score = gap / Math.max(.2, localRadius);
-              if (tile.field[local] && tile.field[local].score <= score) continue;
-              const sign = dx * ry > dy * rx ? 1 : -1;
-              const s = (length + along * distance) / density;
-              tile.field[local] = { score, side: sign * score, radius: localRadius, s, direction };
-            }
+      const scale = Math.max(width / veinMap.width, height / veinMap.height);
+      const x0 = (width - veinMap.width * scale) / 2;
+      const y0 = (height - veinMap.height * scale) / 2;
+      const samplesX = Array.from({length: width}, (_, x) =>
+        Math.min(veinMap.width - 1, Math.max(0, Math.floor((x + .5 - x0) / scale))));
+      const byTile = new Map(), across = Math.ceil(width / tileSize);
+      const src = veinMap.data;
+      for (let y = 0; y < height; y++) {
+        const sy = Math.min(veinMap.height - 1, Math.max(0, Math.floor((y + .5 - y0) / scale)));
+        const row = sy * veinMap.width;
+        for (let x = 0; x < width; x++) {
+          const pixel = (row + samplesX[x]) * 4;
+          const cover = src[pixel + 3] / 255;
+          if (cover < .045) continue;
+          const tx = Math.floor(x / tileSize), ty = Math.floor(y / tileSize);
+          const key = ty * across + tx;
+          let tile = byTile.get(key);
+          if (!tile) {
+            tile = {x:tx * tileSize, y:ty * tileSize, image:context.createImageData(tileSize,tileSize), active:[]};
+            byTile.set(key, tile);
           }
-          length += distance;
-        }
-      });
-      tiles = [...byTile.values()];
-      for (const tile of tiles) {
-        tile.field.forEach((p, index) => {
-          const at = index * 4;
-          const pixels = tile.image.data;
-          if (p.score >= 1) {
-            const outside = (p.score - 1) * p.radius / density;
-            const lip = p.side < 0 ? 240 : 124;
-            pixels.set([lip, lip, lip + 1, Math.round(112 * (1 - outside / 2.5) ** 2)], at);
-            return;
-          }
-          const phase = p.s * .019;
-          const t = p.side;
+          const side = src[pixel] * (2 / 255) - 1;
+          const tangent = (src[pixel + 1] / 255 - .5) * 2 * Math.PI;
+          const phase = src[pixel + 2] / 255 * 2 * Math.PI;
+          const tangentX = Math.cos(tangent), tangentY = Math.sin(tangent);
           tile.active.push({
-            at, t, cap: Math.min(1, (.7 + (1 - p.score) * p.radius) * 1.15),
-            angle: Math.asin(t) * 2.15 + .46 * Math.sin(p.direction - .3) + .21 * Math.sin(p.s * .044),
-            cosA: Math.cos(phase), sinA: Math.sin(phase),
-            cosB: Math.cos(phase * 2.32), sinB: Math.sin(phase * 2.32)
+            at: ((y % tileSize) * tileSize + (x % tileSize)) * 4,
+            t:side, tx:tangentX, ty:tangentY, radius:Math.max(1, 3.8 * scale), cap:cover,
+            wall:120 + 20 * Math.sign(side) * (tangentY * .82 + tangentX * .56),
+            lean:.06 * Math.sin(phase), slope:.22,
+            cosA:Math.cos(phase), sinA:Math.sin(phase),
+            cosB:Math.cos(phase * 2), sinB:Math.sin(phase * 2)
           });
-        });
-        tile.field = null;
+        }
+      }
+      tiles = [...byTile.values()];
+    }
+    function smoothstep(low, high, value) {
+      const t = Math.max(0, Math.min(1, (value - low) / (high - low)));
+      return t * t * (3 - 2 * t);
+    }
+
+    // Rectangular studio lights and dark flags remain stationary. The moving
+    // surface normal determines which part of this environment each pixel sees.
+    function studioPanel(axis, width, height, rotation, softness, colour) {
+      const length = Math.hypot(...axis);
+      const n = axis.map(component => component / length);
+      const sideLength = Math.hypot(n[0], n[2]) || 1;
+      const u = [n[2] / sideLength, 0, -n[0] / sideLength];
+      const v = [n[1] * u[2], n[2] * u[0] - n[0] * u[2], -n[1] * u[0]];
+      const c = Math.cos(rotation), s = Math.sin(rotation);
+      return {
+        n, width, height, softness, colour,
+        u: u.map((value, i) => value * c + v[i] * s),
+        v: v.map((value, i) => value * c - u[i] * s)
+      };
+    }
+
+    const probeSize = 192;
+    const probe = new Uint8ClampedArray(probeSize * probeSize * 3);
+    const panels = [
+      studioPanel([-.54, .31, .76], .68, 1.18, -.35, .065, [44, 49, 58]),
+      studioPanel([.70, .31, .59], .44, 1.01, .53, .048, [66, 65, 69]),
+      studioPanel([-.48, -.57, .72], 1.0, .48, -.27, .075, [253, 252, 248]),
+      studioPanel([.38, -.43, .81], .16, 1.08, .43, .033, [247, 251, 255]),
+      studioPanel([-.80, -.02, -.59], .18, 1.4, .10, .055, [230, 238, 245])
+    ];
+    // The lookup texture is indexed by the x/y components of the surface normal.
+    // For a head-on camera the reflected view is 2 * N.z * N - (0, 0, 1).
+    for (let y = 0; y < probeSize; y++) {
+      for (let x = 0; x < probeSize; x++) {
+        const nx = x * 2 / (probeSize - 1) - 1;
+        const ny = y * 2 / (probeSize - 1) - 1;
+        const nz = Math.sqrt(Math.max(0, 1 - nx * nx - ny * ny));
+        const rx = 2 * nx * nz, ry = 2 * ny * nz, rz = 2 * nz * nz - 1;
+        const porcelain = 1 - smoothstep(-.86, -.03, rz);
+        const horizon = 1 - smoothstep(.015, .35, Math.abs(ry - .23 * rx + .18));
+        const ambient = 150 - 29 * ry + 61 * porcelain - 46 * horizon;
+        let red = ambient - 7 + porcelain * 10;
+        let green = ambient - 1;
+        let blue = ambient + 9 - porcelain * 14;
+        for (const panel of panels) {
+          const facing = rx * panel.n[0] + ry * panel.n[1] + rz * panel.n[2];
+          if (facing <= 0) continue;
+          const horizontal = (rx * panel.u[0] + ry * panel.u[1] + rz * panel.u[2]) / facing;
+          const vertical = (rx * panel.v[0] + ry * panel.v[1] + rz * panel.v[2]) / facing;
+          const boundary = Math.max(Math.abs(horizontal) - panel.width, Math.abs(vertical) - panel.height);
+          const fill = 1 - smoothstep(-panel.softness, panel.softness, boundary);
+          const falloff = Math.min(1, horizontal * horizontal / (panel.width * panel.width) * .28 + vertical * vertical / (panel.height * panel.height) * .18);
+          const bounce = panel.colour[1] > 180 ? -22 * falloff : 42 * falloff;
+          red += (panel.colour[0] + bounce - red) * fill;
+          green += (panel.colour[1] + bounce - green) * fill;
+          blue += (panel.colour[2] + bounce - blue) * fill;
+        }
+        const i = (y * probeSize + x) * 3;
+        probe[i] = red; probe[i + 1] = green; probe[i + 2] = blue;
       }
     }
 
-    // A one-dimensional strip light / dark flag reflection, sampled over the
-    // curved cross-section. Its sharp transitions give the rivulet a chrome finish.
-    const environment = new Uint8Array(1024);
-    const lights = [[0,52],[.08,68],[.17,216],[.25,249],[.31,251],[.328,99],[.37,43],[.44,62],[.49,115],[.54,159],[.57,244],[.615,255],[.645,178],[.69,103],[.78,170],[.87,222],[.94,108],[1,52]];
-    let stop = 1;
-    for (let n = 0; n < environment.length; n++) {
-      const f = n / (environment.length - 1);
-      while (f > lights[stop][0]) stop++;
-      const [x0, v0] = lights[stop - 1];
-      const [x1, v1] = lights[stop];
-      const blend = (f - x0) / (x1 - x0);
-      environment[n] = v0 + (v1 - v0) * blend * blend * (3 - 2 * blend);
-    }
-
     function draw(time) {
-      const sinA = Math.sin(time * .86), cosA = Math.cos(time * .86);
-      const sinB = Math.sin(time * 1.26), cosB = Math.cos(time * 1.26);
+      const sinA = Math.sin(time * .82), cosA = Math.cos(time * .82);
+      const sinB = Math.sin(time * 1.73), cosB = Math.cos(time * 1.73);
+      const lookupScale = (probeSize - 1) * .5;
       for (const tile of tiles) {
         const pixels = tile.image.data;
         for (const p of tile.active) {
           const swell = p.sinA * cosA - p.cosA * sinA;
           const ripple = p.sinB * cosB - p.cosB * sinB;
-          const bulb = Math.max(0, swell * 1.8 + ripple * .2 - .75);
-          const fullness = .69 + .14 * swell + .06 * ripple + .12 * bulb;
-          const r = Math.abs(p.t);
-          // A moving bulge displaces both the meniscus and the reflected lights.
-          const reflection = .48 + p.angle * (.15 + bulb * .042) + swell * .18 + ripple * .09 + bulb * bulb * .14;
-          const value = environment[(Math.floor(reflection * 1024) + 1024) & 1023];
-          const edge = Math.max(0, Math.min(1, (fullness - r) * 13 + .5));
-          const shade = p.t < 0 ? 74 : 102;
-          const metal = shade + (value - shade) * edge;
+          const crest = Math.max(0, swell + .24 * ripple);
+          const fullness = .77 + .095 * swell + .032 * ripple + .063 * crest * crest;
+          const tilt = p.lean + .058 * swell + .029 * ripple;
+          const side = Math.max(-.99, Math.min(.99, (p.t - tilt * (1 - p.t * p.t)) / fullness));
+          const centre = 1 - side * side;
+          const gradient = (p.cosA * cosA + p.sinA * sinA) + .43 * (p.cosB * cosB + p.sinB * sinB);
+          const along = p.slope * gradient * centre;
+          const nx = -p.ty * side + p.tx * along;
+          const ny = p.tx * side + p.ty * along;
+          const px = Math.max(0, Math.min(probeSize - 1, Math.round((1 + nx) * lookupScale)));
+          const py = Math.max(0, Math.min(probeSize - 1, Math.round((1 + ny) * lookupScale)));
+          const sample = (py * probeSize + px) * 3;
+          const edge = Math.max(0, Math.min(1, (fullness - Math.abs(p.t)) * p.radius + .5));
+          // Nearby ceramic occludes part of the reflected room at the contact line.
+          const contact = 1 - .27 * (1 - centre) ** 3;
+          const wall = p.wall * (1 - edge), metal = edge * contact;
           const at = p.at;
-          pixels[at] = metal * .981 + 3;
-          pixels[at + 1] = metal;
-          pixels[at + 2] = metal * .964 + 8;
-          pixels[at + 3] = 255 * p.cap;
+          pixels[at] = wall * 1.025 + probe[sample] * metal;
+          pixels[at + 1] = wall + probe[sample + 1] * metal;
+          pixels[at + 2] = wall * .98 + probe[sample + 2] * metal;
+          pixels[at + 3] = 255 * p.cap * (.36 + .57 * edge);
         }
         context.putImageData(tile.image, tile.x, tile.y);
       }
     }
-
     function animate(now) {
       if (!lastFrame || now - lastFrame >= 1000 / 30 - 1) {
         if (lastFrame) elapsed += Math.min(.09, (now - lastFrame) / 1000);
@@ -210,7 +185,7 @@
       if (control) control.checked = moving;
       if (document.hidden) return;
       draw(elapsed);
-      if (moving) frame = requestAnimationFrame(animate);
+      if (moving && tiles.length) frame = requestAnimationFrame(animate);
     }
     function resize() {
       cancelAnimationFrame(resizeFrame);
@@ -231,7 +206,19 @@
         resume();
       }
     });
-    buildMap();
+    const mapImage = new Image();
+    mapImage.onload = () => {
+      const field = document.createElement('canvas');
+      field.width = mapImage.naturalWidth;
+      field.height = mapImage.naturalHeight;
+      const reader = field.getContext('2d', {willReadFrequently:true});
+      if (!reader) return;
+      reader.drawImage(mapImage, 0, 0);
+      veinMap = reader.getImageData(0, 0, field.width, field.height);
+      buildMap();
+      resume();
+    };
+    mapImage.src = '/assets/mineral-veins.png';
     resume();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount, {once: true});
