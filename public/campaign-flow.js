@@ -43,7 +43,7 @@
 
   function align() {
     // Let the browser use the same replaced-element sizing as the responsive img.
-    // The parent picture clips its image and canvas together, including feather masks.
+    // The campaign frame crops the photograph and its reflections together.
     const host = picture.getBoundingClientRect();
     const rect = shot.getBoundingClientRect();
     const style = getComputedStyle(shot);
@@ -54,9 +54,7 @@
       left:((rect.left - host.left) / zoom - picture.clientLeft) + 'px',
       top:((rect.top - host.top) / zoom - picture.clientTop) + 'px',
       width:(rect.width / zoom) + 'px', height:(rect.height / zoom) + 'px',
-      objectFit:style.objectFit, objectPosition:style.objectPosition,
-      maskImage:style.maskImage, maskSize:style.maskSize,
-      maskPosition:style.maskPosition, maskRepeat:style.maskRepeat
+      objectFit:style.objectFit, objectPosition:style.objectPosition
     });
   }
 
