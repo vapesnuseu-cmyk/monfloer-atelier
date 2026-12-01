@@ -1,8 +1,8 @@
 const get = (selector, root = document) => root.querySelector(selector);
 const study = get('#campaign-image');
 const studies = [
-  { file: 'porcelain-fold', name: 'The Fold', alt: 'A folded loop of polished silver' },
-  { file: 'porcelain-bloom', name: 'The Bloom', alt: 'A three-petalled sculpture in polished silver' }
+  { file: 'campaign-fold', name: 'The Fold', alt: 'A folded loop of polished silver' },
+  { file: 'campaign-bloom', name: 'The Bloom', alt: 'A three-petalled sculpture in polished silver' }
 ];
 let studyIndex = 0;
 function changeStudy(direction) {
@@ -20,6 +20,18 @@ function changeStudy(direction) {
 }
 get('.previous').addEventListener('click', () => changeStudy(-1));
 get('.next').addEventListener('click', () => changeStudy(1));
+
+const masthead = get('.masthead');
+const campaign = get('.campaign');
+function updateHeaderContrast() {
+  const { top, bottom } = campaign.getBoundingClientRect();
+  const headerCenter = masthead.offsetHeight / 2;
+  masthead.classList.toggle('over-campaign', top <= headerCenter && bottom > headerCenter);
+}
+window.addEventListener('scroll', updateHeaderContrast, { passive: true });
+window.addEventListener('resize', updateHeaderContrast);
+window.addEventListener('pageshow', updateHeaderContrast);
+updateHeaderContrast();
 
 const menu = get('#mobile-menu');
 const menuSwitch = get('.menu-switch');
