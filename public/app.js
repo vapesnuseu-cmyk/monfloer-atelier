@@ -1,27 +1,23 @@
 const get = (selector, root = document) => root.querySelector(selector);
 const study = get('#campaign-image');
 const studies = [
-  { file: 'campaign-ring-25', category: 'Silver', name: 'Ring No. 25', alt: 'Ring No. 25', url: '/catalogue/ring-no-25/' },
-  { file: 'campaign-bloom', category: 'Material study', name: 'The Bloom', alt: 'A three-petalled sculpture in polished silver' }
+  { file: 'campaign-ring-25', name: 'Ring No. 25', url: '/catalogue/ring-no-25/' },
+  { file: 'campaign-flower-pendant', name: 'Flower Pendant', url: '/catalogue/flower-pendant/' }
 ];
 let studyIndex = 0;
 function changeStudy(direction) {
   studyIndex = (studyIndex + direction + studies.length) % studies.length;
-  const { file, category, name, alt, url } = studies[studyIndex];
+  const { file, name, url } = studies[studyIndex];
   get('source', study).srcset = 'assets/' + file + '-mobile.webp';
   const shot = get('img', study);
   shot.src = 'assets/' + file + '.webp';
-  shot.alt = alt;
+  const productName = window.monfloerText(name);
+  shot.alt = productName;
   get('#current-study').textContent = String(studyIndex + 1).padStart(2, '0');
   const caption = get('#study-name');
-  caption.textContent = window.monfloerText(name);
-  if (url) {
-    caption.href = url;
-    localLink(caption);
-  } else {
-    caption.removeAttribute('href');
-  }
-  get('#study-category').textContent = window.monfloerText(category);
+  caption.textContent = productName;
+  caption.href = url;
+  localLink(caption);
   if (window.monfloerMotionEnabled ?? !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     shot.animate([{ opacity: .65 }, { opacity: 1 }], { duration: 450 });
   }
@@ -31,15 +27,26 @@ get('.next').addEventListener('click', () => changeStudy(1));
 
 const masthead = get('.masthead');
 const campaign = get('.campaign');
+function fitOpeningCampaign() {
+  const headerHeight = masthead.getBoundingClientRect().height;
+  const zoom = masthead.currentCSSZoom || headerHeight / masthead.offsetHeight || 1;
+  const viewport = window.visualViewport;
+  const height = viewport && viewport.scale === 1 ? viewport.height : window.innerHeight;
+  const available = Math.max(0, Math.ceil((height - headerHeight) / zoom));
+  campaign.style.setProperty('--campaign-min-height', available + 'px');
+  updateHeaderContrast();
+}
 function updateHeaderContrast() {
   const { bottom } = campaign.getBoundingClientRect();
-  const headerCenter = masthead.offsetHeight / 2;
+  const headerCenter = masthead.getBoundingClientRect().height / 2;
   masthead.classList.toggle('over-stone', bottom <= headerCenter);
 }
 window.addEventListener('scroll', updateHeaderContrast, { passive: true });
-window.addEventListener('resize', updateHeaderContrast);
-window.addEventListener('pageshow', updateHeaderContrast);
-updateHeaderContrast();
+window.addEventListener('resize', fitOpeningCampaign);
+window.visualViewport?.addEventListener('resize', fitOpeningCampaign);
+window.addEventListener('pageshow', fitOpeningCampaign);
+if ('ResizeObserver' in window) new ResizeObserver(fitOpeningCampaign).observe(masthead);
+fitOpeningCampaign();
 
 const menu = get('#mobile-menu');
 const menuSwitch = get('.menu-switch');

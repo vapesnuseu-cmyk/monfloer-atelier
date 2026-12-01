@@ -47,10 +47,13 @@
     const host = picture.getBoundingClientRect();
     const rect = shot.getBoundingClientRect();
     const style = getComputedStyle(shot);
+    // DOM rectangles include ancestor CSS zoom. Absolute positioning uses the
+    // picture's local CSS pixels, independently of the display's pixel ratio.
+    const zoom = picture.currentCSSZoom || host.width / parseFloat(getComputedStyle(picture).width) || 1;
     Object.assign(canvas.style, {
-      left:(rect.left - host.left - picture.clientLeft) + 'px',
-      top:(rect.top - host.top - picture.clientTop) + 'px',
-      width:rect.width + 'px', height:rect.height + 'px',
+      left:((rect.left - host.left) / zoom - picture.clientLeft) + 'px',
+      top:((rect.top - host.top) / zoom - picture.clientTop) + 'px',
+      width:(rect.width / zoom) + 'px', height:(rect.height / zoom) + 'px',
       objectFit:style.objectFit, objectPosition:style.objectPosition,
       maskImage:style.maskImage, maskSize:style.maskSize,
       maskPosition:style.maskPosition, maskRepeat:style.maskRepeat

@@ -3,12 +3,37 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    // A homepage refresh starts at the campaign. Leave history traversal and section links to the browser.
+    if (performance.getEntriesByType('navigation')[0]?.type === 'reload' &&
+        (!location.hash || location.hash === '#top') && history.scrollRestoration === 'auto') {
+      history.scrollRestoration = 'manual';
+      const input = new AbortController();
+      const cancelReset = () => input.abort();
+      for (const event of ['pointerdown', 'touchstart', 'wheel', 'keydown']) {
+        window.addEventListener(event, cancelReset, { capture: true, passive: true, signal: input.signal });
+      }
+      const finish = () => {
+        input.abort();
+        history.scrollRestoration = 'auto';
+      };
+      window.addEventListener('pageshow', () => requestAnimationFrame(() => {
+        if (!input.signal.aborted && (!location.hash || location.hash === '#top')) {
+          window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+        finish();
+      }), { once: true });
+      window.addEventListener('pagehide', finish, { once: true });
+    }
+  </script>
   <meta name="theme-color" content="#281013">
   <title>monfloér — Handmade silver jewellery</title>
   <meta name="description" content="Discover handmade silver rings and pendants from monfloér. Explore the pieces, see their details, and enquire directly with the studio.">
   <meta property="og:title" content="monfloér — Silver in flow">
   <meta property="og:description" content="Handmade silver rings and pendants, made in small editions.">
   <meta property="og:image" content="https://monfloer-atelier.vercel.app/assets/campaign-ring-25.webp">
+  <meta property="og:image:width" content="1920">
+  <meta property="og:image:height" content="1080">
   <link rel="icon" href="/assets/favicon.png">
   <link rel="preload" href="assets/fonts/instrument-serif.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="style.css">
@@ -30,12 +55,17 @@
   </header>
   <main id="top">
     <section class="campaign" aria-label="Silver in flow campaign">
-      <picture id="campaign-image"><source media="(max-width: 700px), (max-width: 1024px) and (orientation: portrait)" srcset="assets/campaign-ring-25-mobile.webp" width="960" height="582"><img src="assets/campaign-ring-25.webp" fetchpriority="high" width="1920" height="800" alt="Ring No. 25"></picture>
       <div class="campaign-copy">
         <p class="eyebrow"><span class="rule"></span> Handmade silver jewellery</p>
         <h1 data-campaign-title>Silver in<br><em>flow.</em></h1>
         <p class="intro" data-full-phrase="Sculptural rings and pendants, made by hand in small editions.">Sculptural rings and pendants, <br>made by hand in small editions.</p>
         <a class="primary" href="/catalogue/">Explore the collection</a>
+      </div>
+      <div class="campaign-visual">
+        <picture id="campaign-image">
+          <source media="(max-width: 700px), (max-width: 1024px) and (orientation: portrait), (max-width: 1024px) and (max-height: 490px)" srcset="assets/campaign-ring-25-mobile.webp" width="960" height="540">
+          <img src="assets/campaign-ring-25.webp" fetchpriority="high" width="1920" height="1080" alt="Ring No. 25">
+        </picture>
       </div>
       <div class="study-controls">
         <div class="study-index" aria-hidden="true"><span id="current-study">01</span><span class="index-rule"></span><span>02</span></div>
