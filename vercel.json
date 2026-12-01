@@ -18,7 +18,17 @@
   ],
   "redirects": [
     {
+      "source": "/monfloereu/",
+      "destination": "/catalogue/",
+      "permanent": true
+    },
+    {
       "source": "/monfloereu",
+      "destination": "/catalogue/",
+      "permanent": true
+    },
+    {
+      "source": "/russia/",
       "destination": "/catalogue/",
       "permanent": true
     },
@@ -28,7 +38,17 @@
       "permanent": true
     },
     {
+      "source": "/monfloereu/2449915791-9211933450510/",
+      "destination": "/catalogue/wave-pendant/",
+      "permanent": true
+    },
+    {
       "source": "/monfloereu/2449915791-9211933450510",
+      "destination": "/catalogue/wave-pendant/",
+      "permanent": true
+    },
+    {
+      "source": "/russia/2448932141-9211933450510/",
       "destination": "/catalogue/wave-pendant/",
       "permanent": true
     },
@@ -38,7 +58,17 @@
       "permanent": true
     },
     {
+      "source": "/monfloereu/2449915791-1783416004021/",
+      "destination": "/catalogue/x-ring/",
+      "permanent": true
+    },
+    {
       "source": "/monfloereu/2449915791-1783416004021",
+      "destination": "/catalogue/x-ring/",
+      "permanent": true
+    },
+    {
+      "source": "/russia/2448932141-1783416004021/",
       "destination": "/catalogue/x-ring/",
       "permanent": true
     },
@@ -48,7 +78,17 @@
       "permanent": true
     },
     {
+      "source": "/monfloereu/2449915791-1783416263126/",
+      "destination": "/catalogue/flower-ring/",
+      "permanent": true
+    },
+    {
       "source": "/monfloereu/2449915791-1783416263126",
+      "destination": "/catalogue/flower-ring/",
+      "permanent": true
+    },
+    {
+      "source": "/russia/2448932141-1783416263126/",
       "destination": "/catalogue/flower-ring/",
       "permanent": true
     },
@@ -58,7 +98,17 @@
       "permanent": true
     },
     {
+      "source": "/monfloereu/2449915791-1783416514616/",
+      "destination": "/catalogue/xx-ring/",
+      "permanent": true
+    },
+    {
       "source": "/monfloereu/2449915791-1783416514616",
+      "destination": "/catalogue/xx-ring/",
+      "permanent": true
+    },
+    {
+      "source": "/russia/2448932141-1783416514616/",
       "destination": "/catalogue/xx-ring/",
       "permanent": true
     },
@@ -68,7 +118,17 @@
       "permanent": true
     },
     {
+      "source": "/monfloereu/2449915791-1783420395405/",
+      "destination": "/catalogue/wave-i-ring/",
+      "permanent": true
+    },
+    {
       "source": "/monfloereu/2449915791-1783420395405",
+      "destination": "/catalogue/wave-i-ring/",
+      "permanent": true
+    },
+    {
+      "source": "/russia/2448932141-1783420395405/",
       "destination": "/catalogue/wave-i-ring/",
       "permanent": true
     },
@@ -78,7 +138,17 @@
       "permanent": true
     },
     {
+      "source": "/monfloereu/2449915791-1783420745599/",
+      "destination": "/catalogue/wave-ii-ring/",
+      "permanent": true
+    },
+    {
       "source": "/monfloereu/2449915791-1783420745599",
+      "destination": "/catalogue/wave-ii-ring/",
+      "permanent": true
+    },
+    {
+      "source": "/russia/2448932141-1783420745599/",
       "destination": "/catalogue/wave-ii-ring/",
       "permanent": true
     },
@@ -88,7 +158,17 @@
       "permanent": true
     },
     {
+      "source": "/monfloereu/2449915791-1783417743851/",
+      "destination": "/catalogue/double-wave-ring/",
+      "permanent": true
+    },
+    {
       "source": "/monfloereu/2449915791-1783417743851",
+      "destination": "/catalogue/double-wave-ring/",
+      "permanent": true
+    },
+    {
+      "source": "/russia/2448932141-1783417743851/",
       "destination": "/catalogue/double-wave-ring/",
       "permanent": true
     },
@@ -98,7 +178,17 @@
       "permanent": true
     },
     {
+      "source": "/monfloereu/2449915791-1783421710589/",
+      "destination": "/catalogue/wave-iii-ring/",
+      "permanent": true
+    },
+    {
       "source": "/monfloereu/2449915791-1783421710589",
+      "destination": "/catalogue/wave-iii-ring/",
+      "permanent": true
+    },
+    {
+      "source": "/russia/2448932141-1783421710589/",
       "destination": "/catalogue/wave-iii-ring/",
       "permanent": true
     },
@@ -108,7 +198,17 @@
       "permanent": true
     },
     {
+      "source": "/monfloereu/2449915791-1783416802357/",
+      "destination": "/catalogue/spiral-ring/",
+      "permanent": true
+    },
+    {
       "source": "/monfloereu/2449915791-1783416802357",
+      "destination": "/catalogue/spiral-ring/",
+      "permanent": true
+    },
+    {
+      "source": "/russia/2448932141-1783416802357/",
       "destination": "/catalogue/spiral-ring/",
       "permanent": true
     },
@@ -118,7 +218,17 @@
       "permanent": true
     },
     {
+      "source": "/monfloereu/2449915791-1783422182092/",
+      "destination": "/catalogue/overlay-ring/",
+      "permanent": true
+    },
+    {
       "source": "/monfloereu/2449915791-1783422182092",
+      "destination": "/catalogue/overlay-ring/",
+      "permanent": true
+    },
+    {
+      "source": "/russia/2448932141-1783422182092/",
       "destination": "/catalogue/overlay-ring/",
       "permanent": true
     },
@@ -128,7 +238,17 @@
       "permanent": true
     },
     {
+      "source": "/monfloereu/2449915811-1765791540171/",
+      "destination": "/catalogue/waves-pendant/",
+      "permanent": true
+    },
+    {
       "source": "/monfloereu/2449915811-1765791540171",
+      "destination": "/catalogue/waves-pendant/",
+      "permanent": true
+    },
+    {
+      "source": "/russia/1692765211-1765791540171/",
       "destination": "/catalogue/waves-pendant/",
       "permanent": true
     },
@@ -138,7 +258,17 @@
       "permanent": true
     },
     {
+      "source": "/monfloereu/2449915811-1765791619854/",
+      "destination": "/catalogue/waves-ii-pendant/",
+      "permanent": true
+    },
+    {
       "source": "/monfloereu/2449915811-1765791619854",
+      "destination": "/catalogue/waves-ii-pendant/",
+      "permanent": true
+    },
+    {
+      "source": "/russia/1692765211-1765791619854/",
       "destination": "/catalogue/waves-ii-pendant/",
       "permanent": true
     },
@@ -148,7 +278,17 @@
       "permanent": true
     },
     {
+      "source": "/monfloereu/2449915811-1765791683042/",
+      "destination": "/catalogue/flower-pendant/",
+      "permanent": true
+    },
+    {
       "source": "/monfloereu/2449915811-1765791683042",
+      "destination": "/catalogue/flower-pendant/",
+      "permanent": true
+    },
+    {
+      "source": "/russia/1692765211-1765791683042/",
       "destination": "/catalogue/flower-pendant/",
       "permanent": true
     },
@@ -158,7 +298,17 @@
       "permanent": true
     },
     {
+      "source": "/monfloereu/2449915821-1755160994185/",
+      "destination": "/catalogue/pendant-no-15/",
+      "permanent": true
+    },
+    {
       "source": "/monfloereu/2449915821-1755160994185",
+      "destination": "/catalogue/pendant-no-15/",
+      "permanent": true
+    },
+    {
+      "source": "/russia/1193345051-1755160994185/",
       "destination": "/catalogue/pendant-no-15/",
       "permanent": true
     },
@@ -168,7 +318,17 @@
       "permanent": true
     },
     {
+      "source": "/monfloereu/2449915831-1765789016814/",
+      "destination": "/catalogue/drops-connection-ring/",
+      "permanent": true
+    },
+    {
       "source": "/monfloereu/2449915831-1765789016814",
+      "destination": "/catalogue/drops-connection-ring/",
+      "permanent": true
+    },
+    {
+      "source": "/russia/1692759901-1765789016814/",
       "destination": "/catalogue/drops-connection-ring/",
       "permanent": true
     },
@@ -178,7 +338,17 @@
       "permanent": true
     },
     {
+      "source": "/monfloereu/2449915831-1765790919876/",
+      "destination": "/catalogue/waves-connection-ring/",
+      "permanent": true
+    },
+    {
       "source": "/monfloereu/2449915831-1765790919876",
+      "destination": "/catalogue/waves-connection-ring/",
+      "permanent": true
+    },
+    {
+      "source": "/russia/1692759901-1765790919876/",
       "destination": "/catalogue/waves-connection-ring/",
       "permanent": true
     },
@@ -188,7 +358,17 @@
       "permanent": true
     },
     {
+      "source": "/monfloereu/2449915831-1765791200040/",
+      "destination": "/catalogue/drops-ii-ring/",
+      "permanent": true
+    },
+    {
       "source": "/monfloereu/2449915831-1765791200040",
+      "destination": "/catalogue/drops-ii-ring/",
+      "permanent": true
+    },
+    {
+      "source": "/russia/1692759901-1765791200040/",
       "destination": "/catalogue/drops-ii-ring/",
       "permanent": true
     },
@@ -198,7 +378,17 @@
       "permanent": true
     },
     {
+      "source": "/monfloereu/2449915841-1755162820115/",
+      "destination": "/catalogue/ring-no-24/",
+      "permanent": true
+    },
+    {
       "source": "/monfloereu/2449915841-1755162820115",
+      "destination": "/catalogue/ring-no-24/",
+      "permanent": true
+    },
+    {
+      "source": "/russia/1193530401-1755162820115/",
       "destination": "/catalogue/ring-no-24/",
       "permanent": true
     },
@@ -208,7 +398,17 @@
       "permanent": true
     },
     {
+      "source": "/monfloereu/2449915841-1755162923369/",
+      "destination": "/catalogue/ring-no-25/",
+      "permanent": true
+    },
+    {
       "source": "/monfloereu/2449915841-1755162923369",
+      "destination": "/catalogue/ring-no-25/",
+      "permanent": true
+    },
+    {
+      "source": "/russia/1193530401-1755162923369/",
       "destination": "/catalogue/ring-no-25/",
       "permanent": true
     },
@@ -218,7 +418,17 @@
       "permanent": true
     },
     {
+      "source": "/monfloereu/2449915841-1765783396328/",
+      "destination": "/catalogue/ring-no-26/",
+      "permanent": true
+    },
+    {
       "source": "/monfloereu/2449915841-1765783396328",
+      "destination": "/catalogue/ring-no-26/",
+      "permanent": true
+    },
+    {
+      "source": "/russia/1193530401-1765783396328/",
       "destination": "/catalogue/ring-no-26/",
       "permanent": true
     },
@@ -228,7 +438,17 @@
       "permanent": true
     },
     {
+      "source": "/monfloereu/2449915851-7211923015111/",
+      "destination": "/catalogue/ring-no-5/",
+      "permanent": true
+    },
+    {
       "source": "/monfloereu/2449915851-7211923015111",
+      "destination": "/catalogue/ring-no-5/",
+      "permanent": true
+    },
+    {
+      "source": "/russia/1692481891-7211923015111/",
       "destination": "/catalogue/ring-no-5/",
       "permanent": true
     },
@@ -238,7 +458,17 @@
       "permanent": true
     },
     {
+      "source": "/monfloereu/2449915861-8711933450511/",
+      "destination": "/catalogue/drops-pendant/",
+      "permanent": true
+    },
+    {
       "source": "/monfloereu/2449915861-8711933450511",
+      "destination": "/catalogue/drops-pendant/",
+      "permanent": true
+    },
+    {
+      "source": "/russia/1692497491-8711933450511/",
       "destination": "/catalogue/drops-pendant/",
       "permanent": true
     },
@@ -248,7 +478,17 @@
       "permanent": true
     },
     {
+      "source": "/monfloereu/2449915861-2711933450512/",
+      "destination": "/catalogue/heart-pendant/",
+      "permanent": true
+    },
+    {
       "source": "/monfloereu/2449915861-2711933450512",
+      "destination": "/catalogue/heart-pendant/",
+      "permanent": true
+    },
+    {
+      "source": "/russia/1692497491-2711933450512/",
       "destination": "/catalogue/heart-pendant/",
       "permanent": true
     },
@@ -258,7 +498,17 @@
       "permanent": true
     },
     {
+      "source": "/monfloereu/2449915861-1711933450513/",
+      "destination": "/catalogue/flower-pendant-archive/",
+      "permanent": true
+    },
+    {
       "source": "/monfloereu/2449915861-1711933450513",
+      "destination": "/catalogue/flower-pendant-archive/",
+      "permanent": true
+    },
+    {
+      "source": "/russia/1692497491-1711933450513/",
       "destination": "/catalogue/flower-pendant-archive/",
       "permanent": true
     },
@@ -268,7 +518,17 @@
       "permanent": true
     },
     {
+      "source": "/monfloereu/2449915861-7711933450514/",
+      "destination": "/catalogue/heart-ii-pendant/",
+      "permanent": true
+    },
+    {
       "source": "/monfloereu/2449915861-7711933450514",
+      "destination": "/catalogue/heart-ii-pendant/",
+      "permanent": true
+    },
+    {
+      "source": "/russia/1692497491-7711933450514/",
       "destination": "/catalogue/heart-ii-pendant/",
       "permanent": true
     },
@@ -278,7 +538,17 @@
       "permanent": true
     },
     {
+      "source": "/monfloereu/2449915861-5711933450515/",
+      "destination": "/catalogue/wave-pendant-archive/",
+      "permanent": true
+    },
+    {
       "source": "/monfloereu/2449915861-5711933450515",
+      "destination": "/catalogue/wave-pendant-archive/",
+      "permanent": true
+    },
+    {
+      "source": "/russia/1692497491-5711933450515/",
       "destination": "/catalogue/wave-pendant-archive/",
       "permanent": true
     },
@@ -288,7 +558,17 @@
       "permanent": true
     },
     {
+      "source": "/monfloereu/2449915861-9711933450516/",
+      "destination": "/catalogue/pendant-no-17/",
+      "permanent": true
+    },
+    {
       "source": "/monfloereu/2449915861-9711933450516",
+      "destination": "/catalogue/pendant-no-17/",
+      "permanent": true
+    },
+    {
+      "source": "/russia/1692497491-9711933450516/",
       "destination": "/catalogue/pendant-no-17/",
       "permanent": true
     },
@@ -298,7 +578,17 @@
       "permanent": true
     },
     {
+      "source": "/monfloereu/2449915871-7211935304013/",
+      "destination": "/catalogue/ring-no-21/",
+      "permanent": true
+    },
+    {
       "source": "/monfloereu/2449915871-7211935304013",
+      "destination": "/catalogue/ring-no-21/",
+      "permanent": true
+    },
+    {
+      "source": "/russia/1692496481-7211935304013/",
       "destination": "/catalogue/ring-no-21/",
       "permanent": true
     },
@@ -308,7 +598,17 @@
       "permanent": true
     },
     {
+      "source": "/monfloereu/2449915871-7211935304014/",
+      "destination": "/catalogue/ring-no-20/",
+      "permanent": true
+    },
+    {
       "source": "/monfloereu/2449915871-7211935304014",
+      "destination": "/catalogue/ring-no-20/",
+      "permanent": true
+    },
+    {
+      "source": "/russia/1692496481-7211935304014/",
       "destination": "/catalogue/ring-no-20/",
       "permanent": true
     },
@@ -318,7 +618,17 @@
       "permanent": true
     },
     {
+      "source": "/monfloereu/2449915871-7211935304015/",
+      "destination": "/catalogue/ring-no-22/",
+      "permanent": true
+    },
+    {
       "source": "/monfloereu/2449915871-7211935304015",
+      "destination": "/catalogue/ring-no-22/",
+      "permanent": true
+    },
+    {
+      "source": "/russia/1692496481-7211935304015/",
       "destination": "/catalogue/ring-no-22/",
       "permanent": true
     },
@@ -328,7 +638,17 @@
       "permanent": true
     },
     {
+      "source": "/monfloereu/2449915871-7211935304016/",
+      "destination": "/catalogue/ring-no-23/",
+      "permanent": true
+    },
+    {
       "source": "/monfloereu/2449915871-7211935304016",
+      "destination": "/catalogue/ring-no-23/",
+      "permanent": true
+    },
+    {
+      "source": "/russia/1692496481-7211935304016/",
       "destination": "/catalogue/ring-no-23/",
       "permanent": true
     },
@@ -338,7 +658,17 @@
       "permanent": true
     },
     {
+      "source": "/monfloereu/2480883741-4824499158313/",
+      "destination": "/catalogue/drops-ring/",
+      "permanent": true
+    },
+    {
       "source": "/monfloereu/2480883741-4824499158313",
+      "destination": "/catalogue/drops-ring/",
+      "permanent": true
+    },
+    {
+      "source": "/russia/1692759901-1765791104374/",
       "destination": "/catalogue/drops-ring/",
       "permanent": true
     },
@@ -348,7 +678,17 @@
       "permanent": true
     },
     {
+      "source": "/monfloereu/2480883741-4824499158314/",
+      "destination": "/catalogue/waves-ring/",
+      "permanent": true
+    },
+    {
       "source": "/monfloereu/2480883741-4824499158314",
+      "destination": "/catalogue/waves-ring/",
+      "permanent": true
+    },
+    {
+      "source": "/russia/1692759901-1765787390578/",
       "destination": "/catalogue/waves-ring/",
       "permanent": true
     },
@@ -358,7 +698,17 @@
       "permanent": true
     },
     {
+      "source": "/monfloereu/2480883741-4824499158315/",
+      "destination": "/catalogue/connection-ring/",
+      "permanent": true
+    },
+    {
       "source": "/monfloereu/2480883741-4824499158315",
+      "destination": "/catalogue/connection-ring/",
+      "permanent": true
+    },
+    {
+      "source": "/russia/1692759901-1765788556311/",
       "destination": "/catalogue/connection-ring/",
       "permanent": true
     },
@@ -368,7 +718,17 @@
       "permanent": true
     },
     {
+      "source": "/monfloereu/2480883741-4824499158316/",
+      "destination": "/catalogue/connection-ii-ring/",
+      "permanent": true
+    },
+    {
       "source": "/monfloereu/2480883741-4824499158316",
+      "destination": "/catalogue/connection-ii-ring/",
+      "permanent": true
+    },
+    {
+      "source": "/russia/1692759901-1765790028370/",
       "destination": "/catalogue/connection-ii-ring/",
       "permanent": true
     },
@@ -378,7 +738,17 @@
       "permanent": true
     },
     {
+      "source": "/monfloereu/2480883741-4824499158317/",
+      "destination": "/catalogue/connection-iii-ring/",
+      "permanent": true
+    },
+    {
       "source": "/monfloereu/2480883741-4824499158317",
+      "destination": "/catalogue/connection-iii-ring/",
+      "permanent": true
+    },
+    {
+      "source": "/russia/1692759901-1765790137133/",
       "destination": "/catalogue/connection-iii-ring/",
       "permanent": true
     },
@@ -388,7 +758,17 @@
       "permanent": true
     },
     {
+      "source": "/monfloereu/2449915881-8916924818913/",
+      "destination": "/catalogue/ring-no-9/",
+      "permanent": true
+    },
+    {
       "source": "/monfloereu/2449915881-8916924818913",
+      "destination": "/catalogue/ring-no-9/",
+      "permanent": true
+    },
+    {
+      "source": "/russia/1692498911-8916924818913/",
       "destination": "/catalogue/ring-no-9/",
       "permanent": true
     },
@@ -398,7 +778,17 @@
       "permanent": true
     },
     {
+      "source": "/monfloereu/2480881591-4124499158511/",
+      "destination": "/catalogue/ring-no-3/",
+      "permanent": true
+    },
+    {
       "source": "/monfloereu/2480881591-4124499158511",
+      "destination": "/catalogue/ring-no-3/",
+      "permanent": true
+    },
+    {
+      "source": "/monfloereu/2480881591-4124499158512/",
       "destination": "/catalogue/ring-no-3/",
       "permanent": true
     },
@@ -408,8 +798,18 @@
       "permanent": true
     },
     {
+      "source": "/russia/1692481891-7211923015110/",
+      "destination": "/catalogue/ring-no-3/",
+      "permanent": true
+    },
+    {
       "source": "/russia/1692481891-7211923015110",
       "destination": "/catalogue/ring-no-3/",
+      "permanent": true
+    },
+    {
+      "source": "/russia/1192301501-1753863490900/",
+      "destination": "/catalogue/moon-flower-candle/",
       "permanent": true
     },
     {
@@ -418,8 +818,18 @@
       "permanent": true
     },
     {
+      "source": "/russia/1192301501-1753880589170/",
+      "destination": "/catalogue/full-moon-candle/",
+      "permanent": true
+    },
+    {
       "source": "/russia/1192301501-1753880589170",
       "destination": "/catalogue/full-moon-candle/",
+      "permanent": true
+    },
+    {
+      "source": "/russia/1192301501-1753863554012/",
+      "destination": "/catalogue/matcha-and-white-chocolate-candle/",
       "permanent": true
     },
     {
@@ -428,8 +838,18 @@
       "permanent": true
     },
     {
+      "source": "/russia/1192301501-1753863631383/",
+      "destination": "/catalogue/midnight-blackberry-candle/",
+      "permanent": true
+    },
+    {
       "source": "/russia/1192301501-1753863631383",
       "destination": "/catalogue/midnight-blackberry-candle/",
+      "permanent": true
+    },
+    {
+      "source": "/russia/1192301501-1753879308167/",
+      "destination": "/catalogue/white-tea-candle/",
       "permanent": true
     },
     {
@@ -438,13 +858,28 @@
       "permanent": true
     },
     {
+      "source": "/russia/1192301501-1753879757000/",
+      "destination": "/catalogue/cognac-pear-candle/",
+      "permanent": true
+    },
+    {
       "source": "/russia/1192301501-1753879757000",
       "destination": "/catalogue/cognac-pear-candle/",
       "permanent": true
     },
     {
+      "source": "/russia/1192301501-1753880130295/",
+      "destination": "/catalogue/green-grape-candle/",
+      "permanent": true
+    },
+    {
       "source": "/russia/1192301501-1753880130295",
       "destination": "/catalogue/green-grape-candle/",
+      "permanent": true
+    },
+    {
+      "source": "/russia/1692481891-7211923015112/",
+      "destination": "/catalogue/ring-no-8/",
       "permanent": true
     },
     {
