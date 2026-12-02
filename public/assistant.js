@@ -218,11 +218,18 @@
     }
     function describe(piece) {
       const result = [link(t(piece.name) + ' · ' + t(piece.group), piece.url), t(piece.material)];
-      for (const [market, info] of Object.entries(piece.markets)) {
-        const currency = market === 'international' ? 'EUR' : 'RUB';
-        const price = info.price ? new Intl.NumberFormat(language, {style:'currency',currency,minimumFractionDigits:0,maximumFractionDigits:2}).format(Number(info.price)) : '';
-        const status = info.stock ? t(info.stock) : ui.confirm;
-        result.push(ui[market] + ' — ' + [price, status].filter(Boolean).join(' · '));
+      const prices = window.monfloerCatalogue.priceGroup(piece, 'price');
+      if (prices.childNodes.length) {
+        const line = document.createElement('p');
+        line.append(prices);
+        result.push(line);
+      }
+      const offers = Object.entries(piece.markets);
+      const statuses = new Set(offers.map(([, offer]) => offer.stock));
+      if (statuses.size === 1) {
+        result.push(t(offers[0][1].stock) || ui.confirm);
+      } else {
+        for (const [market, offer] of offers) result.push(ui[market] + ' — ' + (t(offer.stock) || ui.confirm));
       }
       return result;
     }

@@ -239,5 +239,10 @@
   "The catalogue could not be loaded.": "تعذّر تحميل الكتالوج.",
   "Try again": "إعادة المحاولة",
   "Could not add this piece to your cart. Please try again.": "تعذّرت إضافة هذه القطعة إلى سلتك. يُرجى المحاولة مرة أخرى.",
-  "Showing {shown} of {total}": "معروض {shown} من أصل {total}"
+  "Showing {shown} of {total}": "معروض {shown} من أصل {total}",
+  "Order currency": "عملة الطلب",
+  "Choose a currency for your order.": "اختر عملة لطلبك.",
+  "Contact the studio for pricing in one currency.": "تواصل مع الاستوديو لمعرفة أسعار جميع القطع بعملة واحدة.",
+  "Approximate size 18.25. The flexible band can be adjusted one size up or down by hand.": "المقاس التقريبي 18.25. يمكن توسيع الحلقة المرنة أو تضييقها بمقدار مقاس واحد يدويًا.",
+  "Size 17.75. The flexible band can be adjusted up one size by hand.": "المقاس 17.75. يمكن توسيع الحلقة المرنة بمقدار مقاس واحد يدويًا."
 }

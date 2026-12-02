@@ -239,5 +239,10 @@
   "The catalogue could not be loaded.": "Impossible de charger le catalogue.",
   "Try again": "Réessayer",
   "Could not add this piece to your cart. Please try again.": "Impossible d’ajouter cette pièce à votre panier. Veuillez réessayer.",
-  "Showing {shown} of {total}": "{shown} sur {total} affichés"
+  "Showing {shown} of {total}": "{shown} sur {total} affichés",
+  "Order currency": "Devise de la commande",
+  "Choose a currency for your order.": "Choisissez une devise pour votre commande.",
+  "Contact the studio for pricing in one currency.": "Contactez le studio pour connaître le prix de toutes les pièces dans une même devise.",
+  "Approximate size 18.25. The flexible band can be adjusted one size up or down by hand.": "Taille approximative de 18,25. L’anneau souple peut être agrandi ou resserré d’une taille à la main.",
+  "Size 17.75. The flexible band can be adjusted up one size by hand.": "Taille 17,75. L’anneau souple peut être agrandi d’une taille à la main."
 }

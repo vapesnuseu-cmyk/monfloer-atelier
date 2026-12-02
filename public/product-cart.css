@@ -1,19 +1,31 @@
-.market-offer:has(.product-cart-action:not([hidden])) {
+.product-purchase {
+  margin-block-start: 22px;
+  padding-block: 20px;
+  border-block: 1px solid var(--line);
+}
+
+.product-purchase .price-full {
+  font-size: clamp(24px, 2.2vw, 36px);
+  letter-spacing: -.025em;
+}
+
+.product-purchase .price-current { white-space: nowrap; }
+.product-description .price-full .price-previous { margin-inline-start: 0; font-size: .62em; }
+.product-purchase .stock { margin-block-start: 6px; color: var(--muted); }
+.product-purchase .stock:first-child { margin-block-start: 0; }
+.purchase-actions {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  margin-block-start: 18px;
 }
 
-.product-cart-action {
-  margin-block-start: auto;
-  padding-block-start: 14px;
-}
-
-.product-cart-action .primary {
-  max-width: 100%;
-  padding-inline: 16px;
-}
-
+.purchase-actions .product-contact.text-link { min-height: 44px; align-content: center; }
+.product-notes { margin-block-start: 19px; max-width: 52ch; }
+.product-notes:empty { display: none; }
+.product-notes p + p { margin-block-start: 6px; }
+.product-reference,.product-source-note { color: var(--muted); font-size: 13px; line-height: 1.5; }
 .product-cart-action button[aria-busy="true"] { cursor: progress; }
 
 .product-cart-feedback:not(:empty) {
@@ -21,4 +33,8 @@
   color: var(--wine);
   font-size: 13px;
   line-height: 1.45;
+}
+
+@media (max-width: 700px) {
+  .product-purchase { margin-block-start: 0; padding-block: 16px; }
 }

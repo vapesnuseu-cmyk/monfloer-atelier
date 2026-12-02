@@ -239,5 +239,10 @@
   "The catalogue could not be loaded.": "ক্যাটালগ লোড করা যায়নি।",
   "Try again": "আবার চেষ্টা করুন",
   "Could not add this piece to your cart. Please try again.": "এই পণ্যটি আপনার কার্টে যোগ করা যায়নি। আবার চেষ্টা করুন।",
-  "Showing {shown} of {total}": "{total}টির মধ্যে {shown}টি দেখানো হচ্ছে"
+  "Showing {shown} of {total}": "{total}টির মধ্যে {shown}টি দেখানো হচ্ছে",
+  "Order currency": "অর্ডারের মুদ্রা",
+  "Choose a currency for your order.": "আপনার অর্ডারের জন্য একটি মুদ্রা বেছে নিন।",
+  "Contact the studio for pricing in one currency.": "সব পণ্যের দাম একই মুদ্রায় জানতে স্টুডিওর সঙ্গে যোগাযোগ করুন।",
+  "Approximate size 18.25. The flexible band can be adjusted one size up or down by hand.": "আনুমানিক মাপ ১৮.২৫। আংটির নমনীয় ব্যান্ডটি হাতে এক মাপ বড় বা ছোট করা যায়।",
+  "Size 17.75. The flexible band can be adjusted up one size by hand.": "মাপ ১৭.৭৫। আংটির নমনীয় ব্যান্ডটি হাতে এক মাপ বড় করা যায়।"
 }

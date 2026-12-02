@@ -239,5 +239,10 @@
   "The catalogue could not be loaded.": "कैटलॉग लोड नहीं हो सका।",
   "Try again": "फिर कोशिश करें",
   "Could not add this piece to your cart. Please try again.": "यह आइटम आपके कार्ट में नहीं जोड़ा जा सका। कृपया फिर कोशिश करें।",
-  "Showing {shown} of {total}": "{total} में से {shown} दिखाए गए"
+  "Showing {shown} of {total}": "{total} में से {shown} दिखाए गए",
+  "Order currency": "ऑर्डर की मुद्रा",
+  "Choose a currency for your order.": "अपने ऑर्डर के लिए एक मुद्रा चुनें।",
+  "Contact the studio for pricing in one currency.": "सभी वस्तुओं की कीमत एक ही मुद्रा में जानने के लिए स्टूडियो से संपर्क करें।",
+  "Approximate size 18.25. The flexible band can be adjusted one size up or down by hand.": "अनुमानित साइज़ 18.25 है। इसका लचीला बैंड हाथ से एक साइज़ बड़ा या छोटा किया जा सकता है।",
+  "Size 17.75. The flexible band can be adjusted up one size by hand.": "साइज़ 17.75 है। इसका लचीला बैंड हाथ से एक साइज़ बड़ा किया जा सकता है।"
 }

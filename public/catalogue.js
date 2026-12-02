@@ -24,15 +24,25 @@
       minimumFractionDigits: 0, maximumFractionDigits: 2
     }).format(price);
   }
-  window.monfloerCatalogue = {productsBySlug, formatPrice, currencies};
+  window.monfloerCatalogue = {productsBySlug, formatPrice, priceGroup, currencies};
 
-  function priceForMarket(market, currency) {
-    if (!market?.price) return null;
-    const price = Number(market.price);
-    if (!Number.isFinite(price)) return null;
-    const value = document.createElement('bdi');
-    value.textContent = formatPrice(price, currency);
-    return value;
+  function priceGroup(piece, field) {
+    const previous = field === 'previous';
+    const group = document.createElement(previous ? 'del' : 'span');
+    group.className = previous ? 'price-previous' : 'price-current';
+    group.dir = 'ltr';
+    for (const [market, currency] of Object.entries(currencies)) {
+      const offer = piece.markets[market];
+      if (!offer || (!piece.soldOut && offer.stock === 'Sold out')) continue;
+      const amount = Number(offer[field]);
+      if (!Number.isFinite(amount) || amount <= 0) continue;
+      const value = document.createElement('bdi');
+      value.className = 'amount';
+      value.textContent = formatPrice(amount, currency);
+      if (group.childNodes.length) group.append(' / ');
+      group.append(value);
+    }
+    return group;
   }
 
   function makeCard(piece, showPrices) {
@@ -45,15 +55,14 @@
     link.querySelector('h3').textContent = window.monfloerText(piece.name);
     link.querySelector('.material').textContent = window.monfloerText(piece.material);
     if (!showPrices) return link;
+    const current = priceGroup(piece, 'price');
+    if (!current.childNodes.length) return link;
     const prices = document.createElement('span');
     prices.className = 'piece-price';
+    prices.append(current);
+    const previous = priceGroup(piece, 'previous');
+    if (previous.childNodes.length) prices.append(document.createElement('br'), previous);
     link.querySelector('.piece-text').append(prices);
-    for (const [market, currency] of Object.entries(currencies)) {
-      const amount = priceForMarket(piece.markets[market], currency);
-      if (!amount) continue;
-      if (prices.childNodes.length) prices.append(' / ');
-      prices.append(amount);
-    }
     return link;
   }
 

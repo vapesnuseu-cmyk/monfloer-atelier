@@ -240,5 +240,10 @@
   "The catalogue could not be loaded.": "未能加载作品目录。",
   "Try again": "重试",
   "Could not add this piece to your cart. Please try again.": "未能将这件作品加入购物车。请再试一次。",
-  "Showing {shown} of {total}": "已显示 {shown} 件，共 {total} 件"
+  "Showing {shown} of {total}": "已显示 {shown} 件，共 {total} 件",
+  "Order currency": "订单币种",
+  "Choose a currency for your order.": "请选择订单币种。",
+  "Contact the studio for pricing in one currency.": "如需以同一币种为所有商品报价，请联系工作室。",
+  "Approximate size 18.25. The flexible band can be adjusted one size up or down by hand.": "尺码约为 18.25。戒圈柔韧，可用手调大或调小一码。",
+  "Size 17.75. The flexible band can be adjusted up one size by hand.": "尺码为 17.75。戒圈柔韧，可用手调大一码。"
 }

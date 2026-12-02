@@ -239,5 +239,10 @@
   "The catalogue could not be loaded.": "Katalog tidak dapat dimuat.",
   "Try again": "Coba lagi",
   "Could not add this piece to your cart. Please try again.": "Produk ini tidak dapat ditambahkan ke keranjang Anda. Silakan coba lagi.",
-  "Showing {shown} of {total}": "Menampilkan {shown} dari {total}"
+  "Showing {shown} of {total}": "Menampilkan {shown} dari {total}",
+  "Order currency": "Mata uang pesanan",
+  "Choose a currency for your order.": "Pilih mata uang untuk pesanan Anda.",
+  "Contact the studio for pricing in one currency.": "Hubungi studio untuk mengetahui harga semua produk dalam mata uang yang sama.",
+  "Approximate size 18.25. The flexible band can be adjusted one size up or down by hand.": "Perkiraan ukuran 18,25. Lingkar cincin yang lentur dapat diperbesar atau diperkecil satu ukuran dengan tangan.",
+  "Size 17.75. The flexible band can be adjusted up one size by hand.": "Ukuran 17,75. Lingkar cincin yang lentur dapat diperbesar satu ukuran dengan tangan."
 }

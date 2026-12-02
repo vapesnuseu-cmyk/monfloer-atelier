@@ -239,5 +239,10 @@
   "The catalogue could not be loaded.": "Не удалось загрузить каталог.",
   "Try again": "Попробовать снова",
   "Could not add this piece to your cart. Please try again.": "Не удалось добавить изделие в корзину. Попробуйте ещё раз.",
-  "Showing {shown} of {total}": "Показано {shown} из {total}"
+  "Showing {shown} of {total}": "Показано {shown} из {total}",
+  "Order currency": "Валюта заказа",
+  "Choose a currency for your order.": "Выберите валюту заказа.",
+  "Contact the studio for pricing in one currency.": "Напишите в студию, чтобы узнать цены на все изделия в одной валюте.",
+  "Approximate size 18.25. The flexible band can be adjusted one size up or down by hand.": "Примерный размер — 18,25. Гибкую шинку можно вручную увеличить или уменьшить на один размер.",
+  "Size 17.75. The flexible band can be adjusted up one size by hand.": "Размер — 17,75. Гибкую шинку можно вручную увеличить на один размер."
 }

@@ -102,12 +102,51 @@ def layout(title, body, chrome, *, section=CATALOGUE, product_detail=False):
 </head><body id="top"><a class="skip" href="#content">Skip to content</a>{header}<main id="content">{body}</main>{footer}</body></html>"""
 
 
-def money(offer, market):
-    unit = SYMBOLS[market]
-    if not offer["price"]:
+def listed_offers(product):
+    """Keep archived prices only when the piece is sold out everywhere."""
+    return [
+        (market, offer) for market in MARKETS
+        if (offer := product["markets"].get(market)) and offer["price"]
+        and (product["soldOut"] or offer["stock"] != "Sold out")
+    ]
+
+
+def price_markup(offers):
+    def amounts(field):
+        result = []
+        for market, offer in offers:
+            if not offer[field]:
+                continue
+            whole, separator, fraction = str(offer[field]).partition(".")
+            grouped = f"{int(whole):,}".replace(",", " ")
+            result.append(f'<bdi class="amount">{grouped}{separator}{escape(fraction)} {SYMBOLS[market]}</bdi>')
+        return " / ".join(result)
+
+    current = amounts("price")
+    previous = amounts("previous")
+    if not current:
         return ""
-    old = f' <del><bdi>{escape(offer["previous"])} {unit}</bdi></del>' if offer["previous"] else ""
-    return f'<bdi class="amount">{escape(offer["price"])} {unit}</bdi>{old}'
+    price = f'<span class="price-current" dir="ltr">{current}</span>'
+    if previous:
+        price += f'<br><del class="price-previous" dir="ltr">{previous}</del>'
+    return price
+
+
+def availability(product, *, include_enquiry=False):
+    if product["soldOut"]:
+        return "<span>Sold out</span>"
+    markets = product["markets"]
+    stocks = list(dict.fromkeys(offer["stock"] for offer in markets.values() if offer["stock"] != "Sold out"))
+    parts = []
+    if len(stocks) <= 1:
+        stock = stocks[0] if stocks else ""
+        if stock or include_enquiry:
+            parts.append(f'<span>{escape(stock or "Enquire about availability")}</span>')
+    for market, offer in markets.items():
+        if offer["stock"] == "Sold out" or len(stocks) > 1:
+            stock = offer["stock"] or "Enquire about availability"
+            parts.append(f'<span>{MARKETS[market]}</span> · <span>{escape(stock)}</span>')
+    return " · ".join(parts)
 
 
 def piece_kind(product):
@@ -116,22 +155,11 @@ def piece_kind(product):
 
 
 def card(product):
-    markets = product["markets"]
-    sold_markets = [key for key, offer in markets.items() if offer["stock"] == "Sold out"]
-    sold_out = product["soldOut"]
-    market = next((key for key in markets if key not in sold_markets), None)
-    if market is None:
-        market = next((key for key, offer in markets.items() if offer["price"]), next(iter(markets)))
-    offer = markets[market]
     name = escape(product["name"])
-    amount = money(offer, market)
-    status = f'<span class="stock">{escape(offer["stock"])}</span>' if offer["stock"] else ""
-    if sold_markets and not sold_out:
-        status += "".join(
-            f'<span class="stock"><span>{MARKETS[key]}</span> · <span>Sold out</span></span>'
-            for key in sold_markets
-        )
-    return f"""<a class="piece" href="{product['url']}" data-piece-type="{product['type']}" data-sold-out="{str(sold_out).lower()}">
+    amount = price_markup(listed_offers(product))
+    stock = availability(product)
+    status = f'<span class="stock">{stock}</span>' if stock else ""
+    return f"""<a class="piece" href="{product['url']}" data-piece-type="{product['type']}" data-sold-out="{str(product['soldOut']).lower()}">
 <div class="piece-img"><img loading="lazy" decoding="async" src="{product['images'][0]}" alt="{name}"><span class="piece-plus" aria-hidden="true">+</span></div>
 <div class="piece-text"><h3>{name}</h3><span class="piece-price">{amount}</span></div><span class="material">{escape(product['material'])}</span>{status}</a>"""
 
@@ -189,6 +217,42 @@ def related_products(product, products):
     return selected
 
 
+# The two source descriptions for each of these adjustable bands contain
+# complementary facts: the adjustment range and how it is achieved.
+COMBINED_DETAILS = {
+    frozenset({"Approximate size 18.25. Adjustable by one size in either direction.",
+               "Size 18.25. The flexible band can be made slightly smaller or larger by hand."}):
+        "Approximate size 18.25. The flexible band can be adjusted one size up or down by hand.",
+    frozenset({"Size 17.75. Can be enlarged by one size.",
+               "Size 17.75. The flexible band can be made slightly larger by hand."}):
+        "Size 17.75. The flexible band can be adjusted up one size by hand.",
+}
+
+
+def product_notes(product):
+    markets = product["markets"]
+    notes = list(dict.fromkeys(offer["detail"] for offer in markets.values() if offer["detail"]))
+    combined = COMBINED_DETAILS.get(frozenset(notes))
+    if combined:
+        notes = [combined]
+    else:
+        for note in notes.copy():
+            size = re.fullmatch(r"Size ([\d.]+)\.", note)
+            if size and any(other.startswith((note + " ", f"Inner diameter {size[1]} mm.")) for other in notes):
+                notes.remove(note)
+    paragraphs = [f'<p class="detail-description">{escape(note)}</p>' for note in notes]
+
+    references = {offer["sku"] for offer in markets.values() if offer["sku"]}
+    if len(references) == 1:
+        paragraphs.append(f'<p class="product-reference"><span>Studio reference</span> <bdi>{escape(references.pop())}</bdi></p>')
+    for market, offer in markets.items():
+        if len(references) > 1 and offer["sku"]:
+            paragraphs.append(f'<p class="product-reference"><span>Studio reference</span> · <span>{MARKETS[market]}</span> · <bdi>{escape(offer["sku"])}</bdi></p>')
+        if offer["group"] != product["group"]:
+            paragraphs.append(f'<p class="product-source-note"><span>{MARKETS[market]}</span> · <span>{escape(offer["group"])}</span></p>')
+    return "".join(paragraphs)
+
+
 def product_page(product, products):
     name = escape(product["name"])
     gallery = "".join(
@@ -199,40 +263,25 @@ def product_page(product, products):
     if len(product["images"]) > 1:
         controls = '<div class="photo-controls"><button type="button" class="outline" data-photo="-1">Previous photograph</button><button type="button" class="outline" data-photo="1">Next photograph</button></div>'
     group = product["group"]
-    markets = product["markets"]
-    common = {}
-    for field in ("detail", "sku", "group"):
-        values = {offer[field] for offer in markets.values()}
-        common[field] = values.pop() if len(values) == 1 else ""
-    details = f'<p class="detail-description">{escape(common["detail"])}</p>' if common["detail"] else ""
-    if common["sku"]:
-        details += f'<p><span>Studio reference</span> <bdi>{escape(common["sku"])}</bdi></p>'
-    offers = []
-    for key, offer in markets.items():
-        region = f'<section class="market-offer" aria-labelledby="market-{key}"><h3 id="market-{key}">{MARKETS[key]}</h3>'
-        if offer["price"]:
-            region += f'<p class="price-full" id="price-{key}">{money(offer, key)}</p>'
-        region += f'<p class="stock">{escape(offer["stock"] or "Enquire about availability")}</p>'
-        if not common["detail"] and offer["detail"]:
-            region += f'<p class="detail-description">{escape(offer["detail"])}</p>'
-        if not common["group"]:
-            region += f'<p class="material">{escape(offer["group"])}</p>'
-        if not common["sku"] and offer["sku"]:
-            region += f'<p><span>Studio reference</span> <bdi>{escape(offer["sku"])}</bdi></p>'
-        if offer["price"] and offer["stock"] != "Sold out":
-            region += (
-                f'<div class="product-cart-action" hidden><button type="button" class="primary" '
-                f'data-add-product="{product["slug"]}" data-cart-market="{key}" '
-                f'aria-describedby="market-{key} price-{key}">Add to cart</button>'
-                '<p class="product-cart-feedback" role="status"></p></div>'
-            )
-        offers.append(region + "</section>")
+    offers = listed_offers(product)
+    amount = price_markup(offers)
+    price = f'<p class="price-full" id="product-price">{amount}</p>' if amount else ""
+    stock = availability(product, include_enquiry=True)
+    add = ""
+    contact_class = "primary"
+    if offers and not product["soldOut"]:
+        contact_class = "text-link"
+        add = (
+            '<div class="product-cart-action" hidden><button type="button" class="primary" '
+            f'data-add-product="{product["slug"]}" aria-describedby="product-price product-stock">Add to cart</button>'
+            '<p class="product-cart-feedback" role="status"></p></div>'
+        )
     related = "".join(card(piece) for piece in related_products(product, products))
     return f"""<nav class="crumbs" aria-label="Catalogue sections"><a href="/">Monfloér</a><span aria-hidden="true">/</span><a href="{CATALOGUE}">Catalogue</a><span aria-hidden="true">/</span><a href="{CATALOGUE}#{GROUPS[group]}">{group}</a></nav>
 <section class="product-page section-pad"><div class="product-gallery"><div class="photo-strip" tabindex="0" aria-label="Product photographs">{gallery}</div>{controls}</div>
-<div class="product-description"><p class="eyebrow"><span class="rule"></span>{group}</p><h1>{name}</h1><p class="piece-detail-line">{escape(product['material'])}</p>{details}
-<div class="product-offers">{"".join(offers)}</div><a class="outline" href="/about/#order">Contact the studio</a>
-<div class="catalogue-routes"><a href="/about/#delivery">Delivery and orders</a></div></div></section>
+<div class="product-description"><p class="eyebrow"><span class="rule"></span>{group}</p><h1>{name}</h1><p class="piece-detail-line">{escape(product['material'])}</p>
+<div class="product-purchase">{price}<p class="stock" id="product-stock">{stock}</p><div class="purchase-actions">{add}<a class="product-contact {contact_class}" href="/about/#order">Contact the studio</a></div></div>
+<div class="product-notes">{product_notes(product)}</div><div class="catalogue-routes"><a href="/about/#delivery">Delivery and orders</a></div></div></section>
 <section class="related-pieces section-pad" aria-labelledby="related-heading"><div class="section-top"><h2 id="related-heading">Related pieces</h2><a class="text-link" href="{CATALOGUE}">Catalogue</a></div><div class="product-grid">{related}</div></section>
 <section class="recent-pieces section-pad" data-product-slug="{product["slug"]}" aria-labelledby="recent-heading" hidden><h2 id="recent-heading">Recently viewed</h2><div class="recent-grid"></div></section>"""
 

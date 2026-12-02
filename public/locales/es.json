@@ -239,5 +239,10 @@
   "The catalogue could not be loaded.": "No se pudo cargar el catálogo.",
   "Try again": "Volver a intentar",
   "Could not add this piece to your cart. Please try again.": "No se pudo añadir esta pieza a tu carrito. Inténtalo de nuevo.",
-  "Showing {shown} of {total}": "Se muestran {shown} de {total}"
+  "Showing {shown} of {total}": "Se muestran {shown} de {total}",
+  "Order currency": "Moneda del pedido",
+  "Choose a currency for your order.": "Elige una moneda para tu pedido.",
+  "Contact the studio for pricing in one currency.": "Contacta con el estudio para conocer el precio de todas las piezas en una misma moneda.",
+  "Approximate size 18.25. The flexible band can be adjusted one size up or down by hand.": "Talla aproximada 18,25. El aro flexible se puede ajustar a mano una talla más o una talla menos.",
+  "Size 17.75. The flexible band can be adjusted up one size by hand.": "Talla 17,75. El aro flexible se puede ampliar una talla a mano."
 }

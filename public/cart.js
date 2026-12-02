@@ -1,12 +1,14 @@
 (() => {
   const trigger = document.querySelector('.header-cart');
   const {productsBySlug, formatPrice, currencies} = window.monfloerCatalogue;
-  const storageKey = 'monfloer-cart-v1';
-  const marketNames = {international: 'International', russia: 'Russia'};
+  const storageKey = 'monfloer-cart-v2';
+  const legacyKey = 'monfloer-cart-v1';
+  const markets = Object.keys(currencies);
   const t = key => window.monfloerText(key);
   const number = value => value.toLocaleString(document.documentElement.lang);
   let products;
   let items = [];
+  let orderCurrency = '';
   let memoryOnly = false;
   let returnTo = trigger;
 
@@ -18,6 +20,12 @@
     <div class="cart-head"><h2 id="cart-title">Shopping cart</h2><button class="cart-close" type="button" aria-label="Close cart" autofocus>×</button></div>
     <div class="cart-body"></div>
     <div class="cart-foot" hidden>
+      <fieldset class="cart-currency">
+        <legend>Order currency</legend>
+        <label><input type="radio" name="cart-currency" value="EUR"><span translate="no">EUR</span></label>
+        <label><input type="radio" name="cart-currency" value="RUB"><span translate="no">RUB</span></label>
+        <p class="cart-currency-hint" role="status" hidden></p>
+      </fieldset>
       <div class="cart-subtotals"></div>
       <p class="cart-instructions">Send your list to the studio to confirm availability, payment and delivery.</p>
       <div class="cart-actions">
@@ -35,29 +43,61 @@
   const status = dialog.querySelector('.cart-status');
   const fallback = dialog.querySelector('.cart-copy-fallback');
   const closeButton = dialog.querySelector('.cart-close');
+  const currencyPicker = foot.querySelector('.cart-currency');
+  const currencyHint = currencyPicker.querySelector('.cart-currency-hint');
 
   function limitFor(offer) {
-    if (!offer || !(Number(offer.price) > 0) || offer.stock === 'Sold out') return 0;
+    const price = Number(offer?.price);
+    if (!Number.isFinite(price) || price <= 0 || offer.stock === 'Sold out') return 0;
     const stock = /^(\d+) in stock$/i.exec(offer.stock);
     return stock ? Number(stock[1]) : Number.MAX_SAFE_INTEGER;
   }
 
   function readCart() {
-    let rows = items;
+    let data = {items, currency: orderCurrency};
     if (!memoryOnly) {
-      try { rows = JSON.parse(localStorage.getItem(storageKey) || '[]'); }
+      try { data = JSON.parse(localStorage.getItem(storageKey) ?? localStorage.getItem(legacyKey) ?? '[]'); }
       catch (error) {
-        if (error instanceof SyntaxError) rows = [];
+        if (error instanceof SyntaxError) data = [];
         else memoryOnly = true;
       }
     }
-    if (!Array.isArray(rows)) return [];
-    return rows.flatMap(row => {
-      if (!row || typeof row.slug !== 'string' || !Object.hasOwn(currencies, row.market) ||
-          !Number.isSafeInteger(row.quantity) || row.quantity <= 0) return [];
-      const max = products ? limitFor(products.get(row.slug)?.markets[row.market]) : row.quantity;
-      return max ? [{slug: row.slug, market: row.market, quantity: Math.min(max, row.quantity)}] : [];
-    });
+    // Older carts stored one row per product and market. Keep the quantities
+    // that the shopper added, with just one line for each design.
+    const rows = Array.isArray(data) ? data : data?.items;
+    const quantities = new Map();
+    for (const row of Array.isArray(rows) ? rows : []) {
+      if (typeof row?.slug !== 'string' || !Number.isSafeInteger(row.quantity) || row.quantity <= 0) continue;
+      const max = products ? productLimit(products.get(row.slug)) : Number.MAX_SAFE_INTEGER;
+      if (max) quantities.set(row.slug, Math.min(max, (quantities.get(row.slug) || 0) + row.quantity));
+    }
+    return {
+      items: Array.from(quantities, ([slug, quantity]) => ({slug, quantity})),
+      currency: Object.values(currencies).includes(data?.currency) ? data.currency : ''
+    };
+  }
+
+  function productLimit(piece) {
+    return Math.max(...markets.map(market => limitFor(piece?.markets[market])));
+  }
+
+  function availableMarkets(rows) {
+    return markets.filter(market => rows.every(row => limitFor(products.get(row.slug)?.markets[market]) >= row.quantity));
+  }
+
+  function selectedMarket(available, currency) {
+    if (available.length === 1) return available[0];
+    return available.find(market => currencies[market] === currency);
+  }
+
+  function pricePair(allowed, amountFor) {
+    const pair = element('span', 'cart-prices');
+    pair.dir = 'ltr';
+    for (const market of allowed) {
+      if (pair.childNodes.length) pair.append(' / ');
+      pair.append(element('bdi', null, formatPrice(amountFor(market), currencies[market])));
+    }
+    return pair;
   }
 
   function element(tag, className, text) {
@@ -75,14 +115,11 @@
     return button;
   }
 
-  function lineItem(row) {
+  function lineItem(row, market) {
     const piece = products.get(row.slug);
-    const offer = piece.markets[row.market];
     const name = t(piece.name);
-    const market = t(marketNames[row.market]);
     const group = element('article', 'cart-line');
     group.dataset.slug = row.slug;
-    group.dataset.market = row.market;
     const image = element('img');
     image.src = piece.images[0];
     image.alt = '';
@@ -90,29 +127,25 @@
     const link = element('a', null, name);
     link.href = piece.url;
     localLink(link);
-    copy.append(link, element('p', 'cart-line-market', market));
-    const total = element('bdi', 'cart-line-total', formatPrice(row.quantity * Number(offer.price), currencies[row.market]));
+    copy.append(link);
+    const total = element('div', 'cart-line-total');
+    total.append(pricePair(market ? [market] : availableMarkets([row]), key => row.quantity * Number(piece.markets[key].price)));
     const quantity = element('div', 'cart-quantity');
     quantity.setAttribute('role', 'group');
-    quantity.setAttribute('aria-label', [t('Quantity'), name, market].join(' · '));
+    quantity.setAttribute('aria-label', [t('Quantity'), name].join(' · '));
     const less = control(t('Decrease quantity'), '−', 'less');
     const more = control(t('Increase quantity'), '+', 'more');
     less.disabled = row.quantity <= 1;
-    more.disabled = row.quantity >= limitFor(offer);
+    more.disabled = row.quantity >= (market ? limitFor(piece.markets[market]) : productLimit(piece));
     quantity.append(less, element('output', null, number(row.quantity)), more);
-    const remove = control([t('Remove'), name, market].join(' · '), t('Remove'), 'remove');
+    const remove = control([t('Remove'), name].join(' · '), t('Remove'), 'remove');
     remove.className = 'cart-remove';
     group.append(image, copy, total, quantity, remove);
     return group;
   }
 
-  function totals() {
-    const sums = new Map();
-    for (const {slug, market, quantity} of items) {
-      const amount = Number(products.get(slug).markets[market].price) * quantity;
-      sums.set(market, (sums.get(market) || 0) + amount);
-    }
-    return sums;
+  function subtotal(market) {
+    return items.reduce((sum, row) => sum + Number(products.get(row.slug).markets[market].price) * row.quantity, 0);
   }
 
   function render() {
@@ -133,18 +166,22 @@
       if (previousLine) link.focus({preventScroll:true});
       return;
     }
-    const lines = items.map(lineItem);
-    body.append(...lines);
-    const subtotalRows = [];
-    for (const [market, sum] of totals()) {
-      const line = element('div', 'cart-subtotal');
-      line.append(element('span', null, t('Subtotal') + ' · ' + t(marketNames[market])),
-        element('strong', null, formatPrice(sum, currencies[market])));
-      subtotalRows.push(line);
+    const available = availableMarkets(items);
+    const market = selectedMarket(available, orderCurrency);
+    for (const radio of currencyPicker.querySelectorAll('input')) {
+      radio.disabled = !available.some(key => currencies[key] === radio.value);
+      radio.checked = Boolean(market && currencies[market] === radio.value);
     }
-    foot.querySelector('.cart-subtotals').replaceChildren(...subtotalRows);
+    currencyHint.hidden = available.length > 0;
+    currencyHint.textContent = available.length ? '' : t('Contact the studio for pricing in one currency.');
+    const lines = items.map(row => lineItem(row, market));
+    body.append(...lines);
+    const total = element('div', 'cart-subtotal');
+    total.hidden = !available.length;
+    total.append(element('span', null, t('Subtotal')), pricePair(market ? [market] : available, subtotal));
+    foot.querySelector('.cart-subtotals').replaceChildren(total);
     if (previousLine && previous.dataset.action) {
-      const line = lines.find(node => node.dataset.slug === previousLine.dataset.slug && node.dataset.market === previousLine.dataset.market)
+      const line = lines.find(node => node.dataset.slug === previousLine.dataset.slug)
         || lines[Math.min(focusIndex, lines.length - 1)];
       const button = line.querySelector('[data-action="' + previous.dataset.action + '"]:enabled') || line.querySelector('button:enabled');
       button?.focus({preventScroll:true});
@@ -152,11 +189,16 @@
   }
 
   function sync() {
-    items = readCart();
+    const saved = readCart();
+    items = saved.items;
+    orderCurrency = saved.currency;
     const count = items.reduce((sum, item) => sum + item.quantity, 0);
     trigger.querySelector('.cart-count').textContent = count > 99 ? number(99) + '+' : number(count);
     trigger.setAttribute('aria-label', t('Shopping cart') + ' · ' + number(count));
-    if (dialog.open && (products || !items.length)) render();
+    if (dialog.open) {
+      if (products || !items.length) render();
+      else if (!body.hasAttribute('aria-busy')) loadContents();
+    }
   }
 
   async function loadContents() {
@@ -183,24 +225,17 @@
       closeButton.focus({preventScroll:true});
     }
     sync();
-    if (items.length && !products) loadContents();
   }
 
-  async function change(slug, market, action) {
-    products = await productsBySlug();
-    if (!Object.hasOwn(currencies, market)) return false;
-    const max = limitFor(products.get(slug)?.markets[market]);
-    if (!max) return false;
+  async function updateCart(edit) {
     function save() {
-      const rows = readCart();
-      const index = rows.findIndex(row => row.slug === slug && row.market === market);
-      if (index < 0 && action === 'more') rows.push({slug, market, quantity:1});
-      else if (index < 0) return false;
-      else if (action === 'remove') rows.splice(index, 1);
-      else rows[index].quantity = Math.min(max, Math.max(1, rows[index].quantity + (action === 'more' ? 1 : -1)));
-      items = rows;
+      const saved = readCart();
+      if (!edit(saved)) { sync(); return false; }
+      items = saved.items;
+      if (!items.length) saved.currency = '';
+      orderCurrency = saved.currency;
       if (!memoryOnly) {
-        try { localStorage.setItem(storageKey, JSON.stringify(rows)); }
+        try { localStorage.setItem(storageKey, JSON.stringify(saved)); }
         catch { memoryOnly = true; }
       }
       sync();
@@ -214,22 +249,59 @@
     }
   }
 
+  async function change(slug, action) {
+    products = await productsBySlug();
+    const piece = products.get(slug);
+    if (!productLimit(piece)) return false;
+    return updateCart(saved => {
+      const rows = saved.items;
+      const index = rows.findIndex(row => row.slug === slug);
+      if (index < 0) {
+        if (action !== 'add') return false;
+        rows.push({slug, quantity:1});
+      } else if (action === 'remove') {
+        rows.splice(index, 1);
+      } else {
+        const market = selectedMarket(availableMarkets(rows), saved.currency);
+        const max = market ? limitFor(piece.markets[market]) : productLimit(piece);
+        rows[index].quantity = Math.min(max, Math.max(1, rows[index].quantity + (action === 'less' ? -1 : 1)));
+      }
+      return true;
+    });
+  }
+
+  currencyPicker.addEventListener('change', event => {
+    const currency = event.target.value;
+    updateCart(saved => {
+      if (!availableMarkets(saved.items).some(key => currencies[key] === currency)) return false;
+      saved.currency = currency;
+      return true;
+    });
+  });
   body.addEventListener('click', event => {
     const button = event.target.closest('button[data-action]');
     if (!button) return;
-    const {slug, market} = button.closest('.cart-line').dataset;
-    change(slug, market, button.dataset.action);
+    change(button.closest('.cart-line').dataset.slug, button.dataset.action);
   });
   foot.querySelector('[data-copy-order]').addEventListener('click', async () => {
+    const available = availableMarkets(items);
+    const market = selectedMarket(available, currencyPicker.querySelector('input:checked')?.value || orderCurrency);
+    if (available.length && !market) {
+      currencyHint.textContent = t('Choose a currency for your order.');
+      currencyHint.hidden = false;
+      currencyPicker.querySelector('input:enabled')?.focus();
+      return;
+    }
     const lines = [t('Your order') + ' · Monfloér'];
-    for (const {slug, market, quantity} of items) {
+    if (market) lines.push(t('Order currency') + ' · ' + currencies[market]);
+    for (const {slug, quantity} of items) {
       const piece = products.get(slug);
-      const offer = piece.markets[market];
-      lines.push(number(quantity) + ' × ' + t(piece.name) + ' (' + t(marketNames[market]) + ') — ' + formatPrice(Number(offer.price) * quantity, currencies[market]));
+      let line = number(quantity) + ' × ' + t(piece.name);
+      if (market) line += ' — ' + formatPrice(Number(piece.markets[market].price) * quantity, currencies[market]);
+      lines.push(line);
     }
-    for (const [market, sum] of totals()) {
-      lines.push(t('Subtotal') + ' · ' + t(marketNames[market]) + ' — ' + formatPrice(sum, currencies[market]));
-    }
+    if (market) lines.push(t('Subtotal') + ' — ' + formatPrice(subtotal(market), currencies[market]));
+    else lines.push(t('Contact the studio for pricing in one currency.'));
     const order = lines.join('\n');
     try {
       await navigator.clipboard.writeText(order);
@@ -252,10 +324,10 @@
     document.body.classList.remove('locked');
     returnTo?.focus({preventScroll:true});
   });
-  window.addEventListener('storage', event => { if (!event.key || event.key === storageKey) sync(); });
+  window.addEventListener('storage', event => { if (!event.key || event.key === storageKey || event.key === legacyKey) sync(); });
   window.addEventListener('pageshow', sync);
   window.addEventListener('monfloer-language-ready', sync);
-  window.monfloerCart = {t, open, add: (slug, market) => change(slug, market, 'more')};
+  window.monfloerCart = {t, open, add: slug => change(slug, 'add')};
   sync();
   window.dispatchEvent(new Event('monfloer-cart-ready'));
 })();
