@@ -477,7 +477,7 @@ html[dir=rtl] .campaign-copy .primary::after{transform:rotate(-135deg)}
 .collection .catalogue-filters{margin-inline:0;margin-block-end:clamp(20px,3vw,36px);border-block-end:1px solid var(--line)}
 .collection .filter-summary{display:block}
 main>.catalogue-filters{position:sticky;top:var(--masthead-height);z-index:2;margin-inline:0;padding-inline:var(--gutter);background:var(--cream);border-block-end:1px solid var(--line)}
-.regional-section[id]{scroll-margin-block-start:var(--catalogue-filter-height,90px)}
+html:has(main>.catalogue-filters){scroll-padding-block-start:calc(var(--masthead-height) + var(--catalogue-filter-height,90px) + 12px)}
 .catalogue-filters .filters{padding:0;margin:0}
 .stock-filter{display:inline-flex;align-items:center;gap:9px;min-height:44px;color:var(--ink);font-size:14px;line-height:1.35;cursor:pointer}
 .stock-filter input{width:17px;height:17px;margin:0;accent-color:var(--wine)}
