@@ -181,12 +181,12 @@
     }
     bubble([ui.greeting]);
     const catalogueLink = () => link(t('Explore the collection'), '/catalogue/');
-    const contactLink = () => link(t('Contact the studio'), '/catalogue/#order');
+    const contactLink = () => link(t('Contact the studio'), '/about/#order');
     function answerFAQ(intent) {
       switch (intent) {
         case 'order': return [t(siteTerms.order), contactLink()];
-        case 'domestic': return [t(siteTerms.russia), link(t('Delivery and orders'), '/catalogue/#delivery')];
-        case 'delivery': return [ui.international + ' — ' + t(siteTerms.international), ui.russia + ' — ' + t(siteTerms.russia), link(t('Delivery and orders'), '/catalogue/#delivery')];
+        case 'domestic': return [t(siteTerms.russia), link(t('Delivery and orders'), '/about/#delivery')];
+        case 'delivery': return [ui.international + ' — ' + t(siteTerms.international), ui.russia + ' — ' + t(siteTerms.russia), link(t('Delivery and orders'), '/about/#delivery')];
         case 'custom': return [ui.custom, contactLink()];
         case 'candles': return [t('100 ml · Natural soy wax'), link(t('Candles'), '/catalogue/#candles')];
         case 'material': return [t(siteTerms.material), catalogueLink()];

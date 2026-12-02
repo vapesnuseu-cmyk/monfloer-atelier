@@ -1,5 +1,6 @@
 """Build the unified static catalogue from the studio's regional source records."""
 from collections import defaultdict
+from copy import copy
 from html import escape
 import json
 from pathlib import Path
@@ -21,10 +22,6 @@ MARKETS = {"international": "International", "russia": "Russia"}
 SYMBOLS = {"international": "€", "russia": "₽"}
 LEGACY = {"international": "/monfloereu/", "russia": "/russia/"}
 OFFER_FIELDS = ("price", "previous", "stock", "detail", "sku", "group")
-SHIPPING = {
-    "international": "Worldwide delivery is available. Postage depends on the postal service. In-stock pieces usually dispatch in about one week, plus delivery time. Allow two to four months for individual orders, plus delivery.",
-    "russia": "Delivery across Russia is available through Russian Post, 5Post, CDEK and Boxberry. Postage depends on the carrier. Pickup in Obninsk or Moscow is available on request. Candles are made within one to two weeks after ordering. The maker occasionally accepts a limited number of custom jewellery orders, which take one to three months.",
-}
 CATALOGUE_INTRO = "Handmade silver rings and pendants, alongside small-batch soy candles."
 
 
@@ -80,22 +77,21 @@ def shared_chrome():
             img["src"] = urljoin("/", img["src"])
         for link in section.select("a[href]"):
             href = link["href"]
-            if href == "#top":
-                if section is soup.header or "footer-brand" in link.get("class", []):
-                    link["href"] = "/"
-            elif href in ("#information", "#delivery", "#order"):
-                link["href"] = CATALOGUE + ("#order" if href == "#order" else "#delivery")
-            else:
+            if href == "#top" and "footer-brand" in link.get("class", []):
+                link["href"] = "/"
+            elif not href.startswith("#"):
                 link["href"] = urljoin("/", href)
-        for button in section.select("[data-contact]"):
-            button.name = "a"
-            button.attrs.pop("data-contact")
-            button["href"] = CATALOGUE + "#order"
-    return str(soup.header), str(soup.footer)
+    return soup.header, str(soup.footer)
 
 
-def layout(title, body, chrome, *, product_detail=False):
-    header, footer = chrome
+def layout(title, body, chrome, *, section=CATALOGUE, product_detail=False):
+    template, footer = chrome
+    header = copy(template)
+    for link in header.select(".desktop-nav a"):
+        if link["href"] == section:
+            link["aria-current"] = "location" if product_detail else "page"
+        else:
+            link.attrs.pop("aria-current", None)
     catalogue_script = '<script defer src="/catalogue.js"></script>' if product_detail else ""
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -139,14 +135,6 @@ def card(product):
 <div class="piece-text"><h3>{name}</h3><span class="piece-price">{amount}</span></div><span class="material">{escape(product['material'])}</span>{status}</a>"""
 
 
-def order_section():
-    destinations = "".join(f'<h3>{MARKETS[key]}</h3><p>{copy}</p>' for key, copy in SHIPPING.items())
-    return f"""<section class="region-end section-pad" id="delivery"><div>
-<h2>Delivery and making times</h2>{destinations}</div><div id="order">
-<h2>Order with the studio</h2><p>Send the name of the piece in a direct message. The studio will confirm availability, payment and delivery.</p>
-<div class="social-row"><a href="https://www.instagram.com/monfloerr/">Instagram</a><a href="https://t.me/monfloer">Telegram</a><a href="https://vk.com/monfloer">VK</a></div></div></section>"""
-
-
 def catalogue_page(products):
     sections = defaultdict(list)
     for product in products:
@@ -156,7 +144,7 @@ def catalogue_page(products):
         for kind, label in (("all", "All pieces"), ("rings", "Rings"), ("pendants", "Pendants"), ("candles", "Candles"))
     )
     page = f"""<section class="regional-intro section-pad"><h1>Catalogue</h1>
-<p>{CATALOGUE_INTRO}</p><div class="catalogue-routes"><a href="#delivery">Delivery and orders</a></div></section>
+<p>{CATALOGUE_INTRO}</p><div class="catalogue-routes" id="information" data-moved-information><a id="delivery" href="/about/#delivery">Delivery and orders</a><a id="order" href="/about/#order">Contact the studio</a></div></section>
 <div class="catalogue-filters" hidden>
   <div class="filters" role="group" aria-label="Filter pieces">{buttons}</div>
   <label class="stock-filter"><input type="checkbox" id="hide-sold-out"> <span>Hide sold-out pieces</span></label>
@@ -165,7 +153,7 @@ def catalogue_page(products):
     for label, anchor in GROUPS.items():
         note = '<p class="archive-note">Past pieces from the studio, collected as inspiration for individual orders.</p>' if anchor == "archive" else ""
         page += f'<section class="regional-section section-pad" id="{anchor}"><h2>{label}</h2>{note}<div class="product-grid">{"".join(sections[label])}</div></section>'
-    return page + order_section()
+    return page
 
 
 def related_products(product, products):
@@ -235,8 +223,8 @@ def product_page(product, products):
     return f"""<nav class="crumbs" aria-label="Catalogue sections"><a href="/">Monfloér</a><span aria-hidden="true">/</span><a href="{CATALOGUE}">Catalogue</a><span aria-hidden="true">/</span><a href="{CATALOGUE}#{GROUPS[group]}">{group}</a></nav>
 <section class="product-page section-pad"><div class="product-gallery"><div class="photo-strip" tabindex="0" aria-label="Product photographs">{gallery}</div>{controls}</div>
 <div class="product-description"><p class="eyebrow"><span class="rule"></span>{group}</p><h1>{name}</h1><p class="piece-detail-line">{escape(product['material'])}</p>{details}
-<div class="product-offers">{"".join(offers)}</div><a class="outline" href="{CATALOGUE}#order">Contact the studio</a>
-<div class="catalogue-routes"><a href="{CATALOGUE}#delivery">Delivery and orders</a></div></div></section>
+<div class="product-offers">{"".join(offers)}</div><a class="outline" href="/about/#order">Contact the studio</a>
+<div class="catalogue-routes"><a href="/about/#delivery">Delivery and orders</a></div></div></section>
 <section class="related-pieces section-pad" aria-labelledby="related-heading"><div class="section-top"><h2 id="related-heading">Related pieces</h2><a class="text-link" href="{CATALOGUE}">Catalogue</a></div><div class="product-grid">{related}</div></section>
 <section class="recent-pieces section-pad" data-product-slug="{product["slug"]}" aria-labelledby="recent-heading" hidden><h2 id="recent-heading">Recently viewed</h2><div class="recent-grid"></div></section>"""
 
@@ -256,7 +244,7 @@ def main():
     products, redirects = assemble(source)
     chrome = shared_chrome()
     write_page(CATALOGUE, layout("Catalogue", catalogue_page(products), chrome))
-    write_page("/about/", layout("About us", (ROOT / "content/about.html").read_text(encoding="utf-8-sig"), chrome))
+    write_page("/about/", layout("About us", (ROOT / "content/about.html").read_text(encoding="utf-8-sig"), chrome, section="/about/"))
     for product in products:
         write_page(product["url"], layout(product["name"], product_page(product, products), chrome, product_detail=True))
     write_json(PUBLIC / "catalogue/products.json", products)

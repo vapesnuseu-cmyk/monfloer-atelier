@@ -11,7 +11,13 @@ let phrases = {enquiryTemplate:'Hello monfloér, I’m interested in {piece} ({p
 window.monfloerText = text => phrases[text] || text;
 window.monfloerFormat = (key, values) => window.monfloerText(key).replace(/\{(\w+)\}/g, (_, field) => values[field] ?? '');
 const picker = document.getElementById('language-picker');
-picker.value = language;
+const languageCode = document.querySelector('.locale-code');
+function displayLanguage(code) {
+  picker.value = code;
+  languageCode.textContent = code.toUpperCase();
+}
+displayLanguage(language);
+window.addEventListener('pageshow', () => displayLanguage(document.documentElement.lang));
 picker.addEventListener('change', () => {
   const next = new URL(location.href);
   next.searchParams.set('lang', picker.value);
@@ -26,6 +32,21 @@ function localLink(link) {
   target.searchParams.set('lang', language);
   link.href = target.pathname + target.search + target.hash;
 }
+
+const movedInformation = document.querySelector('[data-moved-information]');
+if (movedInformation) {
+  function followInformationBookmark() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (!target || !movedInformation.contains(target)) return;
+    const about = new URL('/about/', location.href);
+    about.search = location.search;
+    about.hash = location.hash;
+    location.replace(about.href);
+  }
+  window.addEventListener('hashchange', followInformationBookmark);
+  followInformationBookmark();
+}
+
 function translateText(value) {
   const key = value.trim();
   if (!key) return value;
@@ -76,11 +97,8 @@ if (language !== 'en') {
     if (!r.ok) throw new Error('Language unavailable');
     return r.json();
   }).then(data => { phrases = data; startTranslations(); }).catch(() => {
-    document.documentElement.lang = 'en'; document.documentElement.dir = 'ltr'; picker.value='en';
+    document.documentElement.lang = 'en'; document.documentElement.dir = 'ltr'; displayLanguage('en');
   });
 }
-
-document.addEventListener('click', event => { const nav = document.querySelector('.nav-catalogues'); if (nav && (!nav.contains(event.target) || event.target.closest('a'))) nav.open = false; });
-document.addEventListener('keydown', event => { const nav = document.querySelector('.nav-catalogues'); if (event.key === 'Escape' && nav?.open) { nav.open = false; nav.querySelector('summary').focus(); } });
 
 document.addEventListener('click', event => { const anchor = event.target.closest('a[href]'); if (anchor) localLink(anchor); });
