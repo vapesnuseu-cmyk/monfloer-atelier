@@ -1,16 +1,15 @@
-const SUPPORTED_LANGUAGES = ['en','zh','hi','es','ar','fr','bn','pt','id','ur','ru'];
+const picker = document.getElementById('language-picker');
 const currentUrl = new URL(location.href);
 function storedLanguage() {
   try { return localStorage.getItem('monfloer-language'); } catch { return null; }
 }
 const requestedLanguage = currentUrl.searchParams.get('lang') || storedLanguage() || 'en';
-const language = SUPPORTED_LANGUAGES.includes(requestedLanguage) ? requestedLanguage : 'en';
+const language = Array.from(picker.options).some(option => option.value === requestedLanguage) ? requestedLanguage : 'en';
 document.documentElement.lang = language;
 document.documentElement.dir = ['ar', 'ur'].includes(language) ? 'rtl' : 'ltr';
 let phrases = {enquiryTemplate:'Hello monfloér, I’m interested in {piece} ({price}). Could you confirm availability and delivery?'};
 window.monfloerText = text => phrases[text] || text;
 window.monfloerFormat = (key, values) => window.monfloerText(key).replace(/\{(\w+)\}/g, (_, field) => values[field] ?? '');
-const picker = document.getElementById('language-picker');
 const languageCode = document.querySelector('.locale-code');
 function displayLanguage(code) {
   picker.value = code;
@@ -71,7 +70,7 @@ function translateTree(root) {
   }
   if (root.matches('select')) return;
   if (root.hasAttribute('data-campaign-title') && language !== 'en') {
-    root.textContent = campaignNames[language];
+    root.textContent = campaignNames[language] || window.monfloerText('Silver in flow.');
     return;
   }
   root.childNodes.forEach(translateTree);

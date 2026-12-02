@@ -52,7 +52,10 @@
     update();
   }
   function clean(text) {
-    return text.toLowerCase().normalize('NFKC').replace(/[’‘]/g, "'")
+    let value = text.toLowerCase().normalize('NFKC');
+    // Greek searches are commonly typed without tonos or with a final sigma.
+    if (language === 'el') value = value.normalize('NFD').replace(/\u0301/g, '').normalize('NFC').replace(/ς/g, 'σ');
+    return value.replace(/[’‘]/g, "'")
       .replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ').trim();
   }
   // Word and character TF-IDF features allow short questions, inflections and

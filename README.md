@@ -16,7 +16,7 @@ The About Us page at /about/ links the maker’s first-person notes on VK and th
 
 ## Languages
 
-The selector offers the ten leading languages by total speakers in Ethnologue’s 2026 ranking, plus Russian, the studio’s original catalogue language. Translation dictionaries ship with the site. Arabic and Urdu use right-to-left layouts. A shared link can specify a language with `?lang=fr`. A choice made in the selector is remembered on the visitor’s device.
+The selector offers the ten leading languages by total speakers in Ethnologue’s 2026 ranking, along with Greek and the studio’s original catalogue language, Russian. Translation dictionaries ship with the site. Arabic and Urdu use right-to-left layouts. A shared link can open the Greek storefront with `?lang=el`. A choice made in the selector is remembered on the visitor’s device.
 
 ## Maintenance
 
