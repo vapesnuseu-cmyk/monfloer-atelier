@@ -1,0 +1,24 @@
+.market-offer:has(.product-cart-action:not([hidden])) {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.product-cart-action {
+  margin-block-start: auto;
+  padding-block-start: 14px;
+}
+
+.product-cart-action .primary {
+  max-width: 100%;
+  padding-inline: 16px;
+}
+
+.product-cart-action button[aria-busy="true"] { cursor: progress; }
+
+.product-cart-feedback:not(:empty) {
+  margin-block-start: 8px;
+  color: var(--wine);
+  font-size: 13px;
+  line-height: 1.45;
+}

@@ -23,6 +23,8 @@
         "group": "New collection"
       }
     },
+    "type": "pendants",
+    "soldOut": false,
     "group": "New collection",
     "slug": "wave-pendant",
     "url": "/catalogue/wave-pendant/"
@@ -53,6 +55,8 @@
         "group": "New collection"
       }
     },
+    "type": "rings",
+    "soldOut": false,
     "group": "New collection",
     "slug": "x-ring",
     "url": "/catalogue/x-ring/"
@@ -82,6 +86,8 @@
         "group": "New collection"
       }
     },
+    "type": "rings",
+    "soldOut": false,
     "group": "New collection",
     "slug": "flower-ring",
     "url": "/catalogue/flower-ring/"
@@ -111,6 +117,8 @@
         "group": "New collection"
       }
     },
+    "type": "rings",
+    "soldOut": false,
     "group": "New collection",
     "slug": "xx-ring",
     "url": "/catalogue/xx-ring/"
@@ -139,6 +147,8 @@
         "group": "New collection"
       }
     },
+    "type": "rings",
+    "soldOut": false,
     "group": "New collection",
     "slug": "wave-i-ring",
     "url": "/catalogue/wave-i-ring/"
@@ -168,6 +178,8 @@
         "group": "New collection"
       }
     },
+    "type": "rings",
+    "soldOut": false,
     "group": "New collection",
     "slug": "wave-ii-ring",
     "url": "/catalogue/wave-ii-ring/"
@@ -196,6 +208,8 @@
         "group": "New collection"
       }
     },
+    "type": "rings",
+    "soldOut": false,
     "group": "New collection",
     "slug": "double-wave-ring",
     "url": "/catalogue/double-wave-ring/"
@@ -224,6 +238,8 @@
         "group": "New collection"
       }
     },
+    "type": "rings",
+    "soldOut": true,
     "group": "New collection",
     "slug": "wave-iii-ring",
     "url": "/catalogue/wave-iii-ring/"
@@ -252,6 +268,8 @@
         "group": "New collection"
       }
     },
+    "type": "rings",
+    "soldOut": true,
     "group": "New collection",
     "slug": "spiral-ring",
     "url": "/catalogue/spiral-ring/"
@@ -280,6 +298,8 @@
         "group": "New collection"
       }
     },
+    "type": "rings",
+    "soldOut": true,
     "group": "New collection",
     "slug": "overlay-ring",
     "url": "/catalogue/overlay-ring/"
@@ -308,6 +328,8 @@
         "group": "Previous collections"
       }
     },
+    "type": "pendants",
+    "soldOut": false,
     "group": "Previous collections",
     "slug": "waves-pendant",
     "url": "/catalogue/waves-pendant/"
@@ -336,6 +358,8 @@
         "group": "Previous collections"
       }
     },
+    "type": "pendants",
+    "soldOut": false,
     "group": "Previous collections",
     "slug": "waves-ii-pendant",
     "url": "/catalogue/waves-ii-pendant/"
@@ -364,6 +388,8 @@
         "group": "Previous collections"
       }
     },
+    "type": "pendants",
+    "soldOut": false,
     "group": "Previous collections",
     "slug": "flower-pendant",
     "url": "/catalogue/flower-pendant/"
@@ -394,6 +420,8 @@
         "group": "Previous collections"
       }
     },
+    "type": "pendants",
+    "soldOut": false,
     "group": "Previous collections",
     "slug": "pendant-no-15",
     "url": "/catalogue/pendant-no-15/"
@@ -423,6 +451,8 @@
         "group": "Previous collections"
       }
     },
+    "type": "rings",
+    "soldOut": false,
     "group": "Previous collections",
     "slug": "drops-connection-ring",
     "url": "/catalogue/drops-connection-ring/"
@@ -453,6 +483,8 @@
         "group": "Previous collections"
       }
     },
+    "type": "rings",
+    "soldOut": false,
     "group": "Previous collections",
     "slug": "waves-connection-ring",
     "url": "/catalogue/waves-connection-ring/"
@@ -481,6 +513,8 @@
         "group": "Previous collections"
       }
     },
+    "type": "rings",
+    "soldOut": false,
     "group": "Previous collections",
     "slug": "drops-ii-ring",
     "url": "/catalogue/drops-ii-ring/"
@@ -510,6 +544,8 @@
         "group": "Previous collections"
       }
     },
+    "type": "rings",
+    "soldOut": false,
     "group": "Previous collections",
     "slug": "ring-no-24",
     "url": "/catalogue/ring-no-24/"
@@ -541,6 +577,8 @@
         "group": "Previous collections"
       }
     },
+    "type": "rings",
+    "soldOut": false,
     "group": "Previous collections",
     "slug": "ring-no-25",
     "url": "/catalogue/ring-no-25/"
@@ -571,6 +609,8 @@
         "group": "Previous collections"
       }
     },
+    "type": "rings",
+    "soldOut": false,
     "group": "Previous collections",
     "slug": "ring-no-26",
     "url": "/catalogue/ring-no-26/"
@@ -599,6 +639,8 @@
         "group": "Previous collections"
       }
     },
+    "type": "rings",
+    "soldOut": false,
     "group": "Previous collections",
     "slug": "ring-no-5",
     "url": "/catalogue/ring-no-5/"
@@ -631,6 +673,8 @@
         "group": "Jewellery archive"
       }
     },
+    "type": "pendants",
+    "soldOut": true,
     "group": "Jewellery archive",
     "slug": "drops-pendant",
     "url": "/catalogue/drops-pendant/"
@@ -661,6 +705,8 @@
         "group": "Jewellery archive"
       }
     },
+    "type": "pendants",
+    "soldOut": true,
     "group": "Jewellery archive",
     "slug": "heart-pendant",
     "url": "/catalogue/heart-pendant/"
@@ -692,6 +738,8 @@
         "group": "Jewellery archive"
       }
     },
+    "type": "pendants",
+    "soldOut": true,
     "group": "Jewellery archive",
     "slug": "flower-pendant-archive",
     "url": "/catalogue/flower-pendant-archive/"
@@ -722,6 +770,8 @@
         "group": "Jewellery archive"
       }
     },
+    "type": "pendants",
+    "soldOut": true,
     "group": "Jewellery archive",
     "slug": "heart-ii-pendant",
     "url": "/catalogue/heart-ii-pendant/"
@@ -752,6 +802,8 @@
         "group": "Jewellery archive"
       }
     },
+    "type": "pendants",
+    "soldOut": true,
     "group": "Jewellery archive",
     "slug": "wave-pendant-archive",
     "url": "/catalogue/wave-pendant-archive/"
@@ -782,6 +834,8 @@
         "group": "Jewellery archive"
       }
     },
+    "type": "pendants",
+    "soldOut": true,
     "group": "Jewellery archive",
     "slug": "pendant-no-17",
     "url": "/catalogue/pendant-no-17/"
@@ -811,6 +865,8 @@
         "group": "Jewellery archive"
       }
     },
+    "type": "rings",
+    "soldOut": true,
     "group": "Jewellery archive",
     "slug": "ring-no-21",
     "url": "/catalogue/ring-no-21/"
@@ -840,6 +896,8 @@
         "group": "Jewellery archive"
       }
     },
+    "type": "rings",
+    "soldOut": true,
     "group": "Jewellery archive",
     "slug": "ring-no-20",
     "url": "/catalogue/ring-no-20/"
@@ -869,6 +927,8 @@
         "group": "Jewellery archive"
       }
     },
+    "type": "rings",
+    "soldOut": true,
     "group": "Jewellery archive",
     "slug": "ring-no-22",
     "url": "/catalogue/ring-no-22/"
@@ -898,6 +958,8 @@
         "group": "Jewellery archive"
       }
     },
+    "type": "rings",
+    "soldOut": true,
     "group": "Jewellery archive",
     "slug": "ring-no-23",
     "url": "/catalogue/ring-no-23/"
@@ -929,6 +991,8 @@
         "group": "Previous collections"
       }
     },
+    "type": "rings",
+    "soldOut": false,
     "group": "Previous collections",
     "slug": "drops-ring",
     "url": "/catalogue/drops-ring/"
@@ -958,6 +1022,8 @@
         "group": "Previous collections"
       }
     },
+    "type": "rings",
+    "soldOut": true,
     "group": "Jewellery archive",
     "slug": "waves-ring",
     "url": "/catalogue/waves-ring/"
@@ -987,6 +1053,8 @@
         "group": "Previous collections"
       }
     },
+    "type": "rings",
+    "soldOut": true,
     "group": "Jewellery archive",
     "slug": "connection-ring",
     "url": "/catalogue/connection-ring/"
@@ -1016,6 +1084,8 @@
         "group": "Previous collections"
       }
     },
+    "type": "rings",
+    "soldOut": false,
     "group": "Previous collections",
     "slug": "connection-ii-ring",
     "url": "/catalogue/connection-ii-ring/"
@@ -1045,6 +1115,8 @@
         "group": "Previous collections"
       }
     },
+    "type": "rings",
+    "soldOut": false,
     "group": "Previous collections",
     "slug": "connection-iii-ring",
     "url": "/catalogue/connection-iii-ring/"
@@ -1073,6 +1145,8 @@
         "group": "Jewellery archive"
       }
     },
+    "type": "rings",
+    "soldOut": true,
     "group": "Jewellery archive",
     "slug": "ring-no-9",
     "url": "/catalogue/ring-no-9/"
@@ -1101,6 +1175,8 @@
         "group": "Previous collections"
       }
     },
+    "type": "rings",
+    "soldOut": false,
     "group": "Previous collections",
     "slug": "ring-no-3",
     "url": "/catalogue/ring-no-3/"
@@ -1122,6 +1198,8 @@
         "group": "Candles"
       }
     },
+    "type": "candles",
+    "soldOut": false,
     "group": "Candles",
     "slug": "moon-flower-candle",
     "url": "/catalogue/moon-flower-candle/"
@@ -1143,6 +1221,8 @@
         "group": "Candles"
       }
     },
+    "type": "candles",
+    "soldOut": false,
     "group": "Candles",
     "slug": "full-moon-candle",
     "url": "/catalogue/full-moon-candle/"
@@ -1164,6 +1244,8 @@
         "group": "Candles"
       }
     },
+    "type": "candles",
+    "soldOut": false,
     "group": "Candles",
     "slug": "matcha-and-white-chocolate-candle",
     "url": "/catalogue/matcha-and-white-chocolate-candle/"
@@ -1185,6 +1267,8 @@
         "group": "Candles"
       }
     },
+    "type": "candles",
+    "soldOut": false,
     "group": "Candles",
     "slug": "midnight-blackberry-candle",
     "url": "/catalogue/midnight-blackberry-candle/"
@@ -1206,6 +1290,8 @@
         "group": "Candles"
       }
     },
+    "type": "candles",
+    "soldOut": false,
     "group": "Candles",
     "slug": "white-tea-candle",
     "url": "/catalogue/white-tea-candle/"
@@ -1226,6 +1312,8 @@
         "group": "Candles"
       }
     },
+    "type": "candles",
+    "soldOut": true,
     "group": "Candles",
     "slug": "cognac-pear-candle",
     "url": "/catalogue/cognac-pear-candle/"
@@ -1246,6 +1334,8 @@
         "group": "Candles"
       }
     },
+    "type": "candles",
+    "soldOut": true,
     "group": "Candles",
     "slug": "green-grape-candle",
     "url": "/catalogue/green-grape-candle/"
@@ -1266,6 +1356,8 @@
         "group": "Previous collections"
       }
     },
+    "type": "rings",
+    "soldOut": false,
     "group": "Previous collections",
     "slug": "ring-no-8",
     "url": "/catalogue/ring-no-8/"

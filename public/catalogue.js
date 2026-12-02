@@ -18,15 +18,20 @@
     return catalogue;
   }
 
+  function formatPrice(price, currency) {
+    return new Intl.NumberFormat(document.documentElement.lang, {
+      style: 'currency', currency, currencyDisplay: 'narrowSymbol',
+      minimumFractionDigits: 0, maximumFractionDigits: 2
+    }).format(price);
+  }
+  window.monfloerCatalogue = {productsBySlug, formatPrice, currencies};
+
   function priceForMarket(market, currency) {
     if (!market?.price) return null;
     const price = Number(market.price);
     if (!Number.isFinite(price)) return null;
     const value = document.createElement('bdi');
-    value.textContent = new Intl.NumberFormat(document.documentElement.lang, {
-      style: 'currency', currency, currencyDisplay: 'narrowSymbol',
-      minimumFractionDigits: 0, maximumFractionDigits: 2
-    }).format(price);
+    value.textContent = formatPrice(price, currency);
     return value;
   }
 
@@ -52,21 +57,50 @@
     return link;
   }
 
-  async function loadFeatured() {
-    try {
-      const bySlug = await productsBySlug();
-      const selected = featuredSlugs.map(slug => bySlug.get(slug)).filter(Boolean);
-      grid.replaceChildren(...selected.map(piece => makeCard(piece, true)));
-    } catch {
-      // The collection link is also available when preview data cannot be loaded.
-      if (!grid.closest('section')?.querySelector('a[href^="/catalogue/"]')) {
-        const link = document.createElement('a');
-        link.className = 'text-link';
-        link.href = '/catalogue/';
-        link.textContent = window.monfloerText('The collection');
-        grid.replaceChildren(link);
+  function loadFeatured() {
+    const section = grid.closest('section');
+    const controls = section.querySelector('[data-featured-filters]');
+    const summary = controls.querySelector('output');
+    const catalogueLink = section.querySelector('[data-filtered-catalogue]');
+    let pieces;
+    let featured;
+    const render = bindPieceFilters(controls, (type, available) => {
+      const target = new URL('/catalogue/', location.origin);
+      setPieceFilterParams(target, type, available);
+      catalogueLink.href = target.pathname + target.search;
+      localLink(catalogueLink);
+      if (!pieces) return;
+
+      const matches = pieces.filter(piece =>
+        (type === 'all' || piece.type === type) && (!available || !piece.soldOut));
+      const preview = type === 'all' && !available ? featured : matches.slice(0, featuredSlugs.length);
+      grid.replaceChildren(...preview.map(piece => makeCard(piece, true)));
+      const locale = document.documentElement.lang;
+      summary.value = window.monfloerFormat('Showing {shown} of {total}', {
+        shown: preview.length.toLocaleString(locale), total: matches.length.toLocaleString(locale)
+      });
+    });
+
+    async function load() {
+      grid.setAttribute('aria-busy', 'true');
+      try {
+        const bySlug = await productsBySlug();
+        pieces = Array.from(bySlug.values());
+        featured = featuredSlugs.map(slug => bySlug.get(slug)).filter(Boolean);
+        render();
+      } catch {
+        const retry = document.createElement('button');
+        retry.type = 'button';
+        retry.className = 'outline';
+        retry.textContent = window.monfloerText('Try again');
+        retry.addEventListener('click', () => { retry.disabled = true; load(); });
+        summary.value = window.monfloerText('The catalogue could not be loaded.');
+        grid.replaceChildren(retry);
+      } finally {
+        grid.setAttribute('aria-busy', 'false');
       }
     }
+    load();
   }
   function enableRecentlyViewed(section) {
     const prefix = 'monfloer-viewed:';

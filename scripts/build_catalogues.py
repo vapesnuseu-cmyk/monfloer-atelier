@@ -53,6 +53,8 @@ def assemble(source):
         offers = product["markets"].values()
         # If one market still lists the design, put it with available collections.
         current = [offer for offer in offers if offer["stock"] != "Sold out"]
+        product["type"] = piece_kind(product) + "s"
+        product["soldOut"] = not current
         group = (current or list(offers))[0]["group"]
         product["group"] = group
         slug = re.sub(r"[^a-z0-9]+", "-", product["name"].lower()).strip("-")
@@ -92,11 +94,11 @@ def layout(title, body, chrome, *, section=CATALOGUE, product_detail=False):
             link["aria-current"] = "location" if product_detail else "page"
         else:
             link.attrs.pop("aria-current", None)
-    catalogue_script = '<script defer src="/catalogue.js"></script>' if product_detail else ""
+    product_cart_assets = '<link rel="stylesheet" href="/product-cart.css"><script defer src="/product-cart.js"></script>' if product_detail else ""
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{escape(title)} · monfloér</title><link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/assistant.css">
-<script defer src="/silver-flow.js"></script><script defer src="/campaign-flow.js"></script><script defer src="/language.js"></script><script defer src="/assistant.js"></script><script defer src="/regional.js"></script>{catalogue_script}
+<title>{escape(title)} · monfloér</title><link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/assistant.css"><link rel="stylesheet" href="/cart.css">
+<script defer src="/silver-flow.js"></script><script defer src="/campaign-flow.js"></script><script defer src="/language.js"></script><script defer src="/assistant.js"></script><script defer src="/regional.js"></script><script defer src="/catalogue.js"></script><script defer src="/cart.js"></script>{product_cart_assets}
 </head><body id="top"><a class="skip" href="#content">Skip to content</a>{header}<main id="content">{body}</main>{footer}</body></html>"""
 
 
@@ -116,7 +118,7 @@ def piece_kind(product):
 def card(product):
     markets = product["markets"]
     sold_markets = [key for key, offer in markets.items() if offer["stock"] == "Sold out"]
-    sold_out = len(sold_markets) == len(markets)
+    sold_out = product["soldOut"]
     market = next((key for key in markets if key not in sold_markets), None)
     if market is None:
         market = next((key for key, offer in markets.items() if offer["price"]), next(iter(markets)))
@@ -129,8 +131,7 @@ def card(product):
             f'<span class="stock"><span>{MARKETS[key]}</span> · <span>Sold out</span></span>'
             for key in sold_markets
         )
-    kind = piece_kind(product)
-    return f"""<a class="piece" href="{product['url']}" data-piece-type="{kind}s" data-sold-out="{str(sold_out).lower()}">
+    return f"""<a class="piece" href="{product['url']}" data-piece-type="{product['type']}" data-sold-out="{str(sold_out).lower()}">
 <div class="piece-img"><img loading="lazy" decoding="async" src="{product['images'][0]}" alt="{name}"><span class="piece-plus" aria-hidden="true">+</span></div>
 <div class="piece-text"><h3>{name}</h3><span class="piece-price">{amount}</span></div><span class="material">{escape(product['material'])}</span>{status}</a>"""
 
@@ -163,12 +164,12 @@ def related_products(product, products):
         ignored = {"ring", "pendant", "candle", "and", "i", "ii", "iii"}
         return {families.get(word, word) for word in words if word not in ignored}
 
-    kind = piece_kind(product)
+    kind = product["type"]
     themes = motifs(product)
 
     def relevance(other):
-        same_kind = piece_kind(other) == kind
-        available = any(offer["stock"] != "Sold out" for offer in other["markets"].values())
+        same_kind = other["type"] == kind
+        available = not other["soldOut"]
         return (same_kind and available, same_kind, available,
                 len(themes & motifs(other)), other["group"] == product["group"])
 
@@ -208,9 +209,9 @@ def product_page(product, products):
         details += f'<p><span>Studio reference</span> <bdi>{escape(common["sku"])}</bdi></p>'
     offers = []
     for key, offer in markets.items():
-        region = f'<section class="market-offer"><h3>{MARKETS[key]}</h3>'
+        region = f'<section class="market-offer" aria-labelledby="market-{key}"><h3 id="market-{key}">{MARKETS[key]}</h3>'
         if offer["price"]:
-            region += f'<p class="price-full">{money(offer, key)}</p>'
+            region += f'<p class="price-full" id="price-{key}">{money(offer, key)}</p>'
         region += f'<p class="stock">{escape(offer["stock"] or "Enquire about availability")}</p>'
         if not common["detail"] and offer["detail"]:
             region += f'<p class="detail-description">{escape(offer["detail"])}</p>'
@@ -218,6 +219,13 @@ def product_page(product, products):
             region += f'<p class="material">{escape(offer["group"])}</p>'
         if not common["sku"] and offer["sku"]:
             region += f'<p><span>Studio reference</span> <bdi>{escape(offer["sku"])}</bdi></p>'
+        if offer["price"] and offer["stock"] != "Sold out":
+            region += (
+                f'<div class="product-cart-action" hidden><button type="button" class="primary" '
+                f'data-add-product="{product["slug"]}" data-cart-market="{key}" '
+                f'aria-describedby="market-{key} price-{key}">Add to cart</button>'
+                '<p class="product-cart-feedback" role="status"></p></div>'
+            )
         offers.append(region + "</section>")
     related = "".join(card(piece) for piece in related_products(product, products))
     return f"""<nav class="crumbs" aria-label="Catalogue sections"><a href="/">Monfloér</a><span aria-hidden="true">/</span><a href="{CATALOGUE}">Catalogue</a><span aria-hidden="true">/</span><a href="{CATALOGUE}#{GROUPS[group]}">{group}</a></nav>

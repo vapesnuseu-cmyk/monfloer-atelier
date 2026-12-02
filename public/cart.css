@@ -1,0 +1,150 @@
+.header-cart {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 40px;
+  min-height: 44px;
+  padding: 0 2px;
+  border: 0;
+  color: inherit;
+  background: transparent;
+}
+.header-cart svg {display: block; flex: none; width: 21px; height: 21px}
+.cart-count {font-size: 12px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums}
+.header-cart:hover .cart-count {text-decoration: underline; text-underline-offset: .26em}
+.header-cart:focus-visible {outline: 2px solid currentColor; outline-offset: 2px}
+
+#shopping-cart.cart-drawer {
+  --cart-gutter: clamp(18px, 5vw, 32px);
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(100%, 30rem);
+  max-width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid var(--line);
+  border-radius: 0;
+  background: var(--cream);
+  color: var(--ink);
+  overscroll-behavior: contain;
+  overflow: hidden;
+}
+#shopping-cart[open] {display: flex; flex-direction: column}
+#shopping-cart::backdrop {background: rgb(28 12 16 / 57%); backdrop-filter: blur(2px)}
+@media (prefers-reduced-transparency: reduce) {#shopping-cart::backdrop {backdrop-filter: none}}
+@media (prefers-reduced-motion: no-preference) {
+  #shopping-cart[open] {animation: cart-enter .22s ease-out}
+  @keyframes cart-enter {from {transform: translateX(100%)} to {transform: translateX(0)}}
+}
+
+.cart-head, .cart-foot {flex: none; padding-inline: var(--cart-gutter)}
+.cart-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: max(20px, env(safe-area-inset-top)) 18px;
+  border-block-end: 1px solid var(--line);
+}
+.cart-head h2 {margin: 0; font-size: clamp(34px, 5vw, 48px); line-height: 1.12; overflow-wrap: anywhere}
+.cart-close {
+  display: grid;
+  place-items: center;
+  flex: 0 0 40px;
+  width: 40px;
+  min-height: 40px;
+  padding: 0;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--wine);
+  font-size: 24px;
+  line-height: 1;
+}
+.cart-close svg {width: 18px; height: 18px}
+.cart-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding-inline: var(--cart-gutter);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.cart-empty {margin: 0; padding-block: clamp(30px, 7vh, 65px); color: var(--muted); line-height: 1.55}
+.cart-empty .outline {margin-block-start: 16px}
+.cart-line {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) minmax(min-content, auto);
+  grid-template-areas: "photo copy total" "photo quantity remove";
+  align-items: start;
+  gap: 12px;
+  padding-block: 22px;
+  border-block-end: 1px solid var(--line);
+}
+.cart-line:last-child {border-block-end: 0}
+.cart-line > img, .cart-line > a:has(img) {grid-area: photo; align-self: center}
+.cart-line img {width: 72px; height: 82px; object-fit: contain}
+.cart-line-copy {grid-area: copy; min-width: 0; overflow-wrap: anywhere}
+.cart-line-copy a {color: var(--wine); font: 400 24px/1.12 Instrument, Georgia, serif}
+html[lang=ru] .cart-line-copy a {font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500}
+.cart-line-market {margin-block: 4px 0; color: var(--muted); font-size: 13px; line-height: 1.4}
+.cart-line-total, .cart-subtotal {font-variant-numeric: tabular-nums}
+.cart-line-total {grid-area: total; justify-self: end; margin: 0; font-size: 15px; font-weight: 600}
+.cart-quantity {
+  grid-area: quantity;
+  justify-self: start;
+  align-self: end;
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--line);
+}
+.cart-quantity button, .cart-quantity output {display: grid; place-items: center; flex: none; line-height: 1}
+.cart-quantity button {width: 32px; height: 32px; padding: 0; color: var(--wine); font-size: 17px}
+.cart-quantity output {min-width: 20px; font-size: 14px; font-variant-numeric: tabular-nums}
+.cart-remove {grid-area: remove; align-self: end; justify-self: end; min-height: 34px; padding: 0; color: var(--muted); font-size: 13px}
+.cart-remove, .cart-actions a {text-decoration: underline; text-underline-offset: .23em}
+.cart-foot {
+  display: block;
+  min-height: 0;
+  max-height: 52%;
+  direction: inherit;
+  background: var(--cream);
+  color: var(--ink);
+  padding-block: 16px max(20px, env(safe-area-inset-bottom));
+  overflow-y: auto;
+  border-block-start: 1px solid var(--line);
+}
+.cart-subtotals {display: grid; gap: 6px}
+.cart-subtotal {display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-size: 16px}
+.cart-subtotal strong {color: var(--wine)}
+.cart-instructions {margin: 12px 0 0; color: var(--muted); font-size: 14px; line-height: 1.48}
+.cart-actions {display: flex; flex-wrap: wrap; align-items: center; gap: 3px 18px; margin-block-start: 14px}
+.cart-actions .primary {flex: 1 0 100%; margin: 0}
+.cart-actions a {display: inline-flex; align-items: center; min-height: 36px; color: var(--wine); font-size: 14px}
+.cart-copy-fallback {display: block; margin-block-start: 12px; font-size: 14px}
+.cart-copy-fallback textarea {display: block; margin-block-start: 6px}
+.cart-copy-fallback textarea, textarea.cart-copy-fallback {width: 100%; min-height: 72px; color: var(--ink); background: var(--cream)}
+.cart-status {margin: 0; color: var(--muted); font-size: 14px; line-height: 1.45}
+.cart-status:not(:empty) {margin-block-start: 8px}
+#shopping-cart :is(button, a, textarea):focus-visible {outline: 2px solid var(--wine); outline-offset: 2px}
+@media (hover: hover) {
+  .cart-close:hover {border-color: var(--wine)}
+  .cart-quantity button:hover {background: color-mix(in srgb, var(--cream) 92%, var(--wine))}
+  .cart-line-copy a:hover {text-decoration: underline; text-underline-offset: .12em}
+  .cart-remove:hover, .cart-actions a:hover {color: var(--ink)}
+}
+@media (max-width: 420px) {
+  #shopping-cart.cart-drawer {border-left: 0}
+  .cart-line {grid-template-columns: 90px minmax(0, 1fr); grid-template-areas: "photo copy" "photo total" "quantity remove"; gap: 8px 14px}
+  .cart-line-total {justify-self: start}
+}
+@media (max-width: 600px) {.header-cart {min-height: 32px}}
+@media (max-height: 600px) {
+  #shopping-cart[open] {overflow-y: auto}
+  .cart-head {position: sticky; top: 0; z-index: 1; padding-block: 10px; background: var(--cream)}
+  .cart-body {flex: 1 0 auto; overflow: visible}
+  .cart-foot {max-height: none; overflow: visible}
+}
