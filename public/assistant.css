@@ -11,7 +11,7 @@
 }
 body:has(dialog[open]) #studio-guide,
 #studio-guide [hidden] {display: none !important}
-#studio-guide button, #studio-guide input {font: inherit}
+#studio-guide button, #studio-guide input {font: inherit; border-radius: 0}
 #studio-guide button {cursor: pointer}
 #studio-guide button:focus-visible, #studio-guide a:focus-visible,
 #studio-guide input:focus-visible, #studio-guide [tabindex]:focus-visible {
@@ -19,25 +19,28 @@ body:has(dialog[open]) #studio-guide,
 }
 #studio-guide .sg-trigger {
   display: flex; align-items: center; gap: .6rem; margin-inline-start: auto;
-  min-height: 46px; padding: 0 17px; border-radius: 30px;
+  min-height: 46px; padding: 0 17px;
   border: 1px solid color-mix(in srgb, var(--on-wine) 58%, var(--wine));
-  background: var(--wine); color: var(--on-wine);
+  background: var(--button-stone); color: var(--on-wine);
   font-weight: 500;
 }
 #studio-guide .sg-trigger:focus-visible {
   outline-color: var(--wine); outline-offset: 2px; box-shadow: 0 0 0 2px var(--on-wine);
 }
 @media (hover: hover) {
-  #studio-guide .sg-trigger:hover, #studio-guide .sg-send:hover {background: var(--wine-hover)}
+  #studio-guide .sg-trigger:hover, #studio-guide .sg-send:hover {border-color: var(--on-wine)}
 }
 #studio-guide .sg-icon {
-  width: 18px; height: 14px; border: 1.6px solid currentColor; border-radius: 5px;
-  display: block; position: relative; margin-bottom: 2px; background: inherit;
+  width: 18px; height: 14px; display: block; position: relative; margin-bottom: 2px;
+}
+#studio-guide .sg-icon::before {
+  content: ''; position: absolute; inset: 0; border: 1.6px solid currentColor; border-radius: 5px;
+  clip-path: polygon(0 0,100% 0,100% 100%,8px 100%,8px 70%,3px 70%,3px 100%,0 100%);
 }
 #studio-guide .sg-icon::after {
   content: ''; position: absolute; width: 4px; height: 4px; bottom: -3.4px; left: 3px;
   border: solid currentColor; border-width: 0 0 1.6px 1.6px;
-  transform: skewY(-32deg); background: inherit;
+  transform: skewY(-32deg);
 }
 #studio-guide .sg-panel {
   display: flex; flex-direction: column; width: min(390px, calc(100vw - 32px));
@@ -56,10 +59,10 @@ body:has(dialog[open]) #studio-guide,
 #studio-guide .sg-close {
   flex: 0 0 37px; width: 37px; height: 37px; color: inherit; background: transparent;
   border: 1px solid color-mix(in srgb, var(--on-wine) 58%, var(--wine));
-  border-radius: 50%; font: 300 24px/1 system-ui,sans-serif;
+  font: 300 24px/1 system-ui,sans-serif;
 }
 #studio-guide .sg-close:focus-visible {outline-color: var(--on-wine)}
-@media (hover: hover) {#studio-guide .sg-close:hover {background: var(--wine-hover)}}
+@media (hover: hover) {#studio-guide .sg-close:hover {background: var(--button-stone); border-color: var(--on-wine)}}
 #studio-guide .sg-log {
   min-height: 0; flex: 1; display: flex; flex-direction: column; gap: 12px;
   overflow-y: auto; overscroll-behavior: contain; padding: 16px; scrollbar-width: thin;
@@ -85,7 +88,7 @@ body:has(dialog[open]) #studio-guide,
 }
 #studio-guide .sg-chips button {
   color: var(--wine); font-size: 13px; line-height: 1.2;
-  background: var(--cream); border: 1px solid var(--sg-control-line); border-radius: 18px; min-height: 32px;
+  background: var(--cream); border: 1px solid var(--sg-control-line); min-height: 32px;
   padding: 5px 10px; text-align: start;
 }
 @media (hover: hover) {
@@ -96,12 +99,12 @@ body:has(dialog[open]) #studio-guide,
 }
 #studio-guide .sg-form input {
   flex: 1; min-width: 0; min-height: 42px; border: 1px solid var(--sg-control-line);
-  border-radius: 9px; padding: 8px 10px; font-size: 16px; background: var(--cream); color: var(--ink);
+  padding: 8px 10px; font-size: 16px; background: var(--cream); color: var(--ink);
 }
 #studio-guide .sg-form input::placeholder {color: var(--muted); opacity: 1}
 #studio-guide .sg-send {
-  flex: none; min-height: 42px; padding: 7px 13px; border: 0;
-  border-radius: 9px; color: var(--on-wine); background: var(--wine);
+  flex: none; min-height: 42px; padding: 6px 12px; border: 1px solid transparent;
+  color: var(--on-wine); background: var(--button-stone);
 }
 @media (max-width: 600px) {
   #studio-guide {right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom))}
