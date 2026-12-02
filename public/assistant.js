@@ -23,6 +23,34 @@
     if (!response.ok) throw new Error('Data unavailable');
     return response.json();
   }
+  function matchLauncherSurface(trigger) {
+    const stone = [...document.querySelectorAll('.campaign, footer')];
+    if (!stone.length) return;
+    let frame = 0;
+    function update() {
+      frame = 0;
+      const box = trigger.getBoundingClientRect();
+      const overStone = box.width > 0 && stone.some(surface => {
+        const area = surface.getBoundingClientRect();
+        return box.top >= area.top && box.bottom <= area.bottom &&
+          box.left >= area.left && box.right <= area.right;
+      });
+      trigger.toggleAttribute('data-over-stone', overStone);
+    }
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(update);
+    }
+    window.addEventListener('scroll', schedule, {passive: true});
+    window.addEventListener('resize', schedule);
+    window.addEventListener('pageshow', schedule);
+    window.visualViewport?.addEventListener('resize', schedule);
+    window.visualViewport?.addEventListener('scroll', schedule, {passive: true});
+    if ('ResizeObserver' in window) {
+      const observer = new ResizeObserver(schedule);
+      for (const element of [trigger, document.body, ...stone]) observer.observe(element);
+    }
+    update();
+  }
   function clean(text) {
     return text.toLowerCase().normalize('NFKC').replace(/[’‘]/g, "'")
       .replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ').trim();
@@ -94,6 +122,7 @@
     root.setAttribute('aria-label', ui.title);
     const trigger = element('button', 'sg-trigger');
     trigger.type = 'button';
+    trigger.title = ui.title;
     trigger.setAttribute('aria-label', ui.title);
     trigger.setAttribute('aria-expanded', 'false');
     trigger.setAttribute('aria-controls', 'studio-guide-panel');
@@ -132,6 +161,7 @@
     panel.append(header, log, chips, form);
     root.append(panel, trigger);
     document.body.append(root);
+    matchLauncherSurface(trigger);
 
     function link(label, url) {
       const a = element('a', 'sg-link', label);

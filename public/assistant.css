@@ -18,7 +18,7 @@ body:has(dialog[open]) #studio-guide,
   outline: 2px solid var(--wine); outline-offset: 2px;
 }
 #studio-guide .sg-trigger {
-  display: flex; align-items: center; gap: .6rem; margin-inline-start: auto;
+  display: flex; align-items: center; gap: .6rem; margin-left: auto;
   min-height: 46px; padding: 0 17px;
   border: 1px solid color-mix(in srgb, var(--on-wine) 58%, var(--wine));
   background: var(--button-stone); color: var(--on-wine);
@@ -26,6 +26,19 @@ body:has(dialog[open]) #studio-guide,
 }
 #studio-guide .sg-trigger:focus-visible {
   outline-color: var(--wine); outline-offset: 2px; box-shadow: 0 0 0 2px var(--on-wine);
+}
+#studio-guide .sg-trigger[data-over-stone] {
+  background: transparent;
+  text-shadow: 0 1px 2px var(--wine);
+}
+#studio-guide .sg-trigger[data-over-stone] .sg-icon {
+  filter: drop-shadow(0 0 1px var(--wine)) drop-shadow(0 1px 1px var(--wine));
+}
+#studio-guide .sg-trigger[data-over-stone]:focus-visible {
+  outline-color: var(--on-wine); box-shadow: 0 0 0 2px var(--wine);
+}
+@media (prefers-reduced-transparency: reduce) {
+  #studio-guide .sg-trigger[data-over-stone] {background: var(--wine)}
 }
 @media (hover: hover) {
   #studio-guide .sg-trigger:hover, #studio-guide .sg-send:hover {border-color: var(--on-wine)}
@@ -108,9 +121,11 @@ body:has(dialog[open]) #studio-guide,
 }
 @media (max-width: 600px) {
   #studio-guide {right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom))}
-  #studio-guide .sg-trigger {width: 46px; min-width: 46px; padding: 0; justify-content: center; margin-left: auto}
-  #studio-guide .sg-trigger span {display: none}
   #studio-guide .sg-panel {width: min(380px, calc(100vw - 24px)); height: min(520px, calc(100dvh - 82px)); margin-bottom: 7px}
+}
+@media (max-width: 600px), (max-width: 1024px) and (max-height: 490px) and (orientation: landscape) {
+  #studio-guide .sg-trigger {width: 46px; min-width: 46px; padding: 0; justify-content: center}
+  #studio-guide .sg-trigger span {display: none}
 }
 @media (max-height: 560px) {
   #studio-guide .sg-chips {flex-wrap: nowrap; overflow-x: auto}

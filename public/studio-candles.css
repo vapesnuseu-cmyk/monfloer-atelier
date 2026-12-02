@@ -43,7 +43,7 @@
   border: 1px solid var(--on-wine);
   border-radius: 0;
   color: var(--wine);
-  background: linear-gradient(140deg, var(--on-wine), #cecccb 52%, var(--cream));
+  background: transparent;
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 58%, transparent);
   transition: scale .16s ease;
 }
@@ -54,11 +54,11 @@
   width: 9px;
   height: 1.5px;
   background: currentColor;
+  filter: drop-shadow(0 1px 1px var(--on-wine));
 }
 
 .candle-hotspot span::after { transform: rotate(90deg); }
-.candle-hotspot[aria-pressed=true] span { background: var(--button-stone); color: var(--on-wine); }
-.candle-hotspot[aria-pressed=true] span::before { width: 6px; height: 6px; border-radius: 50%; }
+.candle-hotspot[aria-pressed=true] span::before { width: 7px; height: 7px; border-radius: 50%; box-shadow: 0 0 0 1px var(--on-wine); }
 .candle-hotspot[aria-pressed=true] span::after { display: none; }
 .candle-hotspot:focus-visible { outline: none; }
 .candle-hotspot:focus-visible span { outline: 2px solid var(--wine); outline-offset: 2px; box-shadow: 0 0 0 2px var(--on-wine); }

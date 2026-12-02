@@ -32,14 +32,21 @@ const masthead = get('.masthead');
 const campaign = get('.campaign');
 const studyControls = get('.study-controls');
 const mobileCampaign = matchMedia(get('source', study).media);
+const shortLandscape = matchMedia('(min-width:520px) and (max-width:1024px) and (max-height:490px) and (orientation:landscape)');
 function alignCampaignStone() {
-  if (!mobileCampaign.matches) return;
+  if (!mobileCampaign.matches && !shortLandscape.matches) return;
   const zoom = masthead.currentCSSZoom || masthead.getBoundingClientRect().height / masthead.offsetHeight || 1;
   const photo = study.getBoundingClientRect();
   const hero = campaign.getBoundingClientRect();
-  campaign.style.setProperty('--photo-edge', ((photo.top - hero.top) / zoom) + 'px');
-  campaign.style.setProperty('--photo-width', (photo.width / zoom) + 'px');
-  campaign.toggleAttribute('data-photo-inset', hero.width - photo.width > 1);
+  const top = (photo.top - hero.top) / zoom;
+  campaign.style.setProperty('--photo-edge', top + 'px');
+  if (shortLandscape.matches && photo.width > 0) {
+    // Continue the very same photo above and below its undistorted centre crop.
+    const naturalHeight = photo.width * 9 / 16;
+    const trimmed = Math.max(0, (naturalHeight - photo.height) / naturalHeight * 50);
+    campaign.style.setProperty('--scene-trim', trimmed + '%');
+    campaign.style.setProperty('--scene-foot', Math.max(0, campaign.clientHeight - top - photo.height / zoom) + 'px');
+  }
 }
 function fitOpeningCampaign() {
   const headerHeight = masthead.getBoundingClientRect().height;
@@ -49,13 +56,15 @@ function fitOpeningCampaign() {
   const available = Math.max(0, Math.ceil((height - headerHeight) / zoom));
   campaign.style.setProperty('--campaign-min-height', available + 'px');
   campaign.style.setProperty('--caption-height', studyControls.offsetHeight + 'px');
-  if (mobileCampaign.matches) requestAnimationFrame(alignCampaignStone);
+  requestAnimationFrame(alignCampaignStone);
   updateHeaderContrast();
 }
 function updateHeaderContrast() {
   const { bottom } = campaign.getBoundingClientRect();
-  const headerCenter = masthead.getBoundingClientRect().height / 2;
-  masthead.classList.toggle('over-stone', bottom <= headerCenter);
+  const headerHeight = masthead.getBoundingClientRect().height;
+  masthead.classList.toggle('over-stone', bottom < headerHeight);
+  masthead.classList.toggle('crossing-campaign', bottom > 0 && bottom < headerHeight);
+  masthead.classList.toggle('scrolling-campaign', window.scrollY > 8 && bottom >= headerHeight);
 }
 window.addEventListener('scroll', updateHeaderContrast, { passive: true });
 window.addEventListener('resize', fitOpeningCampaign);
