@@ -1,12 +1,11 @@
 #studio-guide {
-  --sg-wine: #33171f;
-  --sg-text: #38252b;
-  --sg-line: #dfd7d4;
+  --sg-paper: color-mix(in srgb, var(--cream) 93%, var(--wine));
+  --sg-control-line: color-mix(in srgb, var(--muted) 78%, var(--line));
   position: fixed;
   z-index: 18;
   right: max(20px, env(safe-area-inset-right));
   bottom: max(18px, env(safe-area-inset-bottom));
-  color: var(--sg-text);
+  color: var(--ink);
   font: 400 15px/1.45 DM, system-ui, sans-serif;
   text-align: start;
 }
@@ -16,32 +15,39 @@ body:has(dialog[open]) #studio-guide,
 #studio-guide button {cursor: pointer}
 #studio-guide button:focus-visible, #studio-guide a:focus-visible,
 #studio-guide input:focus-visible, #studio-guide [tabindex]:focus-visible {
-  outline: 2px solid #925c70; outline-offset: 3px;
+  outline: 2px solid var(--wine); outline-offset: 2px;
 }
 #studio-guide .sg-trigger {
   display: flex; align-items: center; gap: .6rem; margin-inline-start: auto;
-  min-height: 46px; padding: 0 17px; border: 1px solid #fff9; border-radius: 30px;
-  background: var(--sg-wine); color: #fffaf7; box-shadow: 0 3px 14px #23101728;
+  min-height: 46px; padding: 0 17px; border-radius: 30px;
+  border: 1px solid color-mix(in srgb, var(--on-wine) 58%, var(--wine));
+  background: var(--wine); color: var(--on-wine);
   font-weight: 500;
 }
-#studio-guide .sg-trigger:hover, #studio-guide .sg-send:hover {background: #512730}
+#studio-guide .sg-trigger:focus-visible {
+  outline-color: var(--wine); outline-offset: 2px; box-shadow: 0 0 0 2px var(--on-wine);
+}
+@media (hover: hover) {
+  #studio-guide .sg-trigger:hover, #studio-guide .sg-send:hover {background: var(--wine-hover)}
+}
 #studio-guide .sg-icon {
   width: 18px; height: 14px; border: 1.6px solid currentColor; border-radius: 5px;
-  display: block; position: relative; margin-bottom: 2px;
+  display: block; position: relative; margin-bottom: 2px; background: inherit;
 }
 #studio-guide .sg-icon::after {
   content: ''; position: absolute; width: 4px; height: 4px; bottom: -3.4px; left: 3px;
   border: solid currentColor; border-width: 0 0 1.6px 1.6px;
-  transform: skewY(-32deg); background: var(--sg-wine);
+  transform: skewY(-32deg); background: inherit;
 }
 #studio-guide .sg-panel {
   display: flex; flex-direction: column; width: min(390px, calc(100vw - 32px));
   height: min(532px, calc(100vh - 106px)); height: min(532px, calc(100dvh - 106px));
   overflow: hidden; margin-bottom: 10px; border-radius: 16px;
-  border: 1px solid #d5c9c7; background: #fffefd; box-shadow: 0 12px 45px #2612182b;
+  border: 1px solid var(--line); background: var(--cream);
+  box-shadow: 0 6px 22px color-mix(in srgb, var(--wine) 13%, transparent);
 }
 #studio-guide .sg-header {
-  padding: 12px 12px 12px 19px; background: var(--sg-wine); color: #fffaf7;
+  padding: 12px 12px 12px 19px; background: var(--wine); color: var(--on-wine);
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
 }
 #studio-guide .sg-header h2 {
@@ -49,46 +55,53 @@ body:has(dialog[open]) #studio-guide,
 }
 #studio-guide .sg-close {
   flex: 0 0 37px; width: 37px; height: 37px; color: inherit; background: transparent;
-  border: 1px solid #ffffff62; border-radius: 50%; font: 300 24px/1 system-ui,sans-serif;
+  border: 1px solid color-mix(in srgb, var(--on-wine) 58%, var(--wine));
+  border-radius: 50%; font: 300 24px/1 system-ui,sans-serif;
 }
+#studio-guide .sg-close:focus-visible {outline-color: var(--on-wine)}
+@media (hover: hover) {#studio-guide .sg-close:hover {background: var(--wine-hover)}}
 #studio-guide .sg-log {
   min-height: 0; flex: 1; display: flex; flex-direction: column; gap: 12px;
   overflow-y: auto; overscroll-behavior: contain; padding: 16px; scrollbar-width: thin;
 }
+#studio-guide .sg-log:focus-visible {outline-offset: -3px}
 #studio-guide .sg-message {
   flex: 0 0 auto; align-self: flex-start; max-width: 96%;
-  padding: 10px 12px; color: var(--sg-text); background: #f3efed; border-radius: 12px;
+  padding: 10px 12px; color: var(--ink); background: var(--sg-paper); border-radius: 12px;
   line-height: 1.45; overflow-wrap: anywhere;
 }
 #studio-guide .sg-user {
-  align-self: flex-end; color: #fffaf7; background: #562c38;
+  align-self: flex-end; color: var(--on-wine); background: var(--wine);
 }
 #studio-guide .sg-message p {margin: 0; font: inherit; color: inherit}
 #studio-guide .sg-message > * + * {margin-block-start: 7px}
 #studio-guide .sg-link {
-  display: block; width: fit-content; color: var(--sg-wine);
+  display: block; width: fit-content; color: var(--wine);
   text-decoration: underline; text-underline-offset: 3px; font-weight: 600;
 }
 #studio-guide .sg-chips {
   flex: none; display: flex; gap: 6px; flex-wrap: wrap;
-  padding: 7px 12px 8px; border-top: 1px solid var(--sg-line);
+  padding: 7px 12px 8px; border-top: 1px solid var(--line);
 }
 #studio-guide .sg-chips button {
-  color: var(--sg-wine); font-size: 13px; line-height: 1.2;
-  background: #fffefd; border: 1px solid var(--sg-line); border-radius: 18px; min-height: 32px;
+  color: var(--wine); font-size: 13px; line-height: 1.2;
+  background: var(--cream); border: 1px solid var(--sg-control-line); border-radius: 18px; min-height: 32px;
   padding: 5px 10px; text-align: start;
 }
-#studio-guide .sg-chips button:hover {background: #f3efed; border-color: #b6a4a8}
+@media (hover: hover) {
+  #studio-guide .sg-chips button:hover {background: var(--sg-paper); border-color: var(--wine)}
+}
 #studio-guide .sg-form {
   flex: none; display: flex; align-items: center; gap: 7px; padding: 4px 12px 12px;
 }
 #studio-guide .sg-form input {
-  flex: 1; min-width: 0; min-height: 42px; border: 1px solid var(--sg-line);
-  border-radius: 9px; padding: 8px 10px; font-size: 16px; background: white; color: var(--sg-text);
+  flex: 1; min-width: 0; min-height: 42px; border: 1px solid var(--sg-control-line);
+  border-radius: 9px; padding: 8px 10px; font-size: 16px; background: var(--cream); color: var(--ink);
 }
+#studio-guide .sg-form input::placeholder {color: var(--muted); opacity: 1}
 #studio-guide .sg-send {
   flex: none; min-height: 42px; padding: 7px 13px; border: 0;
-  border-radius: 9px; color: #fffaf7; background: var(--sg-wine);
+  border-radius: 9px; color: var(--on-wine); background: var(--wine);
 }
 @media (max-width: 600px) {
   #studio-guide {right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom))}

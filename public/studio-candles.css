@@ -40,11 +40,11 @@
   width: 24px;
   height: 24px;
   transform: translate(-50%, -50%);
-  border: 1px solid #fffaf0;
+  border: 1px solid var(--on-wine);
   border-radius: 50%;
-  color: #281013;
-  background: linear-gradient(140deg, #fffdfa, #d2cdca 52%, #f7f6f1);
-  box-shadow: 0 0 0 1px #352a2699, 0 2px 6px #160c0c33;
+  color: var(--wine);
+  background: linear-gradient(140deg, var(--on-wine), #cecccb 52%, var(--cream));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 58%, transparent);
   transition: scale .16s ease;
 }
 
@@ -57,11 +57,11 @@
 }
 
 .candle-hotspot span::after { transform: rotate(90deg); }
-.candle-hotspot[aria-pressed=true] span { background: #301c1d; color: #fffaf0; }
+.candle-hotspot[aria-pressed=true] span { background: var(--wine); color: var(--on-wine); }
 .candle-hotspot[aria-pressed=true] span::before { width: 6px; height: 6px; border-radius: 50%; }
 .candle-hotspot[aria-pressed=true] span::after { display: none; }
 .candle-hotspot:focus-visible { outline: none; }
-.candle-hotspot:focus-visible span { outline: 2px solid #301c1d; outline-offset: 3px; box-shadow: 0 0 0 5px white; }
+.candle-hotspot:focus-visible span { outline: 2px solid var(--wine); outline-offset: 2px; box-shadow: 0 0 0 2px var(--on-wine); }
 @media (hover: hover) { .candle-hotspot:hover span { scale: 1.1; } }
 @media (prefers-reduced-motion: reduce) { .candle-hotspot span { transition: none; } }
 
@@ -74,8 +74,9 @@
 html[dir=rtl] .candle-notes { direction: rtl; }
 .candle-notes-title, .candle-direct-links { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; }
 .candle-notes h3 { font-size: clamp(26px, 2.4vw, 42px); line-height: 1.18; }
-.candle-notes p { font-size: 16px; line-height: 1.55; margin: 8px 0 0; max-width: 55ch; }
-.candle-notes a { font-size: 14px; text-decoration: underline; text-underline-offset: .2em; }
+.candle-notes p { font-size: 16px; line-height: 1.55; margin: 8px 0 0; max-width: 55ch; color: var(--muted); }
+.candle-notes a { color: var(--wine); font-size: 14px; text-decoration: underline; text-underline-offset: .2em; }
+.candle-notes a:focus-visible { outline: 2px solid var(--wine); outline-offset: 3px; }
 
 @media (max-width: 700px) {
   .candle-scene { width: 108%; }

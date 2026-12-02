@@ -154,7 +154,7 @@ def catalogue_page(products):
 <div class="catalogue-filters" hidden>
   <div class="filters" role="group" aria-label="Filter pieces">{buttons}</div>
   <label class="stock-filter"><input type="checkbox" id="hide-sold-out"> <span>Hide sold-out pieces</span></label>
-  <output class="filter-count" aria-live="polite" aria-atomic="true" aria-label="Matching pieces">{len(products)}</output>
+  <div class="filter-summary"><label for="matching-pieces">Matching pieces</label> <output id="matching-pieces" class="filter-count" aria-live="polite" aria-atomic="true">{len(products)}</output></div>
 </div>"""
     for label, anchor in GROUPS.items():
         note = '<p class="archive-note">Past pieces from the studio, collected as inspiration for individual orders.</p>' if anchor == "archive" else ""
