@@ -1,29 +1,8 @@
-// Reflections in the campaign's liquid silver. All other pixels remain the original photograph.
+// Animate reflections along the registered silver seams in each photograph.
 (() => {
-  const picture = document.getElementById('campaign-image');
-  const shot = picture?.querySelector('img');
-  if (!shot) return;
-  const canvas = document.createElement('canvas');
-  const context = canvas.getContext('2d');
-  if (!context) return;
-  canvas.id = 'campaign-flow';
-  canvas.setAttribute('aria-hidden', 'true');
-  Object.assign(canvas.style, {
-    position:'absolute', display:'none', pointerEvents:'none', maxWidth:'none', margin:'0'
-  });
-  picture.append(canvas);
-
   const tileSize = 64;
   const cache = new Map();
   const unavailable = new Set();
-  let active = null;
-  let loading = '';
-  let visible = false;
-  let pageActive = true;
-  let frame = 0;
-  let previousTime = 0;
-  let travel = 0;
-
   // A softbox face, a narrow bright lip and the adjoining dark flag pass over
   // the existing photographed surface as one continuous travelling reflection.
   const tableSize = 512;
@@ -41,26 +20,9 @@
     displacement[i] = .66 * Math.sin(2 * Math.PI * phase) + .27 * Math.sin(4 * Math.PI * phase + .6);
   }
 
-  function align() {
-    // Let the browser use the same replaced-element sizing as the responsive img.
-    // The campaign frame crops the photograph and its reflections together.
-    const host = picture.getBoundingClientRect();
-    const rect = shot.getBoundingClientRect();
-    const style = getComputedStyle(shot);
-    // DOM rectangles include ancestor CSS zoom. Absolute positioning uses the
-    // picture's local CSS pixels, independently of the display's pixel ratio.
-    const zoom = picture.currentCSSZoom || host.width / parseFloat(getComputedStyle(picture).width) || 1;
-    Object.assign(canvas.style, {
-      left:((rect.left - host.left) / zoom - picture.clientLeft) + 'px',
-      top:((rect.top - host.top) / zoom - picture.clientTop) + 'px',
-      width:(rect.width / zoom) + 'px', height:(rect.height / zoom) + 'px',
-      objectFit:style.objectFit, objectPosition:style.objectPosition
-    });
-  }
-
-  async function prepare(src) {
+  async function prepare(shot, src) {
     const path = new URL(src);
-    if (!/\/assets\/campaign-[a-z0-9-]+\.webp$/.test(path.pathname)) return null;
+    if (!/\/assets\/(?:campaign-[a-z0-9-]+|footer-stone(?:-mobile)?)\.webp$/.test(path.pathname)) return null;
     path.pathname = path.pathname.replace(/\.webp$/, '-flow.png');
     const map = new Image();
     map.src = path.href;
@@ -88,7 +50,7 @@
         const key = ty * across + tx;
         let tile = buckets.get(key);
         if (!tile) {
-          tile = {x:tx * tileSize, y:ty * tileSize, image:context.createImageData(tileSize,tileSize), points:[]};
+          tile = {x:tx * tileSize, y:ty * tileSize, image:new ImageData(tileSize,tileSize), points:[]};
           buckets.set(key, tile);
         }
         const at = ((y % tileSize) * tileSize + (x % tileSize)) * 4;
@@ -120,7 +82,7 @@
     return {src,w,h,tiles:[...buckets.values()]};
   }
 
-  function paint() {
+  function paint(active, context, travel) {
     const shift = Math.floor(travel * tableSize);
     for (const tile of active.tiles) {
       const data = tile.image.data;
@@ -136,78 +98,120 @@
       context.putImageData(tile.image, tile.x, tile.y);
     }
   }
-  function advanceCampaign(now) {
-    if (!previousTime || now - previousTime >= 1000 / 30 - 1) {
-      if (previousTime) travel = (travel + Math.min(.09, (now - previousTime) / 1000) * .32) % 1;
-      previousTime = now;
-      paint();
+
+  function mount(picture) {
+    const shot = picture.querySelector('img');
+    if (!shot) return;
+    const canvas = document.createElement('canvas');
+    const context = canvas.getContext('2d');
+    if (!context) return;
+    canvas.id = picture.id === 'campaign-image' ? 'campaign-flow' : 'footer-flow';
+    canvas.setAttribute('aria-hidden', 'true');
+    Object.assign(canvas.style, {
+      position:'absolute', display:'none', pointerEvents:'none', maxWidth:'none', margin:'0'
+    });
+    picture.append(canvas);
+
+    let active = null;
+    let loading = '';
+    let visible = false;
+    let pageActive = true;
+    let frame = 0;
+    let previousTime = 0;
+    let travel = 0;
+
+    function align() {
+      // Let the browser use the same replaced-element sizing as the responsive img.
+      // Crop the photograph and its reflections together, including cover fitted footer art.
+      const host = picture.getBoundingClientRect();
+      const rect = shot.getBoundingClientRect();
+      const style = getComputedStyle(shot);
+      // DOM rectangles include ancestor CSS zoom. Absolute positioning uses the
+      // picture's local CSS pixels, independently of the display's pixel ratio.
+      const zoom = picture.currentCSSZoom || host.width / parseFloat(getComputedStyle(picture).width) || 1;
+      Object.assign(canvas.style, {
+        left:((rect.left - host.left) / zoom - picture.clientLeft) + 'px',
+        top:((rect.top - host.top) / zoom - picture.clientTop) + 'px',
+        width:(rect.width / zoom) + 'px', height:(rect.height / zoom) + 'px',
+        objectFit:style.objectFit, objectPosition:style.objectPosition
+      });
     }
-    frame = requestAnimationFrame(advanceCampaign);
-  }
-  function halt() {
-    cancelAnimationFrame(frame);
-    frame = 0;
-    previousTime = 0;
-    canvas.style.display = 'none';
-  }
-  function refresh() {
-    const src = shot.currentSrc;
-    if (!visible || !pageActive || document.hidden || !window.monfloerMotionEnabled ||
-        !src || !shot.complete || !shot.naturalWidth || unavailable.has(src)) {
-      halt();
-      return;
-    }
-    if (active?.src !== src) {
-      halt();
-      active = cache.get(src) || null;
-      if (!active) {
-        if (loading === src) return;
-        loading = src;
-        prepare(src).then(result => {
-          if (loading === src) loading = '';
-          if (!result) return;
-          cache.set(src,result);
-          if (cache.size > 2) cache.delete(cache.keys().next().value);
-          if (shot.currentSrc === src) refresh();
-        }).catch(() => {
-          unavailable.add(src);
-          if (loading === src) loading = '';
-        });
-        return;
+
+    function advanceCampaign(now) {
+      if (!previousTime || now - previousTime >= 1000 / 30 - 1) {
+        if (previousTime) travel = (travel + Math.min(.09, (now - previousTime) / 1000) * .32) % 1;
+        previousTime = now;
+        paint(active, context, travel);
       }
-      canvas.width = active.w;
-      canvas.height = active.h;
-    }
-    if (!frame) {
-      align();
-      paint();
-      canvas.style.display = 'block';
       frame = requestAnimationFrame(advanceCampaign);
     }
+    function halt() {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      previousTime = 0;
+      canvas.style.display = 'none';
+    }
+    function refresh() {
+      const src = shot.currentSrc;
+      if (!visible || !pageActive || document.hidden || !window.monfloerMotionEnabled ||
+          !src || !shot.complete || !shot.naturalWidth || unavailable.has(src)) {
+        halt();
+        return;
+      }
+      if (active?.src !== src) {
+        halt();
+        active = cache.get(src) || null;
+        if (!active) {
+          if (loading === src) return;
+          loading = src;
+          prepare(shot, src).then(result => {
+            if (loading === src) loading = '';
+            if (!result) return;
+            cache.set(src,result);
+            if (cache.size > 2) cache.delete(cache.keys().next().value);
+            if (shot.currentSrc === src) refresh();
+          }).catch(() => {
+            unavailable.add(src);
+            if (loading === src) loading = '';
+          });
+          return;
+        }
+        canvas.width = active.w;
+        canvas.height = active.h;
+      }
+      if (!frame) {
+        align();
+        paint(active, context, travel);
+        canvas.style.display = 'block';
+        frame = requestAnimationFrame(advanceCampaign);
+      }
+    }
+    shot.addEventListener('load', () => { align(); refresh(); });
+    new MutationObserver(() => { halt(); refresh(); }).observe(picture, {
+      subtree:true, attributes:true, attributeFilter:['src','srcset','media','sizes']
+    });
+    if (typeof ResizeObserver === 'function') {
+      const observer = new ResizeObserver(() => { align(); refresh(); });
+      observer.observe(shot);
+      observer.observe(picture);
+    }
+    if (typeof IntersectionObserver === 'function') {
+      new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; refresh(); }).observe(shot);
+    } else {
+      const check = () => {
+        const rect = shot.getBoundingClientRect();
+        visible = rect.bottom > 0 && rect.top < innerHeight;
+        refresh();
+      };
+      window.addEventListener('scroll', check, {passive:true});
+      check();
+    }
+    window.addEventListener('resize', () => { align(); refresh(); }, {passive:true});
+    window.addEventListener('monfloer-motion-change', refresh);
+    window.addEventListener('pagehide', () => { pageActive = false; halt(); });
+    window.addEventListener('pageshow', () => { pageActive = true; refresh(); });
+    document.addEventListener('visibilitychange', refresh);
   }
-  shot.addEventListener('load', () => { align(); refresh(); });
-  new MutationObserver(() => { halt(); refresh(); }).observe(picture, {
-    subtree:true, attributes:true, attributeFilter:['src','srcset','media','sizes']
-  });
-  if (typeof ResizeObserver === 'function') {
-    const observer = new ResizeObserver(() => { align(); refresh(); });
-    observer.observe(shot);
-    observer.observe(picture);
-  }
-  if (typeof IntersectionObserver === 'function') {
-    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; refresh(); }).observe(shot);
-  } else {
-    const check = () => {
-      const rect = shot.getBoundingClientRect();
-      visible = rect.bottom > 0 && rect.top < innerHeight;
-      refresh();
-    };
-    window.addEventListener('scroll', check, {passive:true});
-    check();
-  }
-  window.addEventListener('resize', () => { align(); refresh(); }, {passive:true});
-  window.addEventListener('monfloer-motion-change', refresh);
-  window.addEventListener('pagehide', () => { pageActive = false; halt(); });
-  window.addEventListener('pageshow', () => { pageActive = true; refresh(); });
-  document.addEventListener('visibilitychange', refresh);
+
+  document.querySelectorAll('#campaign-image, picture.footer-art').forEach(mount);
 })();

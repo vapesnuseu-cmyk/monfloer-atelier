@@ -94,12 +94,13 @@ def shared_chrome():
     return str(soup.header), str(soup.footer)
 
 
-def layout(title, body, chrome):
+def layout(title, body, chrome, *, product_detail=False):
     header, footer = chrome
+    catalogue_script = '<script defer src="/catalogue.js"></script>' if product_detail else ""
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(title)} · monfloér</title><link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/assistant.css">
-<script defer src="/silver-flow.js"></script><script defer src="/language.js"></script><script defer src="/assistant.js"></script><script defer src="/regional.js"></script>
+<script defer src="/silver-flow.js"></script><script defer src="/campaign-flow.js"></script><script defer src="/language.js"></script><script defer src="/assistant.js"></script><script defer src="/regional.js"></script>{catalogue_script}
 </head><body id="top"><a class="skip" href="#content">Skip to content</a>{header}<main id="content">{body}</main>{footer}</body></html>"""
 
 
@@ -109,6 +110,11 @@ def money(offer, market):
         return ""
     old = f' <del><bdi>{escape(offer["previous"])} {unit}</bdi></del>' if offer["previous"] else ""
     return f'<bdi class="amount">{escape(offer["price"])} {unit}</bdi>{old}'
+
+
+def piece_kind(product):
+    words = product["name"].lower().split()
+    return next(kind for kind in ("ring", "pendant", "candle") if kind in words)
 
 
 def card(product):
@@ -127,7 +133,7 @@ def card(product):
             f'<span class="stock"><span>{MARKETS[key]}</span> · <span>Sold out</span></span>'
             for key in sold_markets
         )
-    kind = next(kind for kind in ("ring", "pendant", "candle") if kind in product["name"].lower().split())
+    kind = piece_kind(product)
     return f"""<a class="piece" href="{product['url']}" data-piece-type="{kind}s" data-sold-out="{str(sold_out).lower()}">
 <div class="piece-img"><img loading="lazy" decoding="async" src="{product['images'][0]}" alt="{name}"><span class="piece-plus" aria-hidden="true">+</span></div>
 <div class="piece-text"><h3>{name}</h3><span class="piece-price">{amount}</span></div><span class="material">{escape(product['material'])}</span>{status}</a>"""
@@ -162,7 +168,39 @@ def catalogue_page(products):
     return page + order_section()
 
 
-def product_page(product):
+def related_products(product, products):
+    def motifs(piece):
+        words = re.findall(r"[a-z]+", piece["name"].lower())
+        families = {"waves": "wave", "xx": "x"}
+        ignored = {"ring", "pendant", "candle", "and", "i", "ii", "iii"}
+        return {families.get(word, word) for word in words if word not in ignored}
+
+    kind = piece_kind(product)
+    themes = motifs(product)
+
+    def relevance(other):
+        same_kind = piece_kind(other) == kind
+        available = any(offer["stock"] != "Sold out" for offer in other["markets"].values())
+        return (same_kind and available, same_kind, available,
+                len(themes & motifs(other)), other["group"] == product["group"])
+
+    # Stable ties retain the studio's catalogue order. Archive versions have
+    # distinct URLs but can share a name with an earlier selected design.
+    seen_names = {product["name"]}
+    seen_photos = {product["images"][0]}
+    selected = []
+    for other in sorted(products, key=relevance, reverse=True):
+        if other["name"] in seen_names or other["images"][0] in seen_photos:
+            continue
+        selected.append(other)
+        seen_names.add(other["name"])
+        seen_photos.add(other["images"][0])
+        if len(selected) == 4:
+            break
+    return selected
+
+
+def product_page(product, products):
     name = escape(product["name"])
     gallery = "".join(
         f'<a href="{image}" target="_blank" rel="noopener"><img src="{image}" alt="{name}" decoding="async" loading="{"lazy" if index else "eager"}"></a>'
@@ -193,11 +231,14 @@ def product_page(product):
         if not common["sku"] and offer["sku"]:
             region += f'<p><span>Studio reference</span> <bdi>{escape(offer["sku"])}</bdi></p>'
         offers.append(region + "</section>")
+    related = "".join(card(piece) for piece in related_products(product, products))
     return f"""<nav class="crumbs" aria-label="Catalogue sections"><a href="/">Monfloér</a><span aria-hidden="true">/</span><a href="{CATALOGUE}">Catalogue</a><span aria-hidden="true">/</span><a href="{CATALOGUE}#{GROUPS[group]}">{group}</a></nav>
 <section class="product-page section-pad"><div class="product-gallery"><div class="photo-strip" tabindex="0" aria-label="Product photographs">{gallery}</div>{controls}</div>
 <div class="product-description"><p class="eyebrow"><span class="rule"></span>{group}</p><h1>{name}</h1><p class="piece-detail-line">{escape(product['material'])}</p>{details}
 <div class="product-offers">{"".join(offers)}</div><a class="outline" href="{CATALOGUE}#order">Contact the studio</a>
-<div class="catalogue-routes"><a href="{CATALOGUE}#delivery">Delivery and orders</a></div></div></section>"""
+<div class="catalogue-routes"><a href="{CATALOGUE}#delivery">Delivery and orders</a></div></div></section>
+<section class="related-pieces section-pad" aria-labelledby="related-heading"><div class="section-top"><h2 id="related-heading">Related pieces</h2><a class="text-link" href="{CATALOGUE}">Catalogue</a></div><div class="product-grid">{related}</div></section>
+<section class="recent-pieces section-pad" data-product-slug="{product["slug"]}" aria-labelledby="recent-heading" hidden><h2 id="recent-heading">Recently viewed</h2><div class="recent-grid"></div></section>"""
 
 
 def write_page(url, html):
@@ -217,7 +258,7 @@ def main():
     write_page(CATALOGUE, layout("Catalogue", catalogue_page(products), chrome))
     write_page("/about/", layout("About us", (ROOT / "content/about.html").read_text(encoding="utf-8-sig"), chrome))
     for product in products:
-        write_page(product["url"], layout(product["name"], product_page(product), chrome))
+        write_page(product["url"], layout(product["name"], product_page(product, products), chrome, product_detail=True))
     write_json(PUBLIC / "catalogue/products.json", products)
     write_json(ROOT / "content/legacy-routes.json", redirects)
     print(f"Built {len(products)} product pages and mapped {len(redirects)} legacy routes.")
