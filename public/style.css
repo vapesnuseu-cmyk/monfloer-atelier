@@ -108,7 +108,6 @@ html[dir=rtl] .desktop-nav a,html[dir=rtl] .locale-control select{direction:rtl}
 .eyebrow{display:flex;align-items:center;gap:10px;font-size:12px;line-height:1.4;text-transform:uppercase;letter-spacing:.12em;font-weight:500}
 .rule{display:block;width:28px;height:1px;background:currentColor;opacity:.7}
 h1{font-size:clamp(103px,9vw,162px);line-height:.83;letter-spacing:-.043em;margin:28px 0 23px}
-h1 em{margin-left:2px}
 .intro{color:#e4d7d4;font-size:clamp(16px,1.15vw,20px);line-height:1.45}
 .campaign-copy .primary{margin-top:23px}
 .study-controls{display:flex;align-items:center;position:absolute;bottom:max(22px,env(safe-area-inset-bottom));left:var(--gutter);right:max(230px,var(--gutter));gap:18px}
@@ -236,7 +235,7 @@ textarea{width:100%;resize:vertical;min-height:72px;color:var(--ink);padding:8px
 @media(max-width:700px){
  .eyebrow{font-size:11px;gap:9px;letter-spacing:.13em}.rule{width:21px}
  h1{font-size:clamp(76px,16vw,106px);line-height:.93;margin:14px 0 12px}
- h1 br{display:none}h1 em{margin-left:.13em}
+ .campaign h1 br{display:none}
  .intro{font-size:16px;max-width:330px}.intro br{display:none}.campaign-copy .primary{margin-top:16px;min-height:43px}
  .study-controls{bottom:max(17px,env(safe-area-inset-bottom));gap:9px}.campaign .study-title{margin-left:0}.index-rule{width:25px}.study-title{gap:6px}.study-title span{font-size:10px}.study-title i{width:9px}.study-title em{font-size:18px}.round{width:36px;height:36px}
  .section-pad{padding-top:42px;padding-bottom:45px}.section-top{display:block;margin-bottom:22px}.filters{gap:5px}.filters button{padding-inline:13px}
@@ -258,11 +257,11 @@ textarea{width:100%;resize:vertical;min-height:72px;color:var(--ink);padding:8px
 }
 @media(max-width:700px) and (min-height:735px) and (orientation:portrait){
  .campaign h1{font-size:clamp(82px,21vw,112px);line-height:.89}
- .campaign h1 br{display:initial}.campaign h1 em{margin-left:0}
+ .campaign h1 br{display:initial}
 }
 @media(min-width:701px) and (max-width:1024px) and (orientation:portrait){
  html:not([lang=en]) .campaign h1[data-campaign-title]{font-size:clamp(50px,7vw,72px);line-height:1.15}
- .campaign-copy h1 br{display:none}.campaign-copy h1 em{margin-left:.16em}
+ .campaign-copy h1 br{display:none}
 }
 /* On small screens the photograph follows the text and uses the space above the controls. */
 @media(max-width:700px), (max-width:1024px) and (orientation:portrait), (max-width:1024px) and (max-height:490px){
@@ -318,7 +317,7 @@ textarea{width:100%;resize:vertical;min-height:72px;color:var(--ink);padding:8px
 @media(max-height:490px) and (orientation:landscape){
  .campaign{padding:calc(9px + var(--hero-under-header,0px)) var(--gutter) 50px}
  .campaign h1,.campaign h1[data-campaign-title]{font-size:clamp(48px,8.4vh,58px);line-height:.94;margin:8px 0}
- .campaign h1 br{display:none}.campaign h1 em{margin-left:.14em}
+ .campaign h1 br{display:none}
  html:not([lang=en]) .campaign h1[data-campaign-title]{font-size:clamp(38px,9vh,48px);line-height:1.12}
  .campaign-copy .intro{font-size:15px;line-height:1.35}
  .campaign-copy .primary{min-height:38px;margin-top:12px}
